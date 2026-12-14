@@ -66,14 +66,23 @@
   /* ---------------- Preload หน้า SDP ใน iframe ซ่อน ---------------- */
   let sdpFrame = null, sdpReady = false, sdpInner = null, sdpInnerOrigin = '', sdpActive = false, pendingReveal = null;
 
+  // function createSdpFrame() {
+  //   if (sdpFrame) return;
+  //   sdpFrame = document.createElement('iframe');
+  //   sdpFrame.id = 'sdpFrame';
+  //   sdpFrame.allow = 'geolocation; clipboard-write; web-share';
+  //   sdpFrame.src = BASE + '?action=sdpBooking&preload=1';
+  //   document.body.appendChild(sdpFrame);
+  // }
+
   function createSdpFrame() {
-    if (sdpFrame) return;
-    sdpFrame = document.createElement('iframe');
-    sdpFrame.id = 'sdpFrame';
-    sdpFrame.allow = 'geolocation; clipboard-write; web-share';
-    sdpFrame.src = BASE + '?action=sdpBooking&preload=1';
-    document.body.appendChild(sdpFrame);
-  }
+  if (sdpFrame) return;
+  sdpFrame = document.createElement('iframe');
+  sdpFrame.id = 'sdpFrame';
+  sdpFrame.allow = 'geolocation; camera; accelerometer; gyroscope; magnetometer; clipboard-write; web-share';
+  sdpFrame.src = BASE + '?action=sdpBooking&preload=1';
+  document.body.appendChild(sdpFrame);
+}
   function reveal() {
     sdpFrame.style.visibility = 'visible';
     sdpFrame.style.pointerEvents = 'auto';
