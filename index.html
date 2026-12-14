@@ -1,4 +1,4 @@
-
+<!-- 
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -180,6 +180,187 @@
 </body>
 </html>
 
+ -->
 
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebappBUpBoostUpLife</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    html, body { width:100%; height:100%; margin:0; overflow:hidden; font-family:'Kanit','IBM Plex Sans Thai',sans-serif; }
+    .swal2-popup { font-family: inherit; }
+    iframe { position:fixed; inset:0; width:100%; height:100%; border:0; background:#fff; }
+    #sdpFrame { visibility:hidden; pointer-events:none; z-index:0; }
+    #loader { position:fixed; inset:0; z-index:9; display:none; align-items:center; justify-content:center;
+              flex-direction:column; gap:14px; background:#f7f8fa; color:#5f6673; font-size:14px; }
+    #loader i { width:34px; height:34px; border-radius:50%; border:3px solid #f3d9dd; border-top-color:#d62839; animation:sp .75s linear infinite; }
+    @keyframes sp { to { transform:rotate(360deg); } }
+  </style>
+</head>
+<body>
 
+  <iframe id="mainFrame" src="about:blank"
+    allow="geolocation *; camera *; microphone *; accelerometer *; gyroscope *; magnetometer *; clipboard-write *; web-share *"></iframe>
+  <div id="loader"><i></i><div>กำลังเข้าสู่ระบบจอง SDP...</div></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const params = new URLSearchParams(location.search);
+  const BASE = 'https://script.google.com/macros/s/AKfycbw0A1i3pUMMrE6swKtj757qNa5o_Ev-6nf8RysOzPEVQOEu6stxAp2xznzjSnjVmxI49g/exec';
+  const FB_DOCS = 'https://firestore.googleapis.com/v1/projects/bup--shift-booking/databases/(default)/documents/';
+  const PREFIX = 'sdpPrefetch_v1:';
+  const ALLOW = 'geolocation *; camera *; microphone *; accelerometer *; gyroscope *; magnetometer *; clipboard-write *; web-share *';
+  const main = document.getElementById('mainFrame');
+  const loader = document.getElementById('loader');
+
+  const isGasOrigin = o => o === 'https://script.google.com' || /^https:\/\/[a-z0-9.-]+\.googleusercontent\.com$/.test(o);
+
+  /* ---------- Prefetch overview ---------- */
+  function decode(v) {
+    if (!v || typeof v !== 'object') return v;
+    if ('stringValue' in v) return v.stringValue;
+    if ('booleanValue' in v) return v.booleanValue;
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return Number(v.doubleValue);
+    if ('nullValue' in v) return null;
+    if ('arrayValue' in v) return (v.arrayValue.values || []).map(decode);
+    if ('mapValue' in v) { const o = {}, f = v.mapValue.fields || {}; Object.keys(f).forEach(k => o[k] = decode(f[k])); return o; }
+    return v;
+  }
+  function startPrefetch() {
+    try {
+      const last = Number(sessionStorage.getItem(PREFIX + 'ts')) || 0;
+      if (Date.now() - last < 60000) return;
+      sessionStorage.setItem(PREFIX + 'ts', String(Date.now()));
+    } catch (e) {}
+    fetch(FB_DOCS + 'sdpPub/overview', { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw 0; return r.json(); })
+      .then(j => {
+        const o = {}, f = j.fields || {};
+        Object.keys(f).forEach(k => o[k] = decode(f[k]));
+        try { sessionStorage.setItem(PREFIX + 'overview', JSON.stringify({ t: Date.now(), data: o })); } catch (e) {}
+      }).catch(() => {});
+  }
+
+  /* ---------- Preload หน้า SDP ---------- */
+  let sdpFrame = null, sdpReady = false, sdpInner = null, sdpInnerOrigin = '', sdpActive = false, pendingReveal = null;
+
+  function createSdpFrame() {
+    if (sdpFrame) return;
+    sdpFrame = document.createElement('iframe');
+    sdpFrame.id = 'sdpFrame';
+    sdpFrame.allow = ALLOW;
+    sdpFrame.src = BASE + '?action=sdpBooking&preload=1';
+    document.body.appendChild(sdpFrame);
+  }
+  function reveal() {
+    sdpFrame.style.visibility = 'visible';
+    sdpFrame.style.pointerEvents = 'auto';
+    sdpFrame.style.zIndex = '2';
+    main.style.display = 'none';
+    loader.style.display = 'none';
+    if (sdpInner) sdpInner.postMessage({ type: 'SDP_ACTIVATE' }, sdpInnerOrigin);
+  }
+  function activateSdp() {
+    if (sdpActive) return;
+    sdpActive = true;
+    createSdpFrame();
+    if (sdpReady) { reveal(); return; }
+    loader.style.display = 'flex';
+    pendingReveal = reveal;
+    setTimeout(() => { if (pendingReveal) { const f = pendingReveal; pendingReveal = null; f(); } }, 12000);
+  }
+
+  /* ---------- Message bridge ---------- */
+  window.addEventListener('message', function (ev) {
+    if (!isGasOrigin(ev.origin) || !ev.data || typeof ev.data.type !== 'string') return;
+    const t = ev.data.type;
+
+    if (t === 'PWD_HELLO') {
+      ev.source.postMessage({ type: 'WRAPPER_HERE' }, ev.origin);
+    } else if (t === 'SDP_OPEN') {
+      activateSdp();
+    } else if (t === 'SDP_READY' && sdpFrame && !sdpReady) {
+      sdpReady = true; sdpInner = ev.source; sdpInnerOrigin = ev.origin;
+      if (pendingReveal) { const f = pendingReveal; pendingReveal = null; f(); }
+    } else if (t === 'SDP_PREFETCH_REQUEST') {
+      const out = {};
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const k = sessionStorage.key(i);
+        if (k && k.indexOf(PREFIX) === 0) out[k] = sessionStorage.getItem(k);
+      }
+      ev.source.postMessage({ type: 'SDP_PREFETCH_DATA', data: out }, ev.origin);
+    }
+  });
+
+  /* ---------- Routing ---------- */
+  function load(url) { main.src = url; }
+  const clean = () => history.replaceState({}, document.title, location.pathname);
+
+  startPrefetch();
+
+  /* logout: ล้างข้อมูลฝั่ง wrapper แล้วกลับหน้า login */
+  if (params.has('_logout')) {
+    clean();
+    try {
+      Object.keys(sessionStorage).forEach(k => { if (k.indexOf(PREFIX) === 0) sessionStorage.removeItem(k); });
+    } catch (e) {}
+    load(BASE + '?action=login');
+    return;
+  }
+
+  if (params.get('loginError')) {
+    const msg = params.get('loginError'); clean();
+    Swal.fire({ icon: 'error', title: 'เข้าสู่ระบบไม่สำเร็จ', text: msg, confirmButtonText: 'ตกลง',
+                allowOutsideClick: false, allowEscapeKey: false, customClass: { popup: 'rounded-4 shadow-lg' } })
+      .then(() => load(BASE + '?action=login'));
+    return;
+  }
+
+  const token = params.get('token');
+  if (token) {
+    const role = params.get('role') || '', provider = params.get('provider') || 'google';
+    const act = (role === 'admin' || role === 'staff' || role === 'sdp_staff') ? 'admin' : 'user';
+    clean();
+    Swal.fire({ icon: 'success', title: 'เข้าสู่ระบบสำเร็จ', toast: true, position: 'top', showConfirmButton: false,
+                timer: 2200, timerProgressBar: true, customClass: { popup: 'rounded-4 shadow' } });
+    load(BASE + '?action=' + act + '&token=' + encodeURIComponent(token) + '&role=' + encodeURIComponent(role) + '&provider=' + encodeURIComponent(provider));
+    return;
+  }
+
+  if (params.get('action') === 'sdpRebook') {
+    const rb = params.get('rb') || '', m = params.get('m') || '', src = params.get('src') || '';
+    if (/^[0-9a-f-]{36}$/i.test(rb)) {
+      clean();
+      let u = BASE + '?action=sdpRebook&rb=' + encodeURIComponent(rb);
+      if (m === 'change') u += '&m=change';
+      if (/^[a-z_]{2,20}$/.test(src)) u += '&src=' + encodeURIComponent(src);
+      load(u); return;
+    }
+  }
+
+  const ticket = params.get('ticket');
+  if (ticket && /^[0-9a-f-]{36}$/i.test(ticket)) {
+    const card = params.get('card') || '', src = params.get('src') || '';
+    clean();
+    let u = BASE + '?action=sdpBooking&ticket=' + encodeURIComponent(ticket);
+    if (/^[A-Za-z0-9]{4,10}$/.test(card)) u += '&card=' + encodeURIComponent(card);
+    if (/^[a-z_]{2,20}$/.test(src)) u += '&src=' + encodeURIComponent(src);
+    load(u); return;
+  }
+
+  load(BASE + '?action=login');
+  main.addEventListener('load', function once() {
+    main.removeEventListener('load', once);
+    (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => setTimeout(createSdpFrame, 400));
+  });
+})();
+</script>
+</body>
+</html>
