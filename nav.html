@@ -15,7 +15,7 @@
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
   integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
   crossorigin="anonymous" referrerpolicy="no-referrer" />
-
+<!-- ✅ SweetAlert2 (สำคัญที่สุด) -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <style>
@@ -83,7 +83,7 @@
       background-repeat: no-repeat;
     }
     
-
+  /* ส่วนล่าง: 4 จุดเด่น + คลื่น ชิดขอบล่างจอเสมอ */
   #home-page .hp-foot {
   flex: 0 0 auto;
   width: 100%;
@@ -93,7 +93,7 @@
   background-repeat: no-repeat;
 }
 
-  
+    /* ปุ่มจริง วางทับการ์ดแต่ละใบในรูป (ค่าเป็น % ของ .hp-main) */
     #home-page .card-btn {
       position: absolute;
       left: 4.8%;
@@ -126,7 +126,7 @@
     #card-2 { top: 63.07%; }
     #card-3 { top: 81.62%; }
 
- 
+    /* ข้อความในปุ่ม (ตัวอักษรจริง — แก้ได้ใน HTML) */
     #home-page .card-text {
       position: absolute;
       left: calc(var(--u) * 236);
@@ -158,7 +158,7 @@
 #home-page .card-btn.lc-cover{ background:var(--cover)!important; box-shadow:0 0 0 8px var(--cover)!important; border-radius:0!important; pointer-events:none }
 #home-page .card-btn.lc-cover .card-text{ display:none }
 
- 
+    /* .container (กล่องต้อนรับหลังล็อกอิน) ลอยทับหน้า ไม่ดันเนื้อหา */
     .container {
       position: fixed;
       inset: 0;
@@ -191,8 +191,8 @@
 
     .swal2-input::placeholder {
   color: var(--color-placeholder);
-  font-weight: 400; 
-  opacity: 0.7;     
+  font-weight: 400; /* เปลี่ยนเป็น 400 เพื่อให้เป็นตัวอักษรความหนาปกติ */
+  opacity: 0.7;     /* ปรับความโปร่งใสให้จางลง (ลองปรับลด/เพิ่มเลขนี้ได้ เช่น 0.6 ถึง 0.8) */
   width: 100%; 
 }
 
@@ -267,7 +267,7 @@
       box-shadow: var(--shadow-hover);
     }
 
-
+    /* ✅ CSS สำหรับ progress bar ตาม icon */
 .swal2-popup.swal2-icon-success .swal2-timer-progress-bar {
   background-color: #28a745 !important;
 }
@@ -318,7 +318,7 @@
 .swal2-image {
   border: none;
   box-shadow: none;
-  border-radius: 8px; 
+  border-radius: 8px; /* หรือใช้ 50% ถ้าต้องการให้เป็นวงกลม */
 }
 
   .lds-wave {
@@ -358,7 +358,7 @@
   border: 1px solid #ddd;
   transition: all 0.3s ease-in-out;
 
- 
+  /* ✅ เพิ่มสีข้อความให้ชัดใน light mode */
   color: #f2eddd;
   background-color: #9AA090;
 }
@@ -1137,7 +1137,7 @@
 ██║  ██║██║  ██╗
 ╚═╝  ╚═╝╚═╝  ╚═╝ 
         
-  99AK66 — Senior Medical Technologist
+  Anas Kado — Senior Medical Technologist
   Blood Bank, Yala Hospital (2013–Present)
   The Last Dance
   </pre>
@@ -1177,11 +1177,11 @@ window.addEventListener('message', function (e) {
 try { window.top.postMessage({ type: 'PWD_HELLO' }, WRAPPER_ORIGIN); } catch (e) {}
 
 let failedLoginAttempts = 0;
-
+// ตัวแปรเก็บสถานะสร้างรหัสผ่านอัตโนมัติ
 let isAutoPassword = false;
 
 
-
+// ✅ แบบเปิดใช้งานได้ทันที
 window.addEventListener('load', function () {
   const savedLockoutTime = localStorage.getItem('lockoutTime');
 
@@ -1193,9 +1193,9 @@ window.addEventListener('load', function () {
   showMenu();
 }); 
 async function handleLockout() {
-  
+  // เซ็ตเวลา lockout 5 นาทีใน localStorage
   if (!localStorage.getItem('lockoutTime')) {
-    const countdownTime = 10 * 60 * 1000;
+    const countdownTime = 10 * 60 * 1000; // 10 นาที
     const endTime = Date.now() + countdownTime;
     localStorage.setItem('lockoutTime', endTime);
   }
@@ -1208,8 +1208,8 @@ async function handleLockout() {
       clearInterval(countdown);
       localStorage.removeItem('lockoutTime');
       Swal.close();
-      failedLoginAttempts = 0; 
-      showLogin(); 
+      failedLoginAttempts = 0; // รีเซ็ตจำนวนครั้งผิด
+      showLogin(); // เปิดฟอร์มล็อกอินใหม่ให้กรอก
       return;
     }
 
@@ -1229,7 +1229,7 @@ async function handleLockout() {
     timerProgressBar: true,
     allowOutsideClick: false,
     showConfirmButton: false,
-    timer: 10 * 60 * 1000, 
+    timer: 10 * 60 * 1000, // 10 นาที
     didOpen: () => {
       Swal.showLoading();
     },
@@ -1269,7 +1269,7 @@ window.addEventListener('resize', setHomeUnit);
       const el = document.getElementById('ak-signature');
       if (el) el.style.display = '';
     }
-  } catch (e) {  }
+  } catch (e) { /* ถ้าอ่านวันที่ไม่ได้ ให้ซ่อนไว้ */ }
 })();
 
 
@@ -1377,7 +1377,7 @@ async function showLogin() {
       const placeholder = popup.querySelector('#login-buttons-placeholder');
       
       if (actions && placeholder) {
-     
+        // สร้างปุ่มลงทะเบียนแบบไม่มีเอฟเฟกต์ เพื่อนำไปวางไว้แถวเดียวกับปุ่ม เข้าสู่ระบบ และ กลับ
         const registerButton = document.createElement('button');
         registerButton.type = 'button';
         registerButton.className = 'register-btn';
@@ -1387,7 +1387,7 @@ async function showLogin() {
           showRegisterChoice();
         };
 
-    
+        // แทรกปุ่มลงทะเบียนไว้ก่อนปุ่มยืนยัน
         actions.insertBefore(registerButton, actions.firstChild);
         placeholder.replaceWith(actions);
         
@@ -1481,9 +1481,9 @@ async function showLogin() {
             timestamp: Date.now()
           };
           
-        
+          // localStorage.setItem('sessionInfo', JSON.stringify(sessionInfo));
 
-          localStorage.removeItem('sessionInfo');   
+          localStorage.removeItem('sessionInfo');   // ล้าง key เก่า (legacy)
 localStorage.setItem(sessionKeyForRole(result.role), JSON.stringify(sessionInfo));
 
           Swal.close();
@@ -1639,7 +1639,7 @@ async function showRegisterChoice() {
     allowOutsideClick: false,
     buttonsStyling: false,
     customClass: {
-      cancelButton: 'swal2-styled-cancel-custom' 
+      cancelButton: 'swal2-styled-cancel-custom' // สามารถไปแต่งเพิ่มที่ Global CSS ได้ถ้าต้องการ
     },
     didOpen: () => {
       const swal = Swal.getPopup();
@@ -1655,7 +1655,7 @@ async function showRegisterChoice() {
     }
   });
 
- 
+  // 1. ตรวจสอบกรณีผู้ใช้กดยยกเลิก หรือไม่ได้เลือก Role
   if (dismiss === Swal.DismissReason.cancel || !result.role) {
     console.log('❌ ยกเลิกการลงทะเบียน — กลับสู่เมนูหลัก');
     showMenu();
@@ -1664,11 +1664,11 @@ async function showRegisterChoice() {
 
   const roleChoice = result.role;
 
- 
+  // 2. จัดการเงื่อนไขตามประเภท Role ที่เลือก (แก้ไขจากโค้ดเดิมที่ซ้ำซ้อนและผิดโครงสร้าง)
   if (roleChoice === 'user') {
   showRegister('user');
 } else if (roleChoice === 'staff' || roleChoice === 'sdp_staff') {
-  const requested = await showRequestCode(roleChoice); 
+  const requested = await showRequestCode(roleChoice); // ✅ แก้ตรงนี้
   if (requested) {
     showRegister(roleChoice);
   } else {
@@ -1677,7 +1677,7 @@ async function showRegisterChoice() {
 }
 }
 
-
+// ขอรหัสยืนยันเจ้าหน้าที่
 async function showRequestCode(role) {
   role = role || 'staff';
   const roleLabel = role === 'sdp_staff' ? 'เจ้าหน้าที่ SDP' : 'เจ้าหน้าที่ทั่วไป';
@@ -1733,15 +1733,15 @@ async function showRequestCode(role) {
           allowOutsideClick: false, confirmButtonText: 'ตกลง'
         }).then(() => resolve(false));
       })
-      .generateVerificationCode(email, role);
+      .generateVerificationCode(email, role); // ✅ ส่ง role ไปด้วย
   });
 }
 
-
+// ลงทะเบียน
 async function showRegister(role = 'user') {
   const isStaff = role === 'staff' || role === 'sdp_staff'; 
 
-
+  // --- ฟังก์ชันย่อย: ยืนยันข้อมูลเพิ่มเติมสำหรับ Merge Email ---
   async function askExtraVerification() {
     const { value, dismiss } = await Swal.fire({
       title: '<strong style="font-size: 19px;">ยืนยันข้อมูลผู้บริจาค</strong>',
@@ -1817,7 +1817,7 @@ async function showRegister(role = 'user') {
     return value;
   }
 
-
+  // --- ฟังก์ชันย่อย: จัดการรวมอีเมล ---
   async function handleMergeEmail(oldEmail, newEmail) {
     const confirmMerge = await Swal.fire({
       icon: 'question',
@@ -1986,7 +1986,7 @@ async function showRegister(role = 'user') {
             container.classList.add('checked-state');
           }
 
-          
+          // คลิกที่กรอบเพื่อ Toggle เช็คบ็อกซ์และสลับสี
           container.addEventListener('click', (e) => {
             if (e.target !== toggle) {
               toggle.checked = !toggle.checked;
@@ -2152,9 +2152,9 @@ function registerUserFinal(username, password, name, role, code, email) {
   google.script.run
     .withSuccessHandler((result) => {
       if (result.success) {
-      
+        // แสดงรหัสผ่านให้ user ดู หลังลงทะเบียนสำเร็จ
         showPasswordAfterRegister(password, email).then(() => {
-        
+          // ไปหน้า login หลังส่งอีเมลสำเร็จ
           Swal.fire({
             icon: 'success',
             title: '🎉 ลงทะเบียนสำเร็จ!',
@@ -2172,11 +2172,11 @@ function registerUserFinal(username, password, name, role, code, email) {
         }).then(() => showRegister(role));
       }
     })
-    
+    // ✅ อย่าลืมเพิ่ม email เข้าไปตรงนี้ด้วย
     .registerUserWithVerification(username, password, name, role, code, email);
 }
 
-
+// ปรับ showPasswordAfterRegister เป็น async function คืน Promise เพื่อใช้ then()
 async function showPasswordAfterRegister(password, email) {
   return new Promise((resolve) => {
     Swal.fire({
@@ -2193,11 +2193,11 @@ async function showPasswordAfterRegister(password, email) {
         const input = document.getElementById('generated-password');
         const emailBtn = document.getElementById('email-btn');
 
-       
+        // ป้องกันคลิกซ้ำ
         emailBtn.disabled = false;
 
         const onClickSendEmail = () => {
-          emailBtn.disabled = true;  
+          emailBtn.disabled = true;  // ปิดปุ่มกันคลิกซ้ำ
           const emailValue = email;
           const passwordValue = input.value;
 
@@ -2220,7 +2220,7 @@ Swal.fire({
   allowOutsideClick: false,
   allowEscapeKey: false,
   didClose: () => {
-    resolve(); 
+    resolve(); // ปิด Promise เมื่อ Swal ปิดเองจาก timer
   }
 });
             })
@@ -2231,7 +2231,7 @@ Swal.fire({
             .sendPasswordToEmail(emailValue, passwordValue);
         };
 
-        emailBtn.addEventListener('click', onClickSendEmail, { once: true });
+        emailBtn.addEventListener('click', onClickSendEmail, { once: true }); // ตั้งให้ฟังชันกดครั้งเดียว
       }
     });
   });
@@ -2258,7 +2258,7 @@ function loginWithSocial(provider) {
 
   google.script.run
     .withSuccessHandler(url => {
-      window.top.location.href = url; 
+      window.top.location.href = url; // ออกจาก iframe sandbox ไป OAuth provider จริง
     })
     .withFailureHandler(err => {
       Swal.fire('❌ ผิดพลาด', err.message || 'ไม่สามารถเชื่อมต่อได้', 'error');
@@ -2267,7 +2267,7 @@ function loginWithSocial(provider) {
 }
 
 function isPasswordStrong(password) {
- 
+  // if (password.length < 12) return { valid: false, message: 'รหัสผ่านต้องมีความยาวอย่างน้อย 12 ตัวอักษร' };
   if (password.length < 6) return { valid: false, message: 'รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร' };
   if (!/\d/.test(password)) return { valid: false, message: 'รหัสผ่านต้องมีตัวเลขอย่างน้อย 1 ตัว' };
   if (!/[a-zA-Z]/.test(password)) return { valid: false, message: 'รหัสผ่านต้องมีตัวอักษรภาษาอังกฤษอย่างน้อย 1 ตัว' };
@@ -2294,7 +2294,7 @@ function requestLocationPromise() {
         ok: true,
         lat: pos.coords.latitude,
         lng: pos.coords.longitude,
-        accuracy: pos.coords.accuracy  
+        accuracy: pos.coords.accuracy   // ✅ เพิ่มบรรทัดนี้
       }),
       err => resolve({
         ok: false,
@@ -9769,7 +9769,7 @@ function destText(N) {
     var view = root.querySelector('.nv-view'); if (!view) return;
     var floorFn = null;
 
-  
+    /* ต้องเพิ่ม window.bupFloorSheet_ = floorSheet_; ใน v6 (ดูวิธีแก้) — ถ้ายังไม่เพิ่ม จะลองอ่านจากปุ่มเก่า แล้วถอยไปใช้ bupSheetFloor_ */
     if (typeof window.bupFloorSheet_ === 'function') floorFn = window.bupFloorSheet_;
     step('เก็บ handler เดิม', function () {
       if (floorFn) return;
@@ -9896,7 +9896,7 @@ function destText(N) {
 (function () {
   'use strict';
   var NS = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-  var IC = {  
+  var IC = {   /* Lucide */
     play: '<polygon points="6 3 20 12 6 21 6 3"/>',
     pause: '<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
     stop: '<rect x="3" y="3" width="18" height="18" rx="2"/>',
@@ -9908,7 +9908,7 @@ function destText(N) {
   };
   function svg(k) { return '<svg ' + NS + '>' + IC[k] + '</svg>'; }
 
-
+  /* ---------- หยุดทุกอย่างแต่คงสถานะ (ใช้ร่วมกันทั้ง pause และ stop) ---------- */
   function halt_(N) {
     var A = window.BUP_AST;
     N.started = false;
@@ -9931,7 +9931,7 @@ function destText(N) {
     try { N.el.arrow.style.display = 'none'; } catch (e) {}
   }
 
-
+  /* ---------- กระทำของปุ่ม ---------- */
   function onPause() {
     var N = BUP_NAV; if (!N || !N.started) return;
     halt_(N); N.paused = true; bupSheetClose_();
@@ -9951,13 +9951,13 @@ function destText(N) {
     var N = BUP_NAV; if (!N || N.started) return;
     if (N.paused) { bupSheetClose_(); window.bupNavStart(); bupPop_('ok', 'นำทางต่อ', 'resume'); }
     else if (N.picked) bupNavReady_();
-    else bupSheetGo_();                                  
+    else bupSheetGo_();                                   // หยุดไปแล้ว/ยังไม่เลือก → เลือกห้องใหม่
     sync();
   }
   var _s = window.bupNavStart;
   window.bupNavStart = function () { var N = BUP_NAV; if (N) N.paused = false; return _s.apply(this, arguments); };
 
- 
+  /* ไม่พูด/ไม่คำนวณเสียงนำทางตอน pause หรือยังไม่เริ่ม */
   var _t = window.bupAssistTick_;
   window.bupAssistTick_ = function () { var N = BUP_NAV; if (N && !N.started) return; return _t.apply(this, arguments); };
 
@@ -10112,14 +10112,14 @@ function destText(N) {
   Object.assign(BUP_T.en, { lookTarget: 'Almost there. Look for the target picture.', arrivedQr: 'You have arrived' });
   var cache = {};
 
- 
+  /* ชั้นตรงกันจริงเท่านั้น (ชั้นห้องไม่ทราบ = ไม่ผ่าน) */
   function sameFloor(N, r) {
     var tf = bupFloorOf_(r);
     return tf != null && N.floor != null && N.floor === tf;
   }
   function arrived(N) { return !!(N.tier && N.tier.arrived === N.plan.final); }
 
- 
+  /* วินิจฉัย: บอกชั้นผู้ใช้/ชั้นห้องทุกครั้งที่เลือกจุดหมาย */
   var _pick = window.bupNavPick_;
   window.bupNavPick_ = function (i) {
     var N = BUP_NAV, r = N && N.rooms[i];
@@ -10133,7 +10133,7 @@ function destText(N) {
     return out;
   };
 
- 
+  /* ห้องที่มี QR Mark: ห้ามเป็น "ถึง" จากระยะอย่างเดียว */
   var _st = window.bupAstState_;
   window.bupAstState_ = function (N) {
     var s = _st.apply(this, arguments); if (!s) return s;
@@ -10143,7 +10143,7 @@ function destText(N) {
     if (r.qr) s.st = arrived(N) ? 'arrived' : (s.st === 'arrived' ? 'ok' : s.st);
     return s;
   };
-
+  /* ข้อความ "ถึงบริเวณจุดหมายแล้ว" ของ nav patch (ที่ 20 ม.) ต้องไม่ถูกมองว่าถึงจริง */
   var _hint = window.bupNavHint;
   window.bupNavHint = function (t, w) {
     var N = BUP_NAV;
@@ -10197,12 +10197,12 @@ function tick() {
   var A = window.bupRadii_ ? bupRadii_(r).arrive : 2;
 
   if (q && p.src === 'qr' && dQr <= 1)
-    return arrive(N, r); 
+    return arrive(N, r); // ±1 ม. เฉพาะพิกัดที่มาจาก QR fix
 
   if ((dRoom <= A || dQr <= A) && !t.look) { t.look = 1; bupAstSayK_('lookTarget', null, true, 'ok');
 
     if (q) showTarget(N, r);
-    else arrive(N, r); 
+    else arrive(N, r); // ห้องเก่าไม่มี QR → ใช้วงใน
   }
 }
   var _t = window.bupAssistTick_;
@@ -10213,7 +10213,7 @@ function tick() {
 <script>
 (function () {
   'use strict';
- 
+  /* ถึงจริง = ผ่านขั้น arrive() เท่านั้น (ห้องมี QR) · ห้องไม่มี QR = ≤ วงใน เหมือนเดิม */
   window.bupFloorOk_ = window.bupFloorOk_ || function () { return true; };
   var _u = window.bupNavUpdate;
   window.bupNavUpdate = function () {
@@ -10224,7 +10224,7 @@ function tick() {
         var p = bupPos_(N);
         if (p) {
           var d = bupDist_(p.lat, p.lng, +r.lat, +r.lng);
-        
+          /* ทำให้ arrived_ (≤20 ม.) ไม่เป็นจริง จนกว่าจะถึงจริง: ขยับตำแหน่งตัดสินชั่วคราวไม่ได้ จึงเปิดลูกศรคืนหลังเรียกเดิม */
           _u.apply(this, arguments);
          if (d > (window.bupRadii_ ? bupRadii_(r).arrive : 2) && N.el.arrow && N.rawR && N.Rs) {
             var s = bupAstState_(N);
@@ -10330,7 +10330,7 @@ function tick() {
       tell(e); throw e;
     });
   };
-
+  /* ตรวจว่า iframe ได้สิทธิ์กล้องหรือไม่ */
   try {
     if (document.featurePolicy && !document.featurePolicy.allowsFeature('camera'))
       console.error('[camera] หน้านี้ไม่ได้รับสิทธิ์กล้องจาก iframe: เพิ่ม allow="camera; geolocation" ที่ wrapper');
