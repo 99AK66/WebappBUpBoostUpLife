@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<button id="b" style="font-size:20px;padding:14px">ทดสอบกล้อง + GPS</button>
+<video id="v" playsinline muted autoplay style="width:100%;margin-top:10px"></video>
+<pre id="o"></pre>
+<script>
+b.onclick = async () => {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
+    v.srcObject = s; o.textContent += 'กล้อง OK\n';
+  } catch (e) { o.textContent += 'กล้อง พัง: ' + e.name + '\n'; }
+  navigator.geolocation.getCurrentPosition(
+    p => o.textContent += 'GPS OK ±' + Math.round(p.coords.accuracy) + ' ม.\n',
+    e => o.textContent += 'GPS พัง: ' + e.message + '\n', { enableHighAccuracy: true });
+};
+</script>
