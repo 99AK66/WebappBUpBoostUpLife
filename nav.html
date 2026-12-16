@@ -1013,18 +1013,30 @@
 
   <body>
 
-    <script>
+<script>
 (function () {
   var URL_ = 'https://script.google.com/macros/s/AKfycbw0A1i3pUMMrE6swKtj757qNa5o_Ev-6nf8RysOzPEVQOEu6stxAp2xznzjSnjVmxI49g/exec';
+  var SV_ST = '';   // session เจ้าหน้าที่ อยู่ในหน่วยความจำของหน้านี้เท่านั้น
   function make(ok, fail) {
     return new Proxy({}, { get: function (_, k) {
       if (k === 'withSuccessHandler') return function (f) { return make(f, fail); };
       if (k === 'withFailureHandler') return function (f) { return make(ok, f); };
       return function () {
         var args = [].slice.call(arguments);
-        fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: k, args: args }) })
+        fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: k, args: args, st: SV_ST }) })
           .then(function (r) { return r.json(); })
-          .then(function (j) { if (j && j.ok) { if (ok) ok(j.data); } else if (fail) fail(new Error((j && j.error) || 'error')); })
+          .then(function (j) {
+            if (j && j.ok) {
+              var d = j.data;
+              if (k === 'getStaffNameByCode' && d && d.st) { SV_ST = d.st; d = { name: d.name }; }
+              if (ok) ok(d);
+            } else {
+              if (j && j.error === 'session') {
+                SV_ST = ''; window.__svStaff = null;
+                if (fail) fail(new Error('เซสชันเจ้าหน้าที่หมดอายุ กรุณาปิดแล้วเข้าโหมดสำรวจใหม่ด้วยรหัส'));
+              } else if (fail) fail(new Error((j && j.error) || 'error'));
+            }
+          })
           .catch(function (e) { if (fail) fail(e); });
       };
     } });
@@ -1038,7 +1050,6 @@
   } };
 })();
 </script>
-
 
 <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
