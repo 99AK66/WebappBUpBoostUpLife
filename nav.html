@@ -15,7 +15,7 @@
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
   integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
   crossorigin="anonymous" referrerpolicy="no-referrer" />
-
+<!-- ✅ SweetAlert2 (สำคัญที่สุด) -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <style>
@@ -45,25 +45,25 @@
       color: var(--color-text);
     }
 
-  
+    /* ===== หน้าแรก: เต็มความสูงจอมือถือ (ไม่เห็นพื้นหลังสีเขียวที่ขอบล่าง) ===== */
     html { background: #f4fafd; }
     body { min-height: 100vh; min-height: 100dvh; }
 
     #home-page {
-   
+      /* 1 หน่วย = 1 พิกเซลของรูปต้นฉบับ (กว้าง 941) — ใช้สเกลตัวอักษรตามรูป */
       --u: calc(min(100vw, 520px) / 941);
       position: relative;
       width: 100%;
       max-width: 580px;
       margin: 0 auto;
       min-height: 100vh;
-      min-height: 100dvh;          
+      min-height: 100dvh;          /* ตามความสูงจริงของจอ แม้แถบเบราว์เซอร์ยุบ/ขยาย */
       display: flex;
       flex-direction: column;
       background: #f4fafd;
     }
 
-
+/* ส่วนบน: โลโก้ + มาสคอต + การ์ด (สัดส่วนคงที่ตามรูป) */
 #home-page .hp-main {
   position: relative;
   flex: 0 0 auto;
@@ -74,7 +74,7 @@
   background-repeat: no-repeat;
 }
 
-  
+    /* ช่องว่างยืดได้ — เติมสีพื้นเดียวกับรอยต่อของรูป ไม่เห็นเส้น */
     #home-page .hp-fill {
       flex: 1 1 auto;
       min-height: 0;
@@ -83,7 +83,7 @@
       background-repeat: no-repeat;
     }
     
-  
+  /* ส่วนล่าง: 4 จุดเด่น + คลื่น ชิดขอบล่างจอเสมอ */
   #home-page .hp-foot {
   flex: 0 0 auto;
   width: 100%;
@@ -93,7 +93,7 @@
   background-repeat: no-repeat;
 }
 
- 
+    /* ปุ่มจริง วางทับการ์ดแต่ละใบในรูป (ค่าเป็น % ของ .hp-main) */
     #home-page .card-btn {
       position: absolute;
       left: 4.8%;
@@ -126,7 +126,7 @@
     #card-2 { top: 63.07%; }
     #card-3 { top: 81.62%; }
 
-    
+    /* ข้อความในปุ่ม (ตัวอักษรจริง — แก้ได้ใน HTML) */
     #home-page .card-text {
       position: absolute;
       left: calc(var(--u) * 236);
@@ -158,7 +158,7 @@
 #home-page .card-btn.lc-cover{ background:var(--cover)!important; box-shadow:0 0 0 8px var(--cover)!important; border-radius:0!important; pointer-events:none }
 #home-page .card-btn.lc-cover .card-text{ display:none }
 
-   
+    /* .container (กล่องต้อนรับหลังล็อกอิน) ลอยทับหน้า ไม่ดันเนื้อหา */
     .container {
       position: fixed;
       inset: 0;
@@ -191,8 +191,8 @@
 
     .swal2-input::placeholder {
   color: var(--color-placeholder);
-  font-weight: 400; 
-  opacity: 0.7;     
+  font-weight: 400; /* เปลี่ยนเป็น 400 เพื่อให้เป็นตัวอักษรความหนาปกติ */
+  opacity: 0.7;     /* ปรับความโปร่งใสให้จางลง (ลองปรับลด/เพิ่มเลขนี้ได้ เช่น 0.6 ถึง 0.8) */
   width: 100%; 
 }
 
@@ -267,7 +267,7 @@
       box-shadow: var(--shadow-hover);
     }
 
-
+    /* ✅ CSS สำหรับ progress bar ตาม icon */
 .swal2-popup.swal2-icon-success .swal2-timer-progress-bar {
   background-color: #28a745 !important;
 }
@@ -308,7 +308,7 @@
 .swal2-icon-custom {
   font-size: 1.5rem;
   animation: bounceOnce 1.2s ease forwards;
-  cursor: pointer; 
+  cursor: pointer; /* เปลี่ยน cursor เมื่อ hover */
 }
 
 .swal2-icon-custom:hover {
@@ -318,7 +318,7 @@
 .swal2-image {
   border: none;
   box-shadow: none;
-  border-radius: 8px;
+  border-radius: 8px; /* หรือใช้ 50% ถ้าต้องการให้เป็นวงกลม */
 }
 
   .lds-wave {
@@ -358,7 +358,7 @@
   border: 1px solid #ddd;
   transition: all 0.3s ease-in-out;
 
- 
+  /* ✅ เพิ่มสีข้อความให้ชัดใน light mode */
   color: #f2eddd;
   background-color: #9AA090;
 }
@@ -369,9 +369,11 @@
     background-color: #1e1e1e;
   }
 }
+
 /* =====================================================
    OTP — ช่องรหัสยืนยัน 6 ช่อง
 ===================================================== */
+
 .otp-label {
   display: block;
   text-align: center;
@@ -417,9 +419,11 @@
   outline: none;
   box-shadow: 0 0 5px rgba(0, 188, 212, 0.6);
 }
+
 /* =====================================================
    SweetAlert — ฟอร์มค้นหา
 ===================================================== */
+
 .no-email-search-popup {
   width: min(92vw, 420px) !important;
   max-height: 92vh !important;
@@ -442,9 +446,11 @@
 .no-email-search-actions {
   margin-top: 14px !important;
 }
+
 /* =====================================================
    มือถือจอเล็ก
 ===================================================== */
+
 @media (max-width: 380px) {
 
   .otp-container {
@@ -497,9 +503,11 @@
   line-height: 1.6;
   word-break: break-word;
 }
+
 /* =====================================================
    มือถือจอเล็ก
 ===================================================== */
+
 @media (max-width: 380px) {
 
   .pdf-mobile-popup {
@@ -515,9 +523,11 @@
   }
 
 }
+
 /* =====================================================
    ปุ่ม SweetAlert[ 📄 ดาวน์โหลดอีกครั้ง ] [ ↩️ กลับเมนูหลัก ] — ให้อยู่บรรทัดเดียวกัน
 ===================================================== */
+
 .pdf-mobile-actions {
   display: flex !important;
   flex-direction: row !important;
@@ -551,9 +561,11 @@
   }
 
 }
+
 /* =====================================================
    GPS / Location SweetAlert — Mobile UI
 ===================================================== */
+
 .gps-mobile-popup {
   width: min(92vw, 420px) !important;
   max-height: 92vh !important;
@@ -593,9 +605,12 @@
   font-size: 0.85rem !important;
   padding: 10px 8px !important;
 }
+
+
 /* =====================================================
    มือถือจอเล็ก
 ===================================================== */
+
 @media (max-width: 380px) {
 
   .gps-mobile-popup {
@@ -622,7 +637,7 @@
 }
 
 
-
+/* ปรับแต่ง SweetAlert2 ให้ใช้งานบนมือถือได้พอดีจอ */
 @media (max-width: 600px) {
   .swal2-mobile-popup {
     width: 92% !important;
@@ -634,9 +649,12 @@
     font-size: 14px !important;
   }
 }
+
+
 /* =========================================================
    BUP WELCOME
 ========================================================= */
+
 .bup-welcome-screen {
   position: fixed;
   inset: 0;
@@ -767,9 +785,11 @@
   margin-left: 5px;
   font-size: 18px;
 }
+
 /* =========================================================
    WELCOME SECONDARY BUTTONS
 ========================================================= */
+
 .bup-welcome-secondary {
   width: 100%;
 
@@ -884,9 +904,11 @@
     transform: scaleX(0);
   }
 }
+
 /* =========================================================
    BUP PAGE TRANSITION
 ========================================================= */
+
 .bup-page-transition {
 
   position: fixed;
@@ -915,6 +937,7 @@
   opacity: 1;
 }
 
+
 .bup-transition-content {
 
   display: flex;
@@ -927,6 +950,9 @@
 
   text-align: center;
 }
+
+
+/* Spinner */
 
 .bup-transition-spinner {
 
@@ -1013,30 +1039,121 @@
 
   <body>
 
+    <div id="bup-bg" aria-hidden="true"><div id="bup-particles"></div></div>
+
+    <div id="home-page">
+      <div class="hp-main">
+
+
+        <button type="button" class="card-btn" id="card-1" data-action="sdpBooking" aria-label="จองบริจาค SDP">
+          <span class="card-text">
+            <span class="card-title">จองบริจาค SDP</span>
+            <span class="card-desc">จองคิวบริจาคเกล็ดเลือดล่วงหน้า<br>สะดวก รวดเร็ว ไม่ต้องรอคิว</span>
+          </span>
+        </button>
+
+        <button type="button" class="card-btn" id="card-2" data-action="login" aria-label="เข้าสู่ระบบ">
+          <span class="card-text">
+            <span class="card-title">เข้าสู่ระบบ</span>
+            <span class="card-desc">สำหรับผู้บริจาคโลหิตและเจ้าหน้าที่<br>BUP • Boost Up Life</span>
+          </span>
+        </button>
+
+        <button type="button" class="card-btn" id="card-3" data-action="searchNoEmail" aria-label="ค้นหาผลการบริจาคโลหิต">
+          <span class="card-text">
+            <span class="card-title">ค้นหาผลการบริจาคโลหิต</span>
+            <span class="card-desc">สำหรับผู้ไม่มีหรือไม่กรอกอีเมล<br>(สำหรับผู้มีบัตรประชาชน)</span>
+          </span>
+        </button>
+      </div>
+      <div class="hp-fill"></div>
+      <div class="hp-foot"></div>
+    </div>
+
+<iframe id="lc-html-frame" title="หน้าเข้าสู่ระบบ"></iframe>
+
+<div class="container d-flex align-items-center justify-content-center min-vh-100">
+
+  <div
+  id="p1"
+  class="bup-welcome-screen"
+  style="display:none;"
+>
+  <div class="bup-welcome-card">
+
+    <div class="bup-welcome-logo-wrap">
+      <img
+        class="bup-welcome-logo"
+        src="https://lh3.googleusercontent.com/d/127G8tNwhBd1y_JYvj9M4aSvmzjbuPfCr"
+        alt="BUP Boost Up Life"
+      >
+    </div>
+
+    <div id="welcome-message" class="bup-welcome-message"></div>
+
+<div class="bup-welcome-actions">
+
+  <button
+    type="button"
+    id="bupWelcomeContinueBtn"
+    class="bup-welcome-primary"
+  >
+    เข้าสู่ระบบต่อ <span>→</span>
+  </button>
+
+</div>
+
+    <div class="bup-welcome-progress">
+      <span id="bupWelcomeProgressBar"></span>
+    </div>
+
+  </div>
+</div>
+  
+    </div>
+
+<div class="text-center" id="ak-signature" style="display:none">
+  <pre style="
+    font-family: monospace;
+    white-space: pre;
+    font-size: 12px;
+    line-height: 1.3;
+    margin: 12px auto;
+    font-weight: normal;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    text-align: center;
+    color: #00e0ff;
+    text-shadow:
+      0 0 1px #00e0ff,
+      0 0 3px #00e0ff,
+      0 0 6px rgba(0, 224, 255, 0.5);
+  ">
+ █████╗ ██╗  ██╗
+██╔══██╗██║ ██╔╝
+███████║99AK66╔╝ 
+██╔══██║██╔═██╗ 
+██║  ██║██║  ██╗
+╚═╝  ╚═╝╚═╝  ╚═╝ 
+        
+  Anas Kado — Senior Medical Technologist
+  Blood Bank, Yala Hospital (2013–Present)
+  The Last Dance
+  </pre>
+</div>
 <script>
 (function () {
   var URL_ = 'https://script.google.com/macros/s/AKfycbw0A1i3pUMMrE6swKtj757qNa5o_Ev-6nf8RysOzPEVQOEu6stxAp2xznzjSnjVmxI49g/exec';
-  var SV_ST = '';   // session เจ้าหน้าที่ อยู่ในหน่วยความจำของหน้านี้เท่านั้น
   function make(ok, fail) {
     return new Proxy({}, { get: function (_, k) {
       if (k === 'withSuccessHandler') return function (f) { return make(f, fail); };
       if (k === 'withFailureHandler') return function (f) { return make(ok, f); };
       return function () {
         var args = [].slice.call(arguments);
-        fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: k, args: args, st: SV_ST }) })
+        fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: k, args: args }) })
           .then(function (r) { return r.json(); })
-          .then(function (j) {
-            if (j && j.ok) {
-              var d = j.data;
-              if (k === 'getStaffNameByCode' && d && d.st) { SV_ST = d.st; d = { name: d.name }; }
-              if (ok) ok(d);
-            } else {
-              if (j && j.error === 'session') {
-                SV_ST = ''; window.__svStaff = null;
-                if (fail) fail(new Error('เซสชันเจ้าหน้าที่หมดอายุ กรุณาปิดแล้วเข้าโหมดสำรวจใหม่ด้วยรหัส'));
-              } else if (fail) fail(new Error((j && j.error) || 'error'));
-            }
-          })
+          .then(function (j) { if (j && j.ok) { if (ok) ok(j.data); } else if (fail) fail(new Error((j && j.error) || 'error')); })
           .catch(function (e) { if (fail) fail(e); });
       };
     } });
@@ -1049,6 +1166,2854 @@
     } }
   } };
 })();
+</script>
+<script>
+
+      const WRAPPER_ORIGIN = 'https://99ak66.github.io';
+window.__hasWrapper = false;
+window.addEventListener('message', function (e) {
+  if (e.origin === WRAPPER_ORIGIN && e.data && e.data.type === 'WRAPPER_HERE') window.__hasWrapper = true;
+});
+try { window.top.postMessage({ type: 'PWD_HELLO' }, WRAPPER_ORIGIN); } catch (e) {}
+
+let failedLoginAttempts = 0;
+// ตัวแปรเก็บสถานะสร้างรหัสผ่านอัตโนมัติ
+let isAutoPassword = false;
+
+
+// ✅ แบบเปิดใช้งานได้ทันที
+window.addEventListener('load', function () {
+  const savedLockoutTime = localStorage.getItem('lockoutTime');
+
+  if (savedLockoutTime && Date.now() < parseInt(savedLockoutTime, 10)) {
+    handleLockout();
+    return;
+  }
+
+  showMenu();
+}); 
+async function handleLockout() {
+  // เซ็ตเวลา lockout 5 นาทีใน localStorage
+  if (!localStorage.getItem('lockoutTime')) {
+    const countdownTime = 10 * 60 * 1000; // 10 นาที
+    const endTime = Date.now() + countdownTime;
+    localStorage.setItem('lockoutTime', endTime);
+  }
+  const endTime = parseInt(localStorage.getItem('lockoutTime'), 10);
+
+  let countdown = setInterval(() => {
+    let remainingTime = endTime - Date.now();
+
+    if (remainingTime <= 0) {
+      clearInterval(countdown);
+      localStorage.removeItem('lockoutTime');
+      Swal.close();
+      failedLoginAttempts = 0; // รีเซ็ตจำนวนครั้งผิด
+      showLogin(); // เปิดฟอร์มล็อกอินใหม่ให้กรอก
+      return;
+    }
+
+    const minutes = Math.floor(remainingTime / 60000);
+    const seconds = Math.floor((remainingTime % 60000) / 1000);
+
+    Swal.update({
+      html: `กรอกรหัสผ่านอีกครั้งภายหลัง <span style="color:#f44336">${minutes}</span> นาที <span style="color:#f44336">${seconds}</span> วินาที`
+    });
+  }, 1000);
+
+  await Swal.fire({
+    position: 'center',
+    icon: 'error',
+    title: 'กรอกรหัสผิดเกินกำหนด',
+    html: `กรอกรหัสผ่านอีกครั้งภายหลัง 10 นาที`,
+    timerProgressBar: true,
+    allowOutsideClick: false,
+    showConfirmButton: false,
+    timer: 10 * 60 * 1000, // 10 นาที
+    didOpen: () => {
+      Swal.showLoading();
+    },
+    willClose: () => {
+      clearInterval(countdown);
+    }
+  });
+}
+
+// ============================================================
+// เมนูหลัก = หน้าแรก (#home-page) ที่มีปุ่มจริงทับการ์ดในรูป
+// ============================================================
+
+document.querySelectorAll('#home-page .card-btn').forEach(btn => {
+  btn.addEventListener('click', () => handleMenuAction(btn.dataset.action));
+});
+
+// ปรับหน่วยสเกลตัวอักษรให้ตรงกับความกว้างจริงของรูป
+function setHomeUnit() {
+  const hp = document.getElementById('home-page');
+  const mainEl = hp && hp.querySelector('.hp-main');
+  if (hp && mainEl && mainEl.clientWidth) hp.style.setProperty('--u', (mainEl.clientWidth / 941) + 'px');
+}
+setHomeUnit();
+window.addEventListener('resize', setHomeUnit);
+
+// แสดงลาย AK + ข้อความลายเซ็นทั้งชุด (#ak-signature) เฉพาะวันที่ 9 กันยายนของทุกปี (ตามเวลาไทย)
+// วันอื่นซ่อนทั้งชุด
+(function showSignatureOnSep9() {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Bangkok', month: 'numeric', day: 'numeric'
+    }).formatToParts(new Date());
+    const month = Number(parts.find(p => p.type === 'month').value);
+    const day = Number(parts.find(p => p.type === 'day').value);
+    if (month === 9 && day === 9) {
+      const el = document.getElementById('ak-signature');
+      if (el) el.style.display = '';
+    }
+  } catch (e) { /* ถ้าอ่านวันที่ไม่ได้ ให้ซ่อนไว้ */ }
+})();
+
+
+
+async function showLogin() {
+  const { value: credentials, dismiss } = await Swal.fire({
+    icon: 'question',
+    title: '🔐 เข้าสู่ระบบ',
+    html: `
+      <style>
+        .register-btn {
+          width: 100%;
+          height: 48px;
+          border-radius: 12px;
+          border: 2px solid #ffc6d0;
+          background-color: transparent;
+          color: #e57373;
+          font-weight: 600;
+          font-size: 14px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
+          margin-bottom: 0;
+          transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .register-btn:hover {
+          background-color: #fff0f3;
+          color: #d84343;
+        }
+      </style>
+
+      <div style="width:100%; max-width:380px; margin:0 auto; box-sizing:border-box;">
+        <!-- Email -->
+        <div style="text-align:left; margin-bottom:14px;">
+          <label style="display:block; margin:0 0 7px 3px; font-size:13px; font-weight:600; color:#666;">
+            📧 Email ผู้ใช้
+          </label>
+          <div style="position:relative; width:100%;">
+            <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:17px; z-index:2; pointer-events:none;">
+              ✉️
+            </span>
+            <input id="swal-username" class="swal2-input" placeholder="กรอก Email ของคุณ" style="width:100%; height:52px; box-sizing:border-box; margin:0; padding:0 14px 0 43px; border:1px solid #ddd; border-radius:14px; background:#f8f9fa; color:#222 !important; -webkit-text-fill-color:#222; font-size:16px; font-weight:500; caret-color:#222;">
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div style="text-align:left; margin-bottom:14px;">
+          <label style="display:block; margin:0 0 7px 3px; font-size:13px; font-weight:600; color:#666;">
+            🔑 รหัสผ่าน
+          </label>
+          <div style="position:relative; width:100%;">
+            <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:17px; z-index:2; pointer-events:none;">
+              🔒
+            </span>
+            <input id="swal-password" type="password" class="swal2-input" placeholder="กรอกรหัสผ่าน" style="width:100%; height:52px; box-sizing:border-box; margin:0; padding:0 14px 0 43px; border:1px solid #ddd; border-radius:14px; background:#f8f9fa; color:#222 !important; -webkit-text-fill-color:#222; font-size:16px; font-weight:500; caret-color:#222;">
+          </div>
+        </div>
+
+        <!-- ปุ่ม SweetAlert Placeholder -->
+        <div id="login-buttons-placeholder" style="width:100%; height:0; margin:0; padding:0;"></div>
+
+        <!-- Divider -->
+        <div style="display:flex; align-items:center; gap:10px; margin:18px 0 12px;">
+          <div style="flex:1; height:1px; background:#e5e5e5;"></div>
+          <span style="font-size:12px; color:#aaa; white-space:nowrap;">หรือ</span>
+          <div style="flex:1; height:1px; background:#e5e5e5;"></div>
+        </div>
+
+        <!-- Social Description -->
+        <p style="font-size:12px; color:#999; margin:0 0 12px; text-align:center;">
+          เข้าสู่ระบบด้วยบัญชี
+        </p>
+
+        <!-- Social Buttons -->
+        <div style="display:flex; gap:10px; width:100%;">
+
+
+          <!-- Google -->
+          <button type="button" onclick="loginWithSocial('google')" style="flex:1; min-width:0; height:48px; padding:0 8px; border-radius:12px; border:1px solid #ddd; background:#fff; color:#444; font-weight:600; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; box-sizing:border-box;">
+            <img src="https://www.google.com/favicon.ico" width="18" height="18" alt="Google">
+            <span>Google</span>
+          </button>
+
+          
+          <!-- LINE -->
+          <button type="button" onclick="loginWithSocial('line')" style="flex:1; min-width:0; height:48px; padding:0 8px; border-radius:12px; border:1px solid #06C755; background:#06C755; color:#fff; font-weight:600; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; box-sizing:border-box;">
+            <span style="display:flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:#fff; color:#06C755; font-size:7px; font-weight:900; flex-shrink:0;">LINE</span>
+            <span>LINE</span>
+          </button>
+        </div>
+      </div>
+    `,
+    confirmButtonText: '✅ เข้าสู่ระบบ',
+    showCancelButton: true,
+    cancelButtonText: '↩️ กลับ',
+    allowOutsideClick: false,
+    focusConfirm: false,
+    customClass: { popup: 'rounded-4 shadow-lg' },
+    
+    didOpen: () => {
+      const popup = Swal.getPopup();
+      const actions = popup.querySelector('.swal2-actions');
+      const placeholder = popup.querySelector('#login-buttons-placeholder');
+      
+      if (actions && placeholder) {
+        // สร้างปุ่มลงทะเบียนแบบไม่มีเอฟเฟกต์ เพื่อนำไปวางไว้แถวเดียวกับปุ่ม เข้าสู่ระบบ และ กลับ
+        const registerButton = document.createElement('button');
+        registerButton.type = 'button';
+        registerButton.className = 'register-btn';
+        registerButton.innerHTML = '🪪 ยังไม่มีบัญชี? ลงทะเบียนเข้าใช้งาน';
+        registerButton.onclick = () => {
+          Swal.close();
+          showRegisterChoice();
+        };
+
+        // แทรกปุ่มลงทะเบียนไว้ก่อนปุ่มยืนยัน
+        actions.insertBefore(registerButton, actions.firstChild);
+        placeholder.replaceWith(actions);
+        
+        actions.style.width = '100%';
+        actions.style.margin = '14px 0 0 0';
+        actions.style.padding = '0';
+        actions.style.display = 'flex';
+        actions.style.flexDirection = 'row';
+        actions.style.gap = '8px';
+        actions.style.boxSizing = 'border-box';
+        
+        const confirmButton = actions.querySelector('.swal2-confirm');
+        if (confirmButton) {
+          confirmButton.style.cssText += 'flex:1; width:auto; height:48px; margin:0; border-radius:12px; font-size:13px; font-weight:600; box-sizing:border-box;';
+        }
+        
+        const cancelButton = actions.querySelector('.swal2-cancel');
+        if (cancelButton) {
+          cancelButton.style.cssText += 'flex:1; width:auto; height:48px; margin:0; border-radius:12px; font-size:13px; font-weight:600; box-sizing:border-box;';
+        }
+      }
+    },
+    
+    preConfirm: async () => {
+      const username = document.getElementById('swal-username').value.trim();
+      const password = document.getElementById('swal-password').value.trim();
+      
+      if (!username || !password) {
+        await Swal.fire({
+          icon: 'warning',
+          title: '⚠️ ข้อมูลไม่ครบ',
+          text: 'กรุณากรอกชื่อผู้ใช้และรหัสผ่านให้ครบถ้วน',
+          confirmButtonText: 'ย้อนกลับ',
+          allowOutsideClick: false,
+          customClass: { popup: 'rounded-4 shadow' }
+        });
+        showLogin();
+        return false;
+      }
+      return [username, password];
+    }
+  });
+
+  if (dismiss === Swal.DismissReason.cancel) {
+    await Swal.fire({
+      icon: 'info',
+      title: '❎ ยกเลิกการเข้าสู่ระบบ',
+      text: 'คุณสามารถเข้าสู่ระบบใหม่ได้ภายหลัง',
+      confirmButtonText: 'ตกลง',
+      allowOutsideClick: false,
+      customClass: { popup: 'rounded-4 shadow' }
+    });
+    showMenu();
+    return;
+  }
+
+  if (credentials) {
+    const [username, password] = credentials;
+
+    Swal.fire({
+      icon: 'info',
+      title: 'กำลังเข้าสู่ระบบ...',
+      html: `
+        <div class="lds-wave">
+          <div></div><div></div><div></div><div></div><div></div>
+        </div>
+        <p class="mt-3">กรุณารอสักครู่</p>
+      `,
+      showConfirmButton: false,
+      timer: 9000,
+      timerProgressBar: true,
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      customClass: { popup: 'rounded-4 shadow-lg p-3' }
+    });
+
+    google.script.run
+      .withSuccessHandler(async (result) => {
+        Swal.close();
+
+        if (result.success) {
+          failedLoginAttempts = 0;
+          const homeEl = document.getElementById('home-page');
+          if (homeEl) homeEl.style.display = 'none';
+          const sessionInfo = {
+            token: result.token,
+            name: result.name,
+            username: result.username || username,
+            role: result.role,
+            provider: 'password',
+            timestamp: Date.now()
+          };
+          
+          // localStorage.setItem('sessionInfo', JSON.stringify(sessionInfo));
+
+          localStorage.removeItem('sessionInfo');   // ล้าง key เก่า (legacy)
+localStorage.setItem(sessionKeyForRole(result.role), JSON.stringify(sessionInfo));
+
+          Swal.close();
+
+showBupWelcome(result);
+          
+        } else {
+          failedLoginAttempts++;
+          if (failedLoginAttempts >= 3) {
+            await handleLockout();
+          } else {
+            await Swal.fire({
+              icon: 'error',
+              title: '❌ เข้าสู่ระบบล้มเหลว',
+              text: `ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง\n(ลองใหม่ได้อีก ${3 - failedLoginAttempts} ครั้ง)`,
+              confirmButtonText: 'ลองอีกครั้ง',
+              allowOutsideClick: false,
+              customClass: { popup: 'rounded-4 shadow-lg' }
+            });
+            showLogin();
+          }
+        }
+      })
+      .withFailureHandler(async (err) => {
+        await Swal.fire({
+          icon: 'error',
+          title: 'เกิดข้อผิดพลาด',
+          text: 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ กรุณาลองใหม่อีกครั้ง',
+          confirmButtonText: 'ตกลง',
+          allowOutsideClick: false,
+          customClass: { popup: 'rounded-4 shadow-lg' }
+        });
+      })
+      .checkLogin(username, password);
+  }
+}
+
+async function showRegisterChoice() {
+  const { dismiss, ...result } = await Swal.fire({
+    title: '<span style="font-size: 1.5rem; font-weight: 700; color: #fafbfc;">เลือกประเภทผู้ใช้งาน</span>',
+    html: `
+      <style>
+        .register-choice-container {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin-top: 1rem;
+          padding: 0 4px;
+        }
+
+        .role-btn {
+          display: flex;
+          align-items: center;
+          text-align: left;
+          padding: 14px 18px;
+          border: 2px solid #e5e7eb;
+          border-radius: 14px;
+          background-color: #ffffff;
+          transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+          cursor: pointer;
+          width: 100%;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .role-btn .emoji-wrapper {
+          font-size: 2.2rem;
+          margin-right: 16px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #f3f4f6;
+          width: 55px;
+          height: 55px;
+          border-radius: 12px;
+          flex-shrink: 0;
+          transition: transform 0.2s ease;
+        }
+
+        .role-btn-content {
+          display: flex;
+          flex-direction: column;
+          flex-grow: 1;
+        }
+
+        .role-btn strong {
+          font-size: 1.05rem;
+          font-weight: 600;
+          color: #111827;
+          margin-bottom: 2px;
+        }
+
+        .role-btn small {
+          font-size: 0.85rem;
+          color: #6b7280;
+          line-height: 1.3;
+        }
+
+        /* Hover & Color Themes */
+        .role-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .role-btn:hover .emoji-wrapper {
+          transform: scale(1.08);
+        }
+
+        .user-btn:hover {
+          border-color: #10b981;
+          background-color: #f0fdf4;
+        }
+
+        .staff-btn:hover {
+          border-color: #3b82f6;
+          background-color: #eff6ff;
+        }
+
+        .sdp-btn:hover {
+          border-color: #ec4899;
+          background-color: #fdf2f8;
+        }
+      </style>
+
+      <div class="register-choice-container">
+        <button id="user-btn" class="role-btn user-btn" type="button">
+          <div class="emoji-wrapper">🙋‍♀️</div>
+          <div class="role-btn-content">
+            <strong>ผู้บริจาคโลหิต</strong>
+            <small>สำหรับผู้บริจาคที่ต้องการใช้งานบัตรบริจาค Electronic</small>
+          </div>
+        </button>
+
+        <button id="staff-btn" class="role-btn staff-btn" type="button">
+          <div class="emoji-wrapper">👮‍♂️</div>
+          <div class="role-btn-content">
+            <strong>เจ้าหน้าที่</strong>
+            <small>สำหรับเจ้าหน้าที่ธนาคารเลือดโรงพยาบาลยะลา</small>
+          </div>
+        </button>
+
+        <button id="sdpstaff-btn" class="role-btn sdp-btn" type="button">
+          <div class="emoji-wrapper">🩸</div>
+          <div class="role-btn-content">
+            <strong>เจ้าหน้าที่ SDP</strong>
+            <small>สำหรับเจ้าหน้าที่จัดการรอบบริจาคเกล็ดเลือด</small>
+          </div>
+        </button>
+      </div>
+    `,
+    showCancelButton: true,
+    cancelButtonText: '↩️ กลับ',
+    showConfirmButton: false,
+    allowOutsideClick: false,
+    buttonsStyling: false,
+    customClass: {
+      cancelButton: 'swal2-styled-cancel-custom' // สามารถไปแต่งเพิ่มที่ Global CSS ได้ถ้าต้องการ
+    },
+    didOpen: () => {
+      const swal = Swal.getPopup();
+
+      swal.querySelector('#user-btn')
+        .addEventListener('click', () => Swal.close({ role: 'user' }));
+
+      swal.querySelector('#staff-btn')
+        .addEventListener('click', () => Swal.close({ role: 'staff' }));
+
+      swal.querySelector('#sdpstaff-btn')
+        .addEventListener('click', () => Swal.close({ role: 'sdp_staff' }));
+    }
+  });
+
+  // 1. ตรวจสอบกรณีผู้ใช้กดยยกเลิก หรือไม่ได้เลือก Role
+  if (dismiss === Swal.DismissReason.cancel || !result.role) {
+    console.log('❌ ยกเลิกการลงทะเบียน — กลับสู่เมนูหลัก');
+    showMenu();
+    return;
+  }
+
+  const roleChoice = result.role;
+
+  // 2. จัดการเงื่อนไขตามประเภท Role ที่เลือก (แก้ไขจากโค้ดเดิมที่ซ้ำซ้อนและผิดโครงสร้าง)
+  if (roleChoice === 'user') {
+  showRegister('user');
+} else if (roleChoice === 'staff' || roleChoice === 'sdp_staff') {
+  const requested = await showRequestCode(roleChoice); // ✅ แก้ตรงนี้
+  if (requested) {
+    showRegister(roleChoice);
+  } else {
+    showMenu();
+  }
+}
+}
+
+// ขอรหัสยืนยันเจ้าหน้าที่
+async function showRequestCode(role) {
+  role = role || 'staff';
+  const roleLabel = role === 'sdp_staff' ? 'เจ้าหน้าที่ SDP' : 'เจ้าหน้าที่ทั่วไป';
+
+  const { value: email, dismiss } = await Swal.fire({
+    title: `📧 ขอรหัสยืนยัน${roleLabel}`,
+    input: 'email',
+    inputLabel: 'กรุณากรอกอีเมลของคุณ',
+    inputPlaceholder: 'your@email.com',
+    confirmButtonText: '📨 ขอรหัส',
+    showCancelButton: true,
+    cancelButtonText: '↩️ กลับ',
+    allowOutsideClick: false,
+    customClass: { popup: 'rounded-4 shadow' },
+    inputValidator: (value) => {
+      if (!value) return 'กรุณากรอกอีเมล';
+      if (!/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value)) return 'รูปแบบอีเมลไม่ถูกต้อง';
+    }
+  });
+
+  if (dismiss === Swal.DismissReason.cancel || !email) return false;
+
+  Swal.fire({
+    title: '⏳ กำลังส่งรหัส...',
+    didOpen: () => Swal.showLoading(),
+    allowOutsideClick: false,
+    allowEscapeKey: false
+  });
+
+  return new Promise((resolve) => {
+    google.script.run
+      .withSuccessHandler((res) => {
+        if (res.success) {
+          Swal.fire({
+            icon: 'success',
+            title: '✅ ส่งรหัสสำเร็จ',
+            html: `ระบบได้ส่งรหัสยืนยันสำหรับ<b>${roleLabel}</b>ไปยังอีเมลผู้ดูแลแล้ว<br><br>กรุณารอการอนุมัติจากผู้ดูแล`,
+            allowOutsideClick: false,
+            confirmButtonText: 'ตกลง'
+          }).then(() => resolve(true));
+        } else {
+          Swal.fire({
+            icon: 'error', title: '❌ ไม่สามารถส่งรหัสได้',
+            text: res.message || 'เกิดข้อผิดพลาด',
+            allowOutsideClick: false, confirmButtonText: 'ตกลง'
+          }).then(() => resolve(false));
+        }
+      })
+      .withFailureHandler((err) => {
+        Swal.fire({
+          icon: 'error', title: '❌ ข้อผิดพลาด',
+          text: err.message || 'ไม่สามารถส่งรหัสได้',
+          allowOutsideClick: false, confirmButtonText: 'ตกลง'
+        }).then(() => resolve(false));
+      })
+      .generateVerificationCode(email, role); // ✅ ส่ง role ไปด้วย
+  });
+}
+
+// ลงทะเบียน
+async function showRegister(role = 'user') {
+  const isStaff = role === 'staff' || role === 'sdp_staff'; 
+
+  // --- ฟังก์ชันย่อย: ยืนยันข้อมูลเพิ่มเติมสำหรับ Merge Email ---
+  async function askExtraVerification() {
+    const { value, dismiss } = await Swal.fire({
+      title: '<strong style="font-size: 19px;">ยืนยันข้อมูลผู้บริจาค</strong>',
+      html: `
+        <div style="width:100%; max-width:400px; margin:0 auto; box-sizing:border-box;">
+          <!-- ชื่อผู้บริจาค -->
+          <div style="text-align:left; margin-bottom:14px;">
+            <label style="display:block; margin:0 0 6px 3px; font-size:14px; font-weight:600; color:#555;">📛 ชื่อผู้บริจาค</label>
+            <div style="position:relative; width:100%;">
+              <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:18px; z-index:2; pointer-events:none;">👤</span>
+              <input id="donor-name" class="swal2-input" placeholder="ชื่อ นามสกุล" style="width:100%; height:52px; box-sizing:border-box; margin:0; padding:0 14px 0 44px; border:1px solid #ddd; border-radius:14px; background:#f8f9fa; color:#222 !important; -webkit-text-fill-color:#222; font-size:16px; font-weight:500;">
+            </div>
+          </div>
+
+          <!-- เลขบัตรประชาชน -->
+          <div style="text-align:left; margin-bottom:14px;">
+            <label style="display:block; margin:0 0 6px 3px; font-size:14px; font-weight:600; color:#555;">🆔 เลขบัตรประชาชน</label>
+            <div style="position:relative; width:100%;">
+              <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:18px; z-index:2; pointer-events:none;">🆔</span>
+              <input id="citizen-id" class="swal2-input" placeholder="เลขประจำตัว 13 หลัก" style="width:100%; height:52px; box-sizing:border-box; margin:0; padding:0 14px 0 44px; border:1px solid #ddd; border-radius:14px; background:#f8f9fa; color:#222 !important; -webkit-text-fill-color:#222; font-size:16px; font-weight:500;">
+            </div>
+          </div>
+
+          <!-- เลขผู้บริจาค -->
+          <div style="text-align:left; margin-bottom:14px;">
+            <label style="display:block; margin:0 0 6px 3px; font-size:14px; font-weight:600; color:#555;">🔢 เลขผู้บริจาค</label>
+            <div style="position:relative; width:100%;">
+              <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:18px; z-index:2; pointer-events:none;">🔢</span>
+              <input id="donor-id" class="swal2-input" placeholder="เช่น 46168..." style="width:100%; height:52px; box-sizing:border-box; margin:0; padding:0 14px 0 44px; border:1px solid #ddd; border-radius:14px; background:#f8f9fa; color:#222 !important; -webkit-text-fill-color:#222; font-size:16px; font-weight:500;">
+            </div>
+          </div>
+
+          <!-- เพศ -->
+          <div style="text-align:left; margin-bottom:14px;">
+            <label style="display:block; margin:0 0 6px 3px; font-size:14px; font-weight:600; color:#555;">🚻 เพศ</label>
+            <div style="position:relative; width:100%;">
+              <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:18px; z-index:2; pointer-events:none;">🚻</span>
+              <input id="gender" class="swal2-input" placeholder="ชาย / หญิง" style="width:100%; height:52px; box-sizing:border-box; margin:0; padding:0 14px 0 44px; border:1px solid #ddd; border-radius:14px; background:#f8f9fa; color:#222 !important; -webkit-text-fill-color:#222; font-size:16px; font-weight:500;">
+            </div>
+          </div>
+
+          <!-- หมู่เลือด -->
+          <div style="text-align:left; margin-bottom:8px;">
+            <label style="display:block; margin:0 0 6px 3px; font-size:14px; font-weight:600; color:#555;">🩸 หมู่เลือด</label>
+            <div style="position:relative; width:100%;">
+              <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:18px; z-index:2; pointer-events:none;">🩸</span>
+              <input id="blood-type" class="swal2-input" placeholder="A+, B-, O, ฯลฯ" style="width:100%; height:52px; box-sizing:border-box; margin:0; padding:0 14px 0 44px; border:1px solid #ddd; border-radius:14px; background:#f8f9fa; color:#222 !important; -webkit-text-fill-color:#222; font-size:16px; font-weight:500;">
+            </div>
+          </div>
+        </div>
+      `,
+      confirmButtonText: '✅ ยืนยัน',
+      cancelButtonText: 'ยกเลิก',
+      showCancelButton: true,
+      customClass: { popup: 'rounded-4 shadow-lg' },
+      preConfirm: () => {
+        const donorName = document.getElementById('donor-name')?.value?.trim() || '';
+        const citizenId = document.getElementById('citizen-id')?.value?.trim() || '';
+        const donorId = document.getElementById('donor-id')?.value?.trim() || '';
+        const gender = document.getElementById('gender')?.value?.trim() || '';
+        const bloodType = document.getElementById('blood-type')?.value?.trim() || '';
+
+        if (!donorName || !citizenId || !donorId || !gender || !bloodType) {
+          Swal.showValidationMessage('กรุณากรอกข้อมูลให้ครบ');
+          return false;
+        }
+
+        return { donorName, citizenId, donorId, gender, bloodType };
+      }
+    });
+
+    if (dismiss === Swal.DismissReason.cancel) return null;
+    return value;
+  }
+
+  // --- ฟังก์ชันย่อย: จัดการรวมอีเมล ---
+  async function handleMergeEmail(oldEmail, newEmail) {
+    const confirmMerge = await Swal.fire({
+      icon: 'question',
+      title: 'พบข้อมูลเก่าในระบบ',
+      html: `อีเมลใหม่ของคุณตรงกับข้อมูลเดิมที่เคยใช้ <b>${oldEmail}</b><br>ต้องการผูกข้อมูลเก่าเข้ากับอีเมลใหม่นี้หรือไม่?`,
+      showCancelButton: true,
+      confirmButtonText: '✅ ผูกข้อมูล',
+      cancelButtonText: '❌ ยกเลิก',
+      customClass: { popup: 'rounded-4 shadow-lg' }
+    });
+
+    if (!confirmMerge.isConfirmed) {
+      await Swal.fire({ title: 'ยกเลิก', text: 'คุณสามารถสมัครใหม่แทนได้', icon: 'info', customClass: { popup: 'rounded-4 shadow' } });
+      return false;
+    }
+
+    const extraInfo = await askExtraVerification();
+    if (!extraInfo) {
+      await Swal.fire({ title: 'ยกเลิก', text: 'คุณสามารถสมัครใหม่แทนได้', icon: 'info', customClass: { popup: 'rounded-4 shadow' } });
+      return false;
+    }
+
+    const confirmFinal = await Swal.fire({
+      icon: 'question',
+      title: 'ยืนยันการผูกข้อมูล',
+      html: `คุณแน่ใจหรือไม่ว่าต้องการผูกข้อมูลผู้บริจาคเก่ากับอีเมลใหม่ "${newEmail}"`,
+      showCancelButton: true,
+      confirmButtonText: '✅ ยืนยันการผูก',
+      cancelButtonText: 'ยกเลิก',
+      customClass: { popup: 'rounded-4 shadow-lg' }
+    });
+
+    if (!confirmFinal.isConfirmed) {
+      await Swal.fire({ title: 'ยกเลิก', text: 'คุณสามารถสมัครใหม่แทนได้', icon: 'info', customClass: { popup: 'rounded-4 shadow' } });
+      return false;
+    }
+
+    return new Promise((resolve) => {
+      google.script.run
+        .withSuccessHandler(async (res) => {
+          Swal.close();
+          if (res.success) {
+            await Swal.fire({ title: '✅ ผูกข้อมูลสำเร็จ', text: res.message, icon: 'success', customClass: { popup: 'rounded-4 shadow' } });
+            resolve('merged');
+          } else {
+            await Swal.fire({ title: '❌ ผูกข้อมูลล้มเหลว', text: res.message || 'กรุณาลองใหม่', icon: 'error', customClass: { popup: 'rounded-4 shadow' } });
+            resolve(false);
+          }
+        })
+        .withFailureHandler(async (err) => {
+          await Swal.fire({ title: '❌ ข้อผิดพลาด', text: err.message || 'เกิดข้อผิดพลาด', icon: 'error', customClass: { popup: 'rounded-4 shadow' } });
+          resolve(false);
+        })
+        .mergeEmail(oldEmail, newEmail, extraInfo);
+    });
+  }
+
+  // --- ลูปฟอร์มลงทะเบียนหลัก ---
+  while (true) {
+    const regTitle = isStaff
+      ? (role === 'sdp_staff' ? 'ลงทะเบียนเจ้าหน้าที่ SDP 🩸' : 'ลงทะเบียนเจ้าหน้าที่ 👮‍♂️')
+      : 'ลงทะเบียนผู้บริจาคโลหิต 🙋‍♀️';
+
+    const { value: regInfo, dismiss } = await Swal.fire({
+      title: `<span style="font-size: 20px; font-weight: bold;">${regTitle}</span>`,
+      html: `
+        <style>
+          .auto-pwd-box {
+            background: transparent;
+            border: 2px solid #3b82f6;
+            transition: all 0.2s ease-in-out;
+          }
+          .auto-pwd-box:hover, .auto-pwd-box.checked-state {
+            background: #3b82f6;
+          }
+          .auto-pwd-box:hover label, .auto-pwd-box.checked-state label {
+            color: #ffffff !important;
+          }
+        </style>
+        <div style="width:100%; max-width:400px; margin:0 auto; box-sizing:border-box;">
+          <!-- Email -->
+          <div style="text-align:left; margin-bottom:14px;">
+            <label style="display:block; margin:0 0 6px 3px; font-size:14px; font-weight:600; color:#555;">
+              📧 อีเมล
+            </label>
+            <div style="position:relative; width:100%;">
+              <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:18px; z-index:2; pointer-events:none;">✉️</span>
+              <input id="reg-username" type="email" class="swal2-input" placeholder="your@email.com" style="width:100%; height:52px; box-sizing:border-box; margin:0; padding:0 14px 0 44px; border:1px solid #ddd; border-radius:14px; background:#f8f9fa; color:#222 !important; -webkit-text-fill-color:#222; font-size:16px; font-weight:500;">
+            </div>
+            ${isStaff ? `<small style="color: #666; display:block; text-align:left; margin-top:5px; font-size:12px;">* ต้องใช้อีเมลเดียวกับที่ใช้ขอรหัสยืนยัน${role === 'sdp_staff' ? ' (เจ้าหน้าที่ SDP)' : ''}</small>` : ''}
+          </div>
+
+          <!-- Checkbox Auto Password -->
+<div id="auto-pwd-container" class="auto-pwd-box" style="width: fit-content; text-align: left; margin-bottom: 8px; padding: 6px 8px; border-radius: 8px; box-sizing: border-box; cursor: pointer;">
+  <label style="font-size: 12px; font-weight: 600; color: #3b82f6; cursor: pointer; display: flex; align-items: center; gap: 6px; margin: 0; transition: color 0.2s;">
+    <input type="checkbox" id="auto-password-toggle" style="width: 12px; height: 12px; cursor: pointer; accent-color: #1d4ed8;" />
+    ระบบสร้างรหัสผ่านอัตโนมัติ
+  </label>
+</div>
+
+          <!-- Password -->
+          <div id="password-group" style="text-align:left; margin-bottom:14px; display: ${isAutoPassword ? 'none' : 'block'};">
+            <label style="display:block; margin:0 0 6px 3px; font-size:14px; font-weight:600; color:#555;">
+              🔐 รหัสผ่าน [อย่างน้อย 6 ตัว]
+            </label>
+            <div style="position:relative; width:100%;">
+              <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:18px; z-index:2; pointer-events:none;">🔒</span>
+              <input id="reg-password" type="password" class="swal2-input" placeholder="เช่น m4!Tz9" style="width:100%; height:52px; box-sizing:border-box; margin:0; padding:0 14px 0 44px; border:1px solid #ddd; border-radius:14px; background:#f8f9fa; color:#222 !important; -webkit-text-fill-color:#222; font-size:16px; font-weight:500;">
+            </div>
+          </div>
+
+          <!-- ชื่อ-นามสกุล -->
+          <div style="text-align:left; margin-bottom:14px;">
+            <label style="display:block; margin:0 0 6px 3px; font-size:14px; font-weight:600; color:#555;">
+              📛 ชื่อนามสกุล
+            </label>
+            <div style="position:relative; width:100%;">
+              <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:18px; z-index:2; pointer-events:none;">👤</span>
+              <input id="reg-name" class="swal2-input" placeholder="เช่น นายสมชาย ใจดี" style="width:100%; height:52px; box-sizing:border-box; margin:0; padding:0 14px 0 44px; border:1px solid #ddd; border-radius:14px; background:#f8f9fa; color:#222 !important; -webkit-text-fill-color:#222; font-size:16px; font-weight:500;">
+            </div>
+          </div>
+
+          ${!isStaff ? `
+            <!-- เลขประจำตัวประชาชน -->
+            <div style="text-align:left; margin-bottom:8px;">
+              <label style="display:block; margin:0 0 6px 3px; font-size:14px; font-weight:600; color:#555;">
+                🆔 เลขประจำตัวประชาชน
+              </label>
+              <div style="position:relative; width:100%;">
+                <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:18px; z-index:2; pointer-events:none;">🆔</span>
+                <input id="reg-citizen" class="swal2-input" placeholder="เลขบัตรประชาชน 13 หลัก" style="width:100%; height:52px; box-sizing:border-box; margin:0; padding:0 14px 0 44px; border:1px solid #ddd; border-radius:14px; background:#f8f9fa; color:#222 !important; -webkit-text-fill-color:#222; font-size:16px; font-weight:500;">
+              </div>
+            </div>
+          ` : ''}
+
+          ${isStaff ? `
+            <!-- รหัสยืนยัน -->
+            <div style="text-align:left; margin-bottom:8px;">
+              <label style="display:block; margin:0 0 6px 3px; font-size:14px; font-weight:600; color:#555;">
+                🆔 รหัสยืนยัน
+              </label>
+              <div style="position:relative; width:100%;">
+                <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:18px; z-index:2; pointer-events:none;">🔑</span>
+                <input id="reg-code" class="swal2-input" placeholder="รหัสยืนยัน" style="width:100%; height:52px; box-sizing:border-box; margin:0; padding:0 14px 0 44px; border:1px solid #ddd; border-radius:14px; background:#f8f9fa; color:#222 !important; -webkit-text-fill-color:#222; font-size:16px; font-weight:500;">
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `,
+      confirmButtonText: '✅ ลงทะเบียน',
+      cancelButtonText: '↩️ กลับ',
+      showCancelButton: true,
+      focusConfirm: false,
+      allowOutsideClick: false,
+      customClass: { popup: 'rounded-4 shadow-lg' },
+      didOpen: () => {
+        document.getElementById('reg-username')?.focus();
+
+        const toggle = document.getElementById('auto-password-toggle');
+        const pwdGroup = document.getElementById('password-group');
+        const container = document.getElementById('auto-pwd-container');
+
+        if (toggle && pwdGroup && container) {
+          toggle.checked = isAutoPassword;
+          if (isAutoPassword) {
+            container.classList.add('checked-state');
+          }
+
+          // คลิกที่กรอบเพื่อ Toggle เช็คบ็อกซ์และสลับสี
+          container.addEventListener('click', (e) => {
+            if (e.target !== toggle) {
+              toggle.checked = !toggle.checked;
+            }
+            isAutoPassword = toggle.checked;
+            pwdGroup.style.display = isAutoPassword ? 'none' : 'block';
+
+            if (isAutoPassword) {
+              container.classList.add('checked-state');
+            } else {
+              container.classList.remove('checked-state');
+            }
+          });
+
+          toggle.addEventListener('change', () => {
+            isAutoPassword = toggle.checked;
+            pwdGroup.style.display = isAutoPassword ? 'none' : 'block';
+
+            if (isAutoPassword) {
+              container.classList.add('checked-state');
+            } else {
+              container.classList.remove('checked-state');
+            }
+          });
+        }
+      },
+      preConfirm: () => {
+        const u = document.getElementById('reg-username')?.value?.trim() || '';
+        const p = document.getElementById('reg-password')?.value?.trim() || '';
+        const n = document.getElementById('reg-name')?.value?.trim() || '';
+        const c = isStaff ? (document.getElementById('reg-code')?.value?.trim() || '') : '';
+        const citizenId = !isStaff ? (document.getElementById('reg-citizen')?.value?.trim() || '') : '';
+
+        if (!u || !n || (isStaff && !c) || (!isStaff && !citizenId)) {
+          Swal.showValidationMessage('กรุณากรอกข้อมูลให้ครบถ้วน');
+          return false;
+        }
+
+        if (!isAutoPassword) {
+          if (!p) {
+            Swal.showValidationMessage('กรุณากรอกรหัสผ่าน');
+            return false;
+          }
+
+          const pwdCheck = isPasswordStrong(p);
+          if (!pwdCheck.valid) {
+            Swal.showValidationMessage(pwdCheck.message);
+            return false;
+          }
+        }
+
+        if (!isStaff && (!/^\d{13}$/.test(citizenId) || !isValidThaiId(citizenId))) {
+          Swal.showValidationMessage('เลขบัตรประชาชนไม่ถูกต้อง');
+          return false;
+        }
+
+        return [u, isAutoPassword ? null : p, n, role, c, citizenId, isAutoPassword];
+      }
+    });
+
+    if (dismiss === Swal.DismissReason.cancel) {
+      showRegisterChoice();
+      return;
+    }
+
+    if (regInfo) {
+      const [username, password, name, roleVal, code, citizenId, autoPasswordFlag] = regInfo;
+      const codeInput = (roleVal === 'staff' || roleVal === 'sdp_staff') ? code : citizenId;
+
+      Swal.fire({
+        title: 'กำลังลงทะเบียน...',
+        didOpen: () => Swal.showLoading(),
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        customClass: { popup: 'rounded-4 shadow-lg' }
+      });
+
+      if (!isStaff) {
+        const validationResult = await new Promise((resolve) => {
+          google.script.run
+            .withSuccessHandler(res => resolve(res))
+            .withFailureHandler(err => resolve({ success: false, message: err.message }))
+            .validateDonorInfo(username, name, citizenId);
+        });
+
+        if (validationResult.success) {
+          // ผ่าน
+        } else if (validationResult.partialMatch) {
+          const oldUserCheck = await new Promise((resolve) => {
+            google.script.run
+              .withSuccessHandler(res => resolve(res))
+              .withFailureHandler(err => resolve({ success: false, message: err.message }))
+              .validateOldUserBeforeMerge(name, citizenId);
+          });
+
+          if (oldUserCheck.success) {
+            const doMerge = await handleMergeEmail(oldUserCheck.oldEmail, username);
+            if (doMerge === 'merged') {
+              continue;
+            } else {
+              await Swal.fire({ title: 'ลงทะเบียนใหม่', text: 'คุณเลือกไม่ผูกข้อมูลเก่า', icon: 'info', customClass: { popup: 'rounded-4 shadow' } });
+              continue;
+            }
+          } else {
+            await Swal.fire({ title: '❌ ไม่พบข้อมูลผู้บริจาคในระบบ', text: 'กรุณาตรวจสอบข้อมูลอีกครั้ง', icon: 'error', customClass: { popup: 'rounded-4 shadow' } });
+            continue;
+          }
+        } else {
+          await Swal.fire({ title: '❌ ลงทะเบียนล้มเหลว', text: validationResult.message || 'กรุณาลองใหม่อีกครั้ง', icon: 'error', customClass: { popup: 'rounded-4 shadow' } });
+          return showRegister(role);
+        }
+      }
+
+      google.script.run
+        .withSuccessHandler((result) => {
+          if (result.success) {
+            showPasswordAfterRegister(result.password, username).then(() => {
+              Swal.fire({
+                icon: 'success',
+                title: '🎉 ลงทะเบียนสำเร็จ!',
+                text: 'คุณสามารถเข้าสู่ระบบได้ทันที',
+                allowOutsideClick: false,
+                confirmButtonText: 'เข้าสู่ระบบ',
+                customClass: { popup: 'rounded-4 shadow-lg' }
+              }).then(() => showLogin());
+            });
+          } else {
+            Swal.fire({
+              icon: 'error',
+              title: '❌ ลงทะเบียนล้มเหลว',
+              text: result.message || 'กรุณาลองใหม่อีกครั้ง',
+              confirmButtonText: 'ลองใหม่',
+              customClass: { popup: 'rounded-4 shadow-lg' }
+            }).then(() => showRegister(role));
+          }
+        })
+        .registerUserWithVerification(
+          username,
+          password,
+          name,
+          roleVal,
+          codeInput,
+          autoPasswordFlag
+        );
+
+      break;
+    }
+  }
+}
+
+function registerUserFinal(username, password, name, role, code, email) {
+
+    if (!password || password.length < 12) {
+    Swal.fire({
+      icon: 'error',
+      title: '❌ รหัสผ่านต้องยาวอย่างน้อย 12 ตัว',
+      text: 'กรุณากรอกรหัสผ่านให้ครบ 12 ตัว',
+      confirmButtonText: 'ตกลง'
+    });
+    return; // หยุดไม่ให้ส่งข้อมูลถ้ารหัสผ่านไม่ครบ
+  }
+
+  google.script.run
+    .withSuccessHandler((result) => {
+      if (result.success) {
+        // แสดงรหัสผ่านให้ user ดู หลังลงทะเบียนสำเร็จ
+        showPasswordAfterRegister(password, email).then(() => {
+          // ไปหน้า login หลังส่งอีเมลสำเร็จ
+          Swal.fire({
+            icon: 'success',
+            title: '🎉 ลงทะเบียนสำเร็จ!',
+            text: 'คุณสามารถเข้าสู่ระบบได้ทันที',
+            allowOutsideClick: false,
+            confirmButtonText: 'เข้าสู่ระบบ'
+          }).then(() => showLogin());
+        });
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: '❌ ลงทะเบียนล้มเหลว',
+          text: result.message || 'กรุณาลองใหม่อีกครั้ง',
+          confirmButtonText: 'ลองใหม่'
+        }).then(() => showRegister(role));
+      }
+    })
+    // ✅ อย่าลืมเพิ่ม email เข้าไปตรงนี้ด้วย
+    .registerUserWithVerification(username, password, name, role, code, email);
+}
+
+// ปรับ showPasswordAfterRegister เป็น async function คืน Promise เพื่อใช้ then()
+async function showPasswordAfterRegister(password, email) {
+  return new Promise((resolve) => {
+    Swal.fire({
+      title: 'สมัครเรียบร้อย! นี่คือรหัสผ่านของคุณ',
+      html: `
+        <input type="text" id="generated-password" class="swal2-input" readonly value="${password}" style="font-size: 1.2em; text-align: center;">
+        <p>กรุณาส่งรหัสผ่านนี้ไปยังอีเมลของคุณเพื่อความปลอดภัย</p>
+        <button id="email-btn" class="swal2-confirm swal2-styled" style="margin-top: 10px; background-color: #4CAF50;">📧 ส่งรหัสผ่านไปที่อีเมล</button>
+      `,
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      showConfirmButton: false,
+      didOpen: () => {
+        const input = document.getElementById('generated-password');
+        const emailBtn = document.getElementById('email-btn');
+
+        // ป้องกันคลิกซ้ำ
+        emailBtn.disabled = false;
+
+        const onClickSendEmail = () => {
+          emailBtn.disabled = true;  // ปิดปุ่มกันคลิกซ้ำ
+          const emailValue = email;
+          const passwordValue = input.value;
+
+          if (!emailValue) {
+            Swal.fire('❌ ไม่พบอีเมล', 'กรุณาตรวจสอบข้อมูลอีเมลอีกครั้ง', 'error');
+            emailBtn.disabled = false;
+            return;
+          }
+
+          google.script.run
+            .withSuccessHandler(() => {
+
+Swal.fire({
+  title: '✅ ส่งรหัสผ่านไปยังอีเมลแล้ว!',
+  icon: 'success',
+  html: `<p>กำลังดำเนินการต่อ...</p>`,
+  timer: 3000, // 3 วินาที
+  timerProgressBar: true,
+  showConfirmButton: false,
+  allowOutsideClick: false,
+  allowEscapeKey: false,
+  didClose: () => {
+    resolve(); // ปิด Promise เมื่อ Swal ปิดเองจาก timer
+  }
+});
+            })
+            .withFailureHandler((error) => {
+  Swal.fire('❌ ข้อผิดพลาด', error.message, 'error');
+  emailBtn.disabled = false;
+})
+            .sendPasswordToEmail(emailValue, passwordValue);
+        };
+
+        emailBtn.addEventListener('click', onClickSendEmail, { once: true }); // ตั้งให้ฟังชันกดครั้งเดียว
+      }
+    });
+  });
+}
+
+function isValidThaiId(id) {
+  if (!/^\d{13}$/.test(id)) return false;
+  let sum = 0;
+  for (let i = 0; i < 12; i++) {
+    sum += parseInt(id.charAt(i), 10) * (13 - i);
+  }
+  const checkDigit = (11 - (sum % 11)) % 10;
+  return checkDigit === parseInt(id.charAt(12), 10);
+}
+
+function loginWithSocial(provider) {
+  Swal.fire({
+    title: 'กำลังเชื่อมต่อ...',
+    text: provider === 'google' ? 'ไปที่หน้ายืนยันตัวตนของ Google' : 'ไปที่หน้ายืนยันตัวตนของ LINE',
+    didOpen: () => Swal.showLoading(),
+    allowOutsideClick: false,
+    allowEscapeKey: false
+  });
+
+  google.script.run
+    .withSuccessHandler(url => {
+      window.top.location.href = url; // ออกจาก iframe sandbox ไป OAuth provider จริง
+    })
+    .withFailureHandler(err => {
+      Swal.fire('❌ ผิดพลาด', err.message || 'ไม่สามารถเชื่อมต่อได้', 'error');
+    })
+    .getSocialLoginUrl(provider);
+}
+
+function isPasswordStrong(password) {
+  // if (password.length < 12) return { valid: false, message: 'รหัสผ่านต้องมีความยาวอย่างน้อย 12 ตัวอักษร' };
+  if (password.length < 6) return { valid: false, message: 'รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร' };
+  if (!/\d/.test(password)) return { valid: false, message: 'รหัสผ่านต้องมีตัวเลขอย่างน้อย 1 ตัว' };
+  if (!/[a-zA-Z]/.test(password)) return { valid: false, message: 'รหัสผ่านต้องมีตัวอักษรภาษาอังกฤษอย่างน้อย 1 ตัว' };
+  if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) return { valid: false, message: 'รหัสผ่านต้องมีสัญลักษณ์พิเศษอย่างน้อย 1 ตัว' };
+  const blacklist = ['123456', 'password', '111111', '123123', 'qwerty', 'abc123', 'letmein', 'admin', 'password1'];
+  if (blacklist.includes(password.toLowerCase())) {
+    return { valid: false, message: 'รหัสผ่านนี้เป็นรหัสผ่านที่ไม่ปลอดภัย หลีกเลี่ยงการใช้รหัสผ่านที่ง่ายเกินไป' };
+  }
+  return { valid: true };
+}
+
+// ============================================================
+// 🔎 ค้นหาผลบริจาคสำหรับผู้ไม่มี Email — ทำเป็น SweetAlert flow
+// ============================================================
+
+function requestLocationPromise() {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) {
+      resolve({ ok: false, reason: 'unsupported' });
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve({
+        ok: true,
+        lat: pos.coords.latitude,
+        lng: pos.coords.longitude,
+        accuracy: pos.coords.accuracy   // ✅ เพิ่มบรรทัดนี้
+      }),
+      err => resolve({
+        ok: false,
+        reason: err.code === err.PERMISSION_DENIED ? 'denied' : 'error'
+      }),
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+  });
+}
+
+async function showNoEmailSearchFlow() {
+
+  // ============================================================
+  // 📍 ตรวจสอบตำแหน่ง
+  // ============================================================
+
+  Swal.fire({
+
+    title: '📍 กำลังตรวจสอบตำแหน่ง...',
+
+    text: 'กรุณารอสักครู่',
+
+    allowOutsideClick: false,
+
+    allowEscapeKey: false,
+
+    showConfirmButton: false,
+
+    width: 'min(92vw, 420px)',
+
+    padding: '1.2rem',
+
+    scrollbarPadding: false,
+
+    customClass: {
+      popup: 'gps-mobile-popup',
+      title: 'gps-mobile-title',
+      htmlContainer: 'gps-mobile-html'
+    },
+
+    didOpen: () => {
+
+      Swal.showLoading();
+
+    }
+
+  });
+
+
+  const loc = await requestLocationPromise();
+
+
+  // ============================================================
+  // ❌ GPS ถูกปฏิเสธ หรืออุปกรณ์ไม่รองรับ
+  // ============================================================
+
+  if (!loc.ok) {
+
+    const result = await Swal.fire({
+
+      icon: 'warning',
+
+      title: '📍 ต้องเปิด GPS',
+
+      html: `
+        <div
+          style="
+            text-align:center;
+            line-height:1.6;
+          "
+        >
+
+          <div>
+            การค้นหาผลการบริจาคโลหิตสามารถใช้งานได้เฉพาะ
+          </div>
+
+          <b>
+            เฉพาะบริเวรห้องบริจาคโลหิต โรงพยาบาลยะลาเท่านั้น
+          </b>
+
+          <br><br>
+
+          <div>
+            กรุณาเปิดสิทธิ์ตำแหน่ง
+            <br>
+            (Location)
+            ให้กับเว็บไซต์นี้
+          </div>
+
+        </div>
+      `,
+
+      showCancelButton: true,
+
+      confirmButtonText: '🔄 ลองใหม่',
+
+      cancelButtonText: '↩️ กลับเมนูหลัก',
+
+      allowOutsideClick: false,
+
+      allowEscapeKey: false,
+
+      width: 'min(92vw, 420px)',
+
+      padding: '1.2rem',
+
+      scrollbarPadding: false,
+
+      customClass: {
+        popup: 'gps-mobile-popup',
+        title: 'gps-mobile-title',
+        htmlContainer: 'gps-mobile-html',
+        actions: 'gps-mobile-actions'
+      }
+
+    });
+
+
+    if (result.isConfirmed) {
+
+      return showNoEmailSearchFlow();
+
+    }
+
+    return showMenu();
+
+  }
+
+  // ============================================================
+  // 📍 ตรวจสอบความแม่นยำ GPS
+  // ============================================================
+
+  const MAX_ACCEPTABLE_ACCURACY = 100;
+
+
+  if (
+    loc.accuracy &&
+    loc.accuracy > MAX_ACCEPTABLE_ACCURACY
+  ) {
+
+    const retry = await Swal.fire({
+
+      icon: 'warning',
+
+      title: '📍 สัญญาณ GPS ไม่แม่นยำพอ',
+
+      html: `
+        <div
+          style="
+            text-align:center;
+            line-height:1.6;
+          "
+        >
+
+          <div>
+            ความแม่นยำของตำแหน่งที่ได้
+          </div>
+
+          <b
+            style="
+              font-size:1.25rem;
+            "
+          >
+            ±${Math.round(loc.accuracy)} เมตร
+          </b>
+
+          <br>
+
+          <div>
+            ซึ่งไม่แม่นยำพอสำหรับการยืนยันตำแหน่ง
+          </div>
+
+          <br>
+
+          <div
+            style="
+              font-size:0.85rem;
+              color:#aaa;
+            "
+          >
+            กรุณาใช้โทรศัพท์มือถือที่เปิด GPS
+            <br>
+            ไม่ใช่แค่ Location จาก WiFi/คอมพิวเตอร์
+            <br>
+            แล้วลองใหม่
+          </div>
+
+        </div>
+      `,
+
+      showCancelButton: true,
+
+      allowOutsideClick: false,
+
+      confirmButtonText: '🔄 ลองใหม่',
+
+      cancelButtonText: '↩️ กลับเมนูหลัก',
+
+      width: 'min(92vw, 420px)',
+
+      padding: '1.2rem',
+
+      scrollbarPadding: false,
+
+      customClass: {
+        popup: 'gps-mobile-popup',
+        title: 'gps-mobile-title',
+        htmlContainer: 'gps-mobile-html',
+        actions: 'gps-mobile-actions'
+      }
+
+    });
+
+
+    if (retry.isConfirmed) {
+
+      return showNoEmailSearchFlow();
+
+    }
+
+    return showMenu();
+
+  }
+
+  // ============================================================
+  // 📍 ผ่านการเช็คความแม่นยำแล้ว
+  // → เช็คระยะทางจริงกับเซิร์ฟเวอร์
+  // ============================================================
+
+  google.script.run
+
+    .withSuccessHandler(check => {
+
+      console.log(
+        'Hospital check:',
+        check
+      );
+
+
+      // ========================================================
+      // ❌ อยู่นอกพื้นที่
+      // ========================================================
+
+      if (
+        !check ||
+        check.success !== true
+      ) {
+
+        Swal.fire({
+
+          icon: 'error',
+
+          title: '📍 อยู่นอกพื้นที่ห้องบริจาคโลหิต โรงพยาบาลยะลา',
+
+          html: `
+            <div
+              style="
+                text-align:center;
+                line-height:1.6;
+              "
+            >
+
+              <div>
+                ระบบค้นหาผลการบริจาคโลหิตสามารถใช้งานได้
+              </div>
+
+              <b>
+                เฉพาะบริเวรห้องบริจาคโลหิต โรงพยาบาลยะลาเท่านั้น
+              </b>
+
+              <br><br>
+
+              <div>
+                ระยะห่างจากห้องบริจาคโลหิต โรงพยาบาลยะลา
+              </div>
+
+              <b
+                style="
+                  display:block;
+                  margin-top:4px;
+                  font-size:1.4rem;
+                  color:#f44336;
+                "
+              >
+                ${
+                  check &&
+                  check.distance != null
+                    ? check.distance.toLocaleString()
+                    : '-'
+                }
+                เมตร
+              </b>
+
+              <br>
+
+              <div>
+                พื้นที่ที่อนุญาต
+              </div>
+
+              <b>
+                ไม่เกิน ${
+                  check &&
+                  check.radius != null
+                    ? check.radius
+                    : 300
+                } เมตร
+              </b>
+
+            </div>
+          `,
+
+          confirmButtonText: '↩️ กลับเมนูหลัก',
+
+          allowOutsideClick: false,
+
+          allowEscapeKey: false,
+
+          width: 'min(92vw, 420px)',
+
+          padding: '1.2rem',
+
+          scrollbarPadding: false,
+
+          customClass: {
+            popup: 'gps-mobile-popup',
+            title: 'gps-mobile-title',
+            htmlContainer: 'gps-mobile-html',
+            actions: 'gps-mobile-actions'
+          }
+
+        }).then(() => {
+
+          showMenu();
+
+        });
+
+        return;
+
+      }
+
+
+      // ========================================================
+      // ✅ ผ่านทุกเงื่อนไข → เปิดฟอร์มค้นหา
+      // ========================================================
+
+      showNoEmailSearchForm(
+        loc.lat,
+        loc.lng
+      );
+
+    })
+
+
+    // ============================================================
+    // ❌ Google Apps Script Error
+    // ============================================================
+
+    .withFailureHandler(err => {
+
+      console.error(
+        'checkHospitalLocation error:',
+        err
+      );
+
+
+      Swal.fire({
+
+        icon: 'error',
+
+        title: '❌ ไม่สามารถตรวจสอบตำแหน่ง',
+
+        text:
+          err.message ||
+          'เกิดข้อผิดพลาด',
+
+        confirmButtonText:
+          '↩️ กลับเมนูหลัก',
+
+        allowOutsideClick: false,
+
+        allowEscapeKey: false,
+
+        width: 'min(92vw, 420px)',
+
+        padding: '1.2rem',
+
+        scrollbarPadding: false,
+
+        customClass: {
+          popup: 'gps-mobile-popup',
+          title: 'gps-mobile-title',
+          htmlContainer: 'gps-mobile-html',
+          actions: 'gps-mobile-actions'
+        }
+
+      }).then(() => {
+
+        showMenu();
+
+      });
+
+    })
+
+
+    .checkHospitalLocation(
+      Number(loc.lat),
+      Number(loc.lng)
+    );
+
+}
+ 
+function toThaiShortDateForSearch(isoDate) {
+  if (!isoDate) return null;
+  const [y, m, d] = isoDate.split('-');
+  return `${d}/${m}/${parseInt(y, 10) + 543}`;
+}
+
+async function showNoEmailSearchForm(lat, lng) {
+
+  const { value: formData, dismiss } = await Swal.fire({
+
+    icon: 'question',
+
+    title: '🔎 ค้นหาผลการบริจาคโลหิต',
+
+    html: `
+      <div
+        style="
+          width:100%;
+          max-width:360px;
+          margin:0 auto;
+          box-sizing:border-box;
+          text-align:left;
+        "
+      >
+
+        <!-- คำอธิบาย -->
+        <p
+          style="
+            font-size:0.78rem;
+            color:#888;
+            line-height:1.45;
+            text-align:center;
+            margin:0 0 14px 0;
+          "
+        >
+          สำหรับผู้ที่ไม่กรอกหรือไม่มี Email<br>
+          ใช้งานได้เฉพาะบริเวรห้องบริจาคโลหิต โรงพยาบาลยะลาเท่านั้น
+        </p>
+
+
+        <!-- =================================================
+             เลขประจำตัวประชาชน
+        ================================================== -->
+
+        <label
+          class="otp-label"
+          style="
+            display:block;
+            margin-bottom:5px;
+            font-size:0.85rem;
+            font-weight:600;
+          "
+        >
+          🪪 เลขประจำตัวประชาชน 13 หลัก
+        </label>
+
+        <input
+          id="searchCid"
+          class="swal2-input"
+          type="text"
+          inputmode="numeric"
+          maxlength="13"
+          autocomplete="off"
+          style="
+            width:100%;
+            max-width:100%;
+            height:42px;
+            margin:0 0 12px 0;
+            box-sizing:border-box;
+            font-size:1rem;
+            text-align:center;
+            letter-spacing:1px;
+          "
+        >
+
+
+        <!-- =================================================
+             วันที่บริจาค
+        ================================================== -->
+
+        <label
+          class="otp-label"
+          style="
+            display:block;
+            margin-bottom:5px;
+            font-size:0.85rem;
+            font-weight:600;
+          "
+        >
+          📅 วันที่บริจาค
+          <span
+            style="
+              font-weight:400;
+              color:#888;
+            "
+          >
+            (ไม่บังคับ)
+          </span>
+        </label>
+
+        <input
+          id="searchDate"
+          type="date"
+          class="swal2-input"
+          style="
+            width:100%;
+            max-width:100%;
+            height:42px;
+            margin:0 0 12px 0;
+            box-sizing:border-box;
+            font-size:1rem;
+          "
+        >
+
+
+        <!-- =================================================
+             OTP
+        ================================================== -->
+
+        <label
+          class="otp-label"
+          style="
+            display:block;
+            margin-bottom:8px;
+            font-size:0.85rem;
+            font-weight:600;
+            line-height:1.4;
+          "
+        >
+          🔐 กรุณากรอกรหัสยืนยัน OTP จากเจ้าหน้าที่
+        </label>
+
+        <div class="otp-container">
+
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            class="otp-box"
+            data-index="0"
+            autocomplete="one-time-code"
+          >
+
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            class="otp-box"
+            data-index="1"
+          >
+
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            class="otp-box"
+            data-index="2"
+          >
+
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            class="otp-box"
+            data-index="3"
+          >
+
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            class="otp-box"
+            data-index="4"
+          >
+
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            class="otp-box"
+            data-index="5"
+          >
+
+        </div>
+
+      </div>
+    `,
+
+    showCancelButton: true,
+
+    allowOutsideClick: false,
+
+    confirmButtonText: '🔍 ค้นหา',
+
+    cancelButtonText: '↩️ กลับ',
+
+    width: 'min(92vw, 420px)',
+
+    padding: '1.2rem',
+
+    scrollbarPadding: false,
+
+    customClass: {
+      popup: 'no-email-search-popup',
+      title: 'no-email-search-title',
+      htmlContainer: 'no-email-search-html',
+      actions: 'no-email-search-actions'
+    },
+
+    /* =====================================================
+       เปิดฟอร์ม
+    ====================================================== */
+
+    didOpen: () => {
+
+      /* -------------------------------
+         จำกัด CID เป็นตัวเลขเท่านั้น
+      -------------------------------- */
+
+      const cidInput =
+        document.getElementById('searchCid');
+
+      if (cidInput) {
+
+        cidInput.addEventListener('input', function () {
+
+          this.value =
+            this.value
+              .replace(/\D/g, '')
+              .slice(0, 13);
+
+        });
+
+      }
+
+
+      /* -------------------------------
+         OTP
+      -------------------------------- */
+
+      const otpInputs =
+        Array.from(
+          document.querySelectorAll('.otp-box')
+        );
+
+
+      otpInputs.forEach((input, idx) => {
+
+
+        /* ==============================
+           พิมพ์ OTP
+        =============================== */
+
+        input.addEventListener('input', (e) => {
+
+          const val =
+            e.target.value
+              .replace(/[^0-9]/g, '');
+
+          e.target.value =
+            val.slice(-1);
+
+
+          /* ไปช่องถัดไป */
+
+          if (
+            val &&
+            idx < otpInputs.length - 1
+          ) {
+
+            otpInputs[idx + 1].focus();
+
+          }
+
+        });
+
+
+        /* ==============================
+           Backspace
+        =============================== */
+
+        input.addEventListener('keydown', (e) => {
+
+          if (
+            e.key === 'Backspace' &&
+            !e.target.value &&
+            idx > 0
+          ) {
+
+            otpInputs[idx - 1].focus();
+
+          }
+
+        });
+
+
+        /* ==============================
+           Paste OTP
+        =============================== */
+
+        input.addEventListener('paste', (e) => {
+
+          e.preventDefault();
+
+          const paste =
+            (
+              e.clipboardData ||
+              window.clipboardData
+            )
+            .getData('text')
+            .replace(/[^0-9]/g, '')
+            .slice(0, 6);
+
+
+          if (!paste) return;
+
+
+          otpInputs.forEach((box, i) => {
+
+            box.value =
+              paste[i] || '';
+
+          });
+
+
+          const nextIndex =
+            Math.min(
+              paste.length,
+              otpInputs.length
+            ) - 1;
+
+
+          if (nextIndex >= 0) {
+
+            otpInputs[nextIndex].focus();
+
+          }
+
+        });
+
+      });
+
+            /* -------------------------------
+         Focus ช่อง เลขบัตรประชาชน (CID) แรก
+      -------------------------------- */
+
+      document.getElementById('searchCid')?.focus();
+
+    },
+
+
+    /* =====================================================
+       ตรวจสอบข้อมูลก่อนค้นหา
+    ====================================================== */
+
+    preConfirm: () => {
+
+      const cid =
+        document
+          .getElementById('searchCid')
+          .value
+          .trim();
+
+
+      const dateVal =
+        document
+          .getElementById('searchDate')
+          .value;
+
+
+      const totp =
+        Array
+          .from(
+            document.querySelectorAll('.otp-box')
+          )
+          .map(input => input.value)
+          .join('')
+          .trim();
+
+
+      /* -------------------------------
+         ตรวจ CID
+      -------------------------------- */
+
+      if (!/^\d{13}$/.test(cid)) {
+
+        Swal.showValidationMessage(
+          'กรุณากรอกเลขบัตรประชาชน 13 หลัก'
+        );
+
+        return false;
+
+      }
+
+
+      /* -------------------------------
+         ตรวจ OTP
+      -------------------------------- */
+
+      if (!/^\d{6}$/.test(totp)) {
+
+        Swal.showValidationMessage(
+          'กรุณากรอกรหัสยืนยันให้ครบ 6 หลัก'
+        );
+
+        return false;
+
+      }
+
+
+      return {
+        cid,
+        totp,
+        dateVal
+      };
+
+    }
+
+  });
+
+
+  /* =====================================================
+     กด "กลับ"
+  ====================================================== */
+
+  if (
+    dismiss === Swal.DismissReason.cancel ||
+    !formData
+  ) {
+
+    return showMenu();
+
+  }
+
+
+  /* =====================================================
+     แสดง Loading
+  ====================================================== */
+
+  Swal.fire({
+
+    title: '⏳ กำลังค้นหา...',
+
+    allowOutsideClick: false,
+
+    allowEscapeKey: false,
+
+    showConfirmButton: false,
+
+    didOpen: () => {
+
+      Swal.showLoading();
+
+    }
+
+  });
+
+
+  /* =====================================================
+     เรียก Google Apps Script
+  ====================================================== */
+
+  google.script.run
+
+    .withSuccessHandler(res => {
+
+
+      /* ===============================================
+         ไม่พบข้อมูล / ค้นหาไม่สำเร็จ
+      ================================================ */
+
+      if (!res.success) {
+
+        Swal.fire({
+
+          icon: 'error',
+
+          title: '❌ ไม่พบข้อมูล',
+
+          text: res.message,
+
+          showCancelButton: true,
+
+          allowOutsideClick: false,
+
+          confirmButtonText: '🔄 ค้นหาใหม่',
+
+          cancelButtonText: '↩️ กลับเมนูหลัก'
+
+        }).then(r => {
+
+
+          /* -------------------------------
+             ค้นหาใหม่
+          -------------------------------- */
+
+          if (r.isConfirmed) {
+
+            showNoEmailSearchForm(
+              lat,
+              lng
+            );
+
+          }
+
+
+          /* -------------------------------
+             กลับเมนู
+          -------------------------------- */
+
+          else {
+
+            showMenu();
+
+          }
+
+        });
+
+        return;
+
+      }
+
+
+      /* ===============================================
+         พบข้อมูล
+      ================================================ */
+
+      showNoEmailResults(
+        res.results,
+        formData.totp,
+        lat,
+        lng
+      );
+
+    })
+
+
+    /* =================================================
+       Google Apps Script Error
+    ================================================== */
+
+    .withFailureHandler(err => {
+
+      Swal.fire({
+
+        icon: 'error',
+
+        title: '❌ เกิดข้อผิดพลาด',
+
+        text:
+          err && err.message
+            ? err.message
+            : 'ไม่สามารถเชื่อมต่อระบบได้',
+
+        confirmButtonText: 'ตกลง',
+
+        allowOutsideClick: false
+
+      }).then(() => {
+
+        showMenu();
+
+      });
+
+    })
+
+
+    /* =================================================
+       ส่งข้อมูลไปยัง GAS
+    ================================================== */
+
+    .searchDonorResultsNoEmail({
+
+      citizenId: formData.cid,
+
+      totpCode: formData.totp,
+
+      lat: lat,
+
+      lng: lng,
+
+      donateDateFilter:
+        toThaiShortDateForSearch(
+          formData.dateVal
+        )
+
+    });
+
+}
+
+function showNoEmailResults(results, totp, lat, lng) {
+  const cards = results.map(r => `
+    <div
+      style="
+        border:1px solid #444;
+        border-radius:10px;
+        padding:12px;
+        margin-bottom:10px;
+        text-align:left;
+      "
+    >
+      <div style="font-weight:700;">
+        ${r.name}
+      </div>
+
+      <div
+        style="
+          font-size:0.78rem;
+          color:#ccc;
+          margin-top:4px;
+        "
+      >
+        วันที่บริจาค: ${r.donateDate || '-'}<br>
+        ถุงเลือดเลขที่: ${r.amount || '-'}<br>
+        หมู่เลือด: ${r.bloodGroup || '-'} |
+        ชนิด: ${r.bloodType || '-'}
+      </div>
+
+      <button
+        class="dl-btn"
+        data-sheet="${r.sheetName}"
+        data-row="${r.rowIndex}"
+        style="
+          margin-top:8px;
+          padding:7px 14px;
+          background:#15803d;
+          color:#fff;
+          border:none;
+          border-radius:8px;
+          cursor:pointer;
+          font-size:0.8rem;
+        "
+      >
+        📄 ดาวน์โหลดผลบริจาค (PDF)
+      </button>
+    </div>
+  `).join('');
+
+  Swal.fire({
+    title: `พบ ${results.length} รายการ`,
+
+    html: `
+      <div style="
+        max-height:400px;
+        overflow-y:auto;
+      ">
+        ${cards}
+      </div>
+    `,
+
+    showCancelButton: true,
+    showConfirmButton: false,
+    allowOutsideClick: false,
+
+    cancelButtonText: '↩️ กลับเมนูหลัก',
+
+    width: 600,
+
+    didOpen: () => {
+      document.querySelectorAll('.dl-btn').forEach(btn => {
+
+        btn.addEventListener('click', () => {
+          handleDownloadClick(
+            btn,
+            totp,
+            lat,
+            lng,
+            false
+          );
+        });
+
+      });
+    }
+
+  }).then(result => {
+
+    // =====================================================
+    // กด "กลับเมนูหลัก"
+    // =====================================================
+    if (result.dismiss === Swal.DismissReason.cancel) {
+
+      // ให้ Swal ปิดก่อน
+      Swal.close();
+
+      // รอให้ DOM / overlay ของ Swal ถูกเคลียร์
+      setTimeout(() => {
+        showMenu();
+      }, 100);
+
+    }
+
+  });
+}
+
+function handleDownloadClick(btn, totp, lat, lng, force) {
+
+  btn.disabled = true;
+  btn.textContent = force
+    ? 'กำลังสร้างไฟล์ใหม่...'
+    : 'กำลังตรวจสอบ...';
+
+
+  google.script.run
+
+    .withSuccessHandler(res => {
+
+      btn.disabled = false;
+      btn.textContent = '📄 ดาวน์โหลดผลบริจาค (PDF)';
+
+
+      if (!res.success) {
+
+        Swal.fire({
+
+          icon: 'error',
+
+          title: '❌ ผิดพลาด',
+
+          text:
+            res.message ||
+            'เกิดข้อผิดพลาด',
+
+          confirmButtonText: 'ตกลง',
+
+          allowOutsideClick: false,
+
+          width: 'min(92vw, 420px)',
+
+          customClass: {
+            popup: 'pdf-mobile-popup',
+            title: 'pdf-mobile-title',
+            htmlContainer: 'pdf-mobile-html',
+            actions: 'pdf-mobile-actions'
+          }
+
+        });
+
+        return;
+      }
+
+
+      /* =================================================
+         เคยดาวน์โหลดแล้ว → ถามก่อนดาวน์โหลดซ้ำ
+      ================================================== */
+
+      if (
+        res.alreadyDownloaded &&
+        !force
+      ) {
+
+        Swal.fire({
+
+          icon: 'warning',
+
+          title: '⚠️ เคยดาวน์โหลดไปแล้ว',
+
+          html: `
+            <div class="pdf-mobile-text">
+
+              <div>
+                ผลการบริจาคโลหิตรายการนี้
+                <br>
+                เคยถูกดาวน์โหลดไปแล้ว
+              </div>
+
+              ${
+                res.downloadCount
+                  ? `
+                    <div
+                      style="
+                        margin-top:6px;
+                        color:#aaa;
+                        font-size:0.85rem;
+                      "
+                    >
+                      🔢 จำนวนครั้งที่ดาวน์โหลด: ${res.downloadCount} ครั้ง
+                    </div>
+                  `
+                  : ''
+              }
+
+              ${
+                res.lastDownloadDate
+                  ? `
+                    <div
+                      style="
+                        margin-top:6px;
+                        color:#aaa;
+                        font-size:0.85rem;
+                      "
+                    >
+                      📅 เมื่อ: ${res.lastDownloadDate}
+                    </div>
+                  `
+                  : ''
+              }
+
+              <div
+                style="
+                  margin-top:14px;
+                  font-weight:600;
+                "
+              >
+                ต้องการดาวน์โหลดซ้ำอีกครั้งหรือไม่?
+              </div>
+
+            </div>
+          `,
+
+          showCancelButton: true,
+
+          allowOutsideClick: false,
+
+          confirmButtonText: '📄 ดาวน์โหลดอีกครั้ง',
+
+          cancelButtonText: '↩️ กลับเมนูหลัก',
+
+          width: 'min(92vw, 420px)',
+
+          padding: '1.2rem',
+
+          scrollbarPadding: false,
+
+          customClass: {
+            popup: 'pdf-mobile-popup',
+            title: 'pdf-mobile-title',
+            htmlContainer: 'pdf-mobile-html',
+            actions: 'pdf-mobile-actions'
+          }
+
+        }).then(r => {
+
+          if (r.isConfirmed) {
+
+            requestRedownload(
+              btn.dataset.sheet,
+              Number(btn.dataset.row),
+              totp,
+              lat,
+              lng
+            );
+
+          } else {
+
+            Swal.close();
+
+            setTimeout(() => {
+              showMenu();
+            }, 100);
+
+          }
+
+        });
+
+        return;
+      }
+
+
+      /* =================================================
+         เปิด PDF ปกติ
+      ================================================== */
+
+      if (res.url) {
+        window.open(res.url, '_blank');
+      }
+
+    })
+
+
+    .withFailureHandler(err => {
+
+      btn.disabled = false;
+
+      btn.textContent =
+        '📄 ดาวน์โหลดผลบริจาค (PDF)';
+
+
+      Swal.fire({
+
+        icon: 'error',
+
+        title: '❌ ผิดพลาด',
+
+        text:
+          err.message ||
+          'เกิดข้อผิดพลาด',
+
+        confirmButtonText: 'ตกลง',
+
+        allowOutsideClick: false,
+
+        width: 'min(92vw, 420px)',
+
+        customClass: {
+          popup: 'pdf-mobile-popup',
+          title: 'pdf-mobile-title',
+          htmlContainer: 'pdf-mobile-html',
+          actions: 'pdf-mobile-actions'
+        }
+
+      });
+
+    })
+
+
+    .generatePDFForNoEmailRecord(
+      btn.dataset.sheet,
+      Number(btn.dataset.row),
+      totp,
+      lat,
+      lng,
+      force
+    );
+}
+
+function requestRedownload(
+  sheetName,
+  rowIndex,
+  totp,
+  lat,
+  lng
+) {
+
+  /* =================================================
+     Loading
+  ================================================== */
+
+  Swal.fire({
+
+    title: '⏳ กำลังสร้างไฟล์ใหม่...',
+
+    html: `
+      <div
+        class="pdf-mobile-text"
+        style="
+          padding-top:4px;
+        "
+      >
+
+        <div class="lds-wave">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+
+        <p
+          style="
+            margin:14px 0 0 0;
+            color:#aaa;
+            font-size:0.85rem;
+          "
+        >
+          กรุณารอสักครู่
+          <br>
+          ระบบกำลังสร้างเอกสาร PDF
+        </p>
+
+      </div>
+    `,
+
+    showConfirmButton: false,
+
+    allowOutsideClick: false,
+
+    allowEscapeKey: false,
+
+    width: 'min(92vw, 420px)',
+
+    padding: '1.2rem',
+
+    scrollbarPadding: false,
+
+    customClass: {
+      popup: 'pdf-mobile-popup',
+      title: 'pdf-mobile-title',
+      htmlContainer: 'pdf-mobile-html'
+    },
+
+    didOpen: () => {
+
+      Swal.showLoading();
+
+    }
+
+  });
+
+
+  /* =================================================
+     สร้าง PDF
+  ================================================== */
+
+  google.script.run
+
+    .withSuccessHandler(res => {
+
+
+      /* ===============================================
+         สร้างไม่สำเร็จ
+      ================================================ */
+
+      if (!res.success) {
+
+        Swal.fire({
+
+          icon: 'error',
+
+          title: '❌ ผิดพลาด',
+
+          text:
+            res.message ||
+            'เกิดข้อผิดพลาด',
+
+          confirmButtonText:
+            '↩️ กลับเมนูหลัก',
+
+          allowOutsideClick: false,
+
+          width: 'min(92vw, 420px)',
+
+          customClass: {
+            popup: 'pdf-mobile-popup',
+            title: 'pdf-mobile-title',
+            htmlContainer: 'pdf-mobile-html',
+            actions: 'pdf-mobile-actions'
+          }
+
+        }).then(() => {
+
+          showMenu();
+
+        });
+
+        return;
+      }
+
+
+      /* ===============================================
+         เปิด PDF
+      ================================================ */
+
+      if (res.url) {
+
+        window.open(
+          res.url,
+          '_blank'
+        );
+
+      }
+
+
+      /* ===============================================
+         แจ้งสำเร็จ
+      ================================================ */
+
+      Swal.fire({
+
+        icon: 'success',
+
+        title: '✅ สร้างไฟล์สำเร็จ',
+
+        html: `
+          <div class="pdf-mobile-text">
+            ระบบได้เปิดไฟล์ PDF
+            <br>
+            ในแท็บใหม่ให้แล้ว
+
+            ${
+              res.downloadCount
+                ? `
+                  <div
+                    style="
+                      margin-top:10px;
+                      color:#aaa;
+                      font-size:0.85rem;
+                    "
+                  >
+                    🔢 ดาวน์โหลดไปแล้วทั้งหมด ${res.downloadCount} ครั้ง
+                  </div>
+                `
+                : ''
+            }
+          </div>
+        `,
+
+        confirmButtonText:
+          '↩️ กลับเมนูหลัก',
+
+        allowOutsideClick: false,
+
+        width: 'min(92vw, 420px)',
+
+        padding: '1.2rem',
+
+        scrollbarPadding: false,
+
+        customClass: {
+          popup: 'pdf-mobile-popup',
+          title: 'pdf-mobile-title',
+          htmlContainer: 'pdf-mobile-html',
+          actions: 'pdf-mobile-actions'
+        }
+
+      }).then(() => {
+
+        showMenu();
+
+      });
+
+    })
+
+
+    /* =================================================
+       GAS Error
+    ================================================== */
+
+    .withFailureHandler(err => {
+
+      Swal.fire({
+
+        icon: 'error',
+
+        title: '❌ ผิดพลาด',
+
+        text:
+          err.message ||
+          'เกิดข้อผิดพลาด',
+
+        confirmButtonText:
+          '↩️ กลับเมนูหลัก',
+
+        allowOutsideClick: false,
+
+        width: 'min(92vw, 420px)',
+
+        customClass: {
+          popup: 'pdf-mobile-popup',
+          title: 'pdf-mobile-title',
+          htmlContainer: 'pdf-mobile-html',
+          actions: 'pdf-mobile-actions'
+        }
+
+      }).then(() => {
+
+        showMenu();
+
+      });
+
+    })
+
+
+    .generatePDFForNoEmailRecord(
+      sheetName,
+      rowIndex,
+      totp,
+      lat,
+      lng,
+      true
+    );
+}
+
+function sessionKeyForRole(role) {
+  role = String(role || '').trim().toLowerCase();
+  return (role === 'admin' || role === 'staff' || role === 'sdp_staff')
+    ? 'sessionInfo_staff'
+    : 'sessionInfo_user';
+}
+
+/* =========================================================
+   BUP WELCOME
+========================================================= */
+
+
+
+function showBupWelcome(result) {
+
+  const p1 = document.getElementById('p1');
+
+  if (!p1) {
+    redirectAfterLogin(result);
+    return;
+  }
+
+  const message =
+    document.getElementById('welcome-message');
+
+  const role =
+    String(result.role || '')
+      .trim()
+      .toLowerCase();
+
+  let title = '';
+  let description = '';
+
+  if (role === 'admin') {
+
+    title = 'ยินดีต้อนรับ ผู้ดูแลระบบ';
+    description =
+      `${result.name || ''}<br>กำลังเข้าสู่ระบบจัดการ BUP Boost Up Life`;
+
+  } else if (role === 'staff') {
+
+    title = 'ยินดีต้อนรับ เจ้าหน้าที่';
+    description =
+      `${result.name || ''}<br>กำลังเข้าสู่ระบบ BUP Boost Up Life`;
+
+  } else if (role === 'sdp_staff') {
+
+    title = 'ยินดีต้อนรับ เจ้าหน้าที่ SDP';
+    description =
+      `${result.name || ''}<br>กำลังเข้าสู่ระบบจัดการบริจาคเกล็ดเลือด`;
+
+  } else {
+
+title = `ยินดีต้อนรับ ${result.name || ''}`;
+
+description = 'กำลังเข้าสู่ระบบ Electronic Blood Donation Card<br>โรงพยาบาลยะลา';
+  }
+
+  if (message) {
+
+    message.innerHTML = `
+      <h3>${title}</h3>
+      <p>${description}</p>
+    `;
+  }
+
+  /*
+   * แสดง Welcome
+   */
+  p1.style.display = 'flex';
+
+
+  const continueBtn =
+    document.getElementById('bupWelcomeContinueBtn');
+
+  /*
+   * ฟังก์ชันกลางสำหรับออกจาก Welcome
+   */
+  let leaving = false;
+
+  function leaveWelcome() {
+
+    if (leaving) return;
+
+    leaving = true;
+
+    /*
+     * ปิด Welcome
+     */
+    p1.style.display = 'none';
+
+    /*
+     * แสดง transition overlay
+     * ป้องกันจอขาวระหว่างเปลี่ยนหน้า
+     */
+    showBupPageTransition();
+
+    /*
+     * ไปหน้าหลักทันที
+     */
+    redirectAfterLogin(result);
+  }
+
+
+  /*
+   * เข้าสู่ระบบต่อ
+   */
+  if (continueBtn) {
+
+    continueBtn.onclick = function () {
+
+      clearTimeout(window.bupWelcomeTimer);
+
+      leaveWelcome();
+    };
+  }
+
+  /*
+   * Auto redirect
+   *
+   * เพิ่มจาก 3 → 5 วินาที
+   */
+  window.bupWelcomeTimer =
+    setTimeout(function () {
+
+      leaveWelcome();
+
+    }, 5000);
+}
+
+function showBupPageTransition() {
+
+  const overlay =
+    document.getElementById('bupPageTransition');
+
+  if (!overlay) return;
+
+  overlay.style.display = 'flex';
+
+  requestAnimationFrame(() => {
+
+    overlay.classList.add('active');
+
+  });
+}
+
 </script>
 
 <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -1072,10 +4037,448 @@
 </div>
 
 <script>
+/* =====================================================================
+ * 1_BUP_LoginHtmlSanitizer.js
+ * วางใน <script> ของ "ทั้ง password.html และ Index.html" (ต้องเหมือนกันทั้งสองที่)
+ * ใช้กรองโค้ด HTML ของหน้า Login แบบ allowlist ด้วย DOMParser แล้วห่อด้วย CSP
+ * (ชั้นที่ 2 ต่อจากการตรวจฝั่ง Server และชั้นที่ 3 คือ iframe ที่ปิดสคริปต์)
+ * ===================================================================== */
+var BUP_LC_ACTIONS = ['login', 'sdpBooking', 'searchNoEmail', 'navigate', 'hospitalNetwork'];
+var BUP_LC_OK_URL = /^https:\/\/(99ak66\.github\.io|lh3\.googleusercontent\.com|drive\.google\.com)\//i;
+
+function bupCssBad_(css) {      // CSS แบบหลบด้วย escape อาจหลุดได้ แต่ CSP ใน srcdoc ปิดการโหลดนอกรายการอยู่แล้ว
+  css = String(css || '');
+  if (/@import|expression\s*\(|javascript\s*:|behavior\s*:|-moz-binding/i.test(css)) return true;
+  var urls = css.match(/url\(\s*['"]?[^'")]*/gi) || [];
+  return urls.some(function (u) {
+    var x = u.replace(/^url\(\s*['"]?/i, '');
+    return !(BUP_LC_OK_URL.test(x) || /^data:image\/(png|jpeg|webp|gif);base64,/i.test(x) || x.charAt(0) === '#');
+  });
+}
+
+function bupSanitizeLoginHtml(html) {
+  var TAGS = ('a,abbr,article,b,blockquote,br,button,caption,center,code,div,em,figcaption,figure,font,footer,h1,h2,h3,h4,h5,h6,header,hr,i,img,li,main,nav,ol,p,pre,section,small,span,strong,style,sub,sup,table,tbody,td,tfoot,th,thead,tr,u,ul,' +
+    'svg,path,circle,rect,g,line,polyline,polygon,ellipse,defs,lineargradient,stop,text,tspan').split(',');
+  var ATTRS = ['class', 'id', 'style', 'alt', 'title', 'width', 'height', 'src', 'href', 'colspan', 'rowspan', 'align', 'role', 'aria-label', 'tabindex', 'data-bup-action',
+    'viewbox', 'xmlns', 'd', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'fill-rule', 'clip-rule', 'opacity', 'transform',
+    'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'x2', 'y1', 'y2', 'points', 'offset', 'stop-color', 'gradientunits', 'font-size', 'text-anchor'];
+  var doc = new DOMParser().parseFromString('<!doctype html><body>' + String(html || ''), 'text/html');
+  (function walk(parent) {
+    Array.prototype.slice.call(parent.children).forEach(function (el) {
+      var t = el.localName.toLowerCase();
+      if (TAGS.indexOf(t) < 0) { el.remove(); return; }
+      if (t === 'style' && bupCssBad_(el.textContent)) { el.remove(); return; }
+      Array.prototype.slice.call(el.attributes).forEach(function (a) {
+        var n = a.name.toLowerCase(), v = a.value, keep = ATTRS.indexOf(n) > -1 && !/^on/.test(n);
+        if (keep && n === 'src') keep = BUP_LC_OK_URL.test(v) || /^data:image\/(png|jpeg|webp|gif);base64,/i.test(v);
+        if (keep && n === 'href') keep = v === '#';                       // ลิงก์ออกนอกไม่รองรับ ให้ใช้ data-bup-action
+        if (keep && n === 'style') keep = !bupCssBad_(v);
+        if (keep && n === 'data-bup-action') keep = BUP_LC_ACTIONS.indexOf(v) > -1;
+        if (!keep) el.removeAttribute(a.name);
+      });
+      walk(el);
+    });
+  })(doc.body);
+  return doc.body.innerHTML;
+}
+
+function bupLoginHtmlDoc(cfg) {
+  var bg = /^#[0-9a-f]{6}$/i.test((cfg.theme || {}).pageBg || '') ? cfg.theme.pageBg : '#f4fafd';
+  var csp = "default-src 'none'; img-src https://99ak66.github.io https://lh3.googleusercontent.com https://drive.google.com data:; " +
+    "style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; form-action 'none'; base-uri 'none'";
+  return '<!doctype html><html lang="th"><head><meta charset="utf-8">' +
+    '<meta http-equiv="Content-Security-Policy" content="' + csp + '">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&display=swap">' +
+    '<style>html,body{margin:0}body{font-family:Kanit,sans-serif;background:' + bg + '}[data-bup-action]{cursor:pointer}</style></head><body>' +
+    bupSanitizeLoginHtml(cfg.html) + '</body></html>';
+}
+
 function bupEsc_(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-function showMenu() { location.href = 'https://99ak66.github.io/WebappBUpBoostUpLife/'; }
+function bupOkImg_(u) { return typeof u === 'string' && BUP_LC_OK_URL.test(u) && !/["'<>\s\\]/.test(u); }
+
+var __lcApplied = '';
+function bupLoadLoginConfig() {
+  var cached = null;
+  try { cached = JSON.parse(localStorage.getItem('lc_cache') || 'null'); } catch (e) {}
+  if (cached) bupApplyLoginConfig(cached);                      // แสดงค่าล่าสุดทันที ลดการกระพริบ
+  google.script.run
+    .withSuccessHandler(function (cfg) {
+      try { localStorage.setItem('lc_cache', JSON.stringify(cfg)); } catch (e) {}
+      bupApplyLoginConfig(cfg);
+    })
+    .withFailureHandler(function () {})                         // โหลดไม่ได้ = ใช้หน้าเดิมที่ฝังในไฟล์
+    .getLoginPageConfig();
+}
+
+
+function bupApplyLoginConfig(cfg) {
+  if (!cfg) return;
+
+  var sig = JSON.stringify(cfg);
+  if (sig === __lcApplied) return;
+  __lcApplied = sig;
+
+  window.__lcCfg = cfg;
+
+  // Apply Background Style
+  bupSetBg_(
+    (cfg.theme || {}).pageBg
+      ? (cfg.bgStyle || 'particles')
+      : 'particles',
+    (cfg.theme || {}).accent || '#2c6fd1',
+    (cfg.theme || {}).pageBg || '#f4fafd'
+  );
+
+  if (cfg.mode === 'html' && cfg.html && bupShowHtmlMode(cfg)) return;
+
+  bupApplyImageMode(cfg);
+}
+
+
+
+/* ---------- โหมด HTML: iframe ปิดสคริปต์ + หน้าแม่ผูกปุ่มเอง ---------- */
+function bupShowHtmlMode(cfg) {
+  try {
+    var home = document.getElementById('home-page'),
+        frame = document.getElementById('lc-html-frame');
+
+    if (!frame) return false;
+
+    frame.onload = function () {
+      try {
+        var d = frame.contentDocument;
+        if (!d || !d.body) throw new Error('no access');
+
+        d.querySelectorAll('[data-bup-action]').forEach(function (el) {
+          var act = el.getAttribute('data-bup-action');
+
+          if (BUP_LC_ACTIONS.indexOf(act) < 0) return;
+
+          // ซ่อนปุ่มตาม cfg.hidden
+          if ((cfg.hidden || []).indexOf(act) > -1) {
+            el.style.display = 'none';
+            return;
+          }
+
+          if (!/^(button|a)$/i.test(el.tagName)) {
+            el.setAttribute('role', 'button');
+            el.setAttribute('tabindex', '0');
+          }
+
+          el.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            handleMenuAction(act);
+          });
+
+          el.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              handleMenuAction(act);
+            }
+          });
+        });
+
+      } catch (e) {
+        // เข้าถึงเนื้อหาไม่ได้ → ถอยกลับภาพ Template
+        bupApplyImageMode(window.__lcCfg || {});
+      }
+    };
+
+    frame.setAttribute('sandbox', 'allow-same-origin');
+    // ไม่มี allow-scripts / allow-forms / allow-top-navigation
+
+    frame.srcdoc = bupLoginHtmlDoc(cfg);
+
+    window.__lcHtmlMode = true;
+
+    if (home) home.style.display = 'none';
+
+    frame.style.display = 'block';
+
+    return true;
+
+  } catch (e) {
+    return false;
+  }
+}
+
+
+/* ---------- โหมดภาพ Template ---------- */
+
+function bupApplyImageMode(cfg) {
+  window.__lcHtmlMode = false;
+
+  var home = document.getElementById('home-page'),
+      frame = document.getElementById('lc-html-frame');
+
+  if (!home) return;
+
+  if (frame) {
+    frame.style.display = 'none';
+    frame.removeAttribute('srcdoc');
+  }
+
+  home.style.display = '';
+
+  var hex = function (v, d) {
+    return /^#[0-9a-f]{6}$/i.test(v || '') ? v : d;
+  };
+
+  var th = cfg.theme || {},
+      bg = hex(th.pageBg, '#f4fafd'),
+      tc = hex(th.titleColor, '#0e2a3a'),
+      dc = hex(th.descColor, '#5b7480'),
+      ac = hex(th.accent, '#2c6fd1');
+
+  // Background / Cover
+  home.style.background = bg;
+  home.style.setProperty('--cover', bg);
+
+  var wide = window.innerWidth >= 900;
+
+  document.documentElement.style.background = wide
+    ? 'radial-gradient(ellipse at 50% 0%,#fff 0,' + bg + ' 60%,#dcecf7 100%)'
+    : bg;
+
+  var hid = cfg.hidden || [];
+
+  // Accent
+  home.style.setProperty('--lc-accent', ac);
+
+  // Background images
+  var im = cfg.images || {},
+      main = home.querySelector('.hp-main'),
+      foot = home.querySelector('.hp-foot');
+
+  if (main && bupOkImg_(im.main))
+    main.style.backgroundImage = 'url("' + im.main + '")';
+
+  if (foot && bupOkImg_(im.foot))
+    foot.style.backgroundImage = 'url("' + im.foot + '")';
+
+  // Main cards
+  (cfg.cards || []).forEach(function (k) {
+    var el = document.getElementById(k.id);
+    if (!el) return;
+
+    var off = k.visible === false ||
+              hid.indexOf(k.action) > -1;
+
+    el.style.display = '';
+    el.classList.toggle('lc-cover', off);
+
+    el.style.top = Number(k.top) + '%';
+    el.style.height = Number(k.height) + '%';
+
+    el.dataset.action =
+      BUP_LC_ACTIONS.indexOf(k.action) > -1
+        ? k.action
+        : 'login';
+
+    // Click handler เดิมอ่านค่านี้ตอนกด
+    el.setAttribute('aria-label', k.title || '');
+
+    var t = el.querySelector('.card-title'),
+        d = el.querySelector('.card-desc');
+
+    if (t) {
+      t.textContent = k.title;
+      t.style.color = tc;
+    }
+
+    if (d) {
+      d.textContent = k.desc;
+      d.style.color = dc;
+      d.style.whiteSpace = 'pre-line';
+    }
+  });
+
+  // Extra buttons
+  var ex = document.getElementById('lc-extra');
+
+  if (!ex) {
+    ex = document.createElement('div');
+    ex.id = 'lc-extra';
+    home.insertBefore(ex, home.querySelector('.hp-fill'));
+  }
+
+  ex.innerHTML = '';
+
+var DEF_EXTRA = [
+  { icon: '📍', label: 'นำทางภายใน รพ.ยะลา', action: 'navigate', visible: true },
+  { icon: '🏥', label: 'โรงพยาบาลเครือข่าย (เบิก/จ่าย/แลกคืน)', action: 'hospitalNetwork', visible: true }
+];
+
+var extras = (cfg.extra || []).slice();
+
+DEF_EXTRA.forEach(function (d) {
+  if (!extras.some(function (e) {
+    return e.action === d.action;
+  })) extras.push(d);
+});
+
+extras
+  .filter(function (k) {
+    return k.visible !== false &&
+           hid.indexOf(k.action) < 0;
+  })
+  .forEach(function (k) {
+
+      var b = document.createElement('button');
+
+      b.type = 'button';
+      b.className = 'lc-extra-btn';
+      b.style.color = tc;
+      b.textContent = ((k.icon || '') + ' ' + (k.label || '')).trim();
+
+      b.addEventListener('click', function () {
+        handleMenuAction(k.action);
+      });
+
+      ex.appendChild(b);
+    });
+
+  ex.style.display = ex.children.length ? 'flex' : 'none';
+
+  // Notice
+  var nb = document.getElementById('lc-notice');
+
+  if (!nb) {
+    nb = document.createElement('div');
+    nb.id = 'lc-notice';
+
+    nb.style.cssText =
+      'padding:8px 12px;color:#fff;font-size:13px;' +
+      'text-align:center;font-family:Kanit,sans-serif';
+
+    home.insertBefore(nb, home.firstChild);
+  }
+
+  if (cfg.notice && cfg.notice.enabled && cfg.notice.text) {
+    nb.textContent = cfg.notice.text;
+    nb.style.background = hex(cfg.notice.color, '#c62828');
+    nb.style.display = '';
+  } else {
+    nb.style.display = 'none';
+  }
+}
+
+
+function bupShowHome() {
+  var home = document.getElementById('home-page'), frame = document.getElementById('lc-html-frame');
+  if (window.__lcHtmlMode) { if (home) home.style.display = 'none'; if (frame) frame.style.display = 'block'; }
+  else { if (frame) frame.style.display = 'none'; if (home) home.style.display = ''; }
+}
+function bupHideHome() {
+  var home = document.getElementById('home-page'), frame = document.getElementById('lc-html-frame');
+  if (home) home.style.display = 'none'; if (frame) frame.style.display = 'none';
+}
+
+
+
+/* ---------- ปุ่ม "โรงพยาบาลเครือข่าย" = ทางเข้าเจ้าหน้าที่ (ไม่เปิดฟอร์มเบิกเลือดแบบสาธารณะ — PDPA) ---------- */
+var HN_BASE = 'https://script.google.com/macros/s/AKfycbw0A1i3pUMMrE6swKtj757qNa5o_Ev-6nf8RysOzPEVQOEu6stxAp2xznzjSnjVmxI49g/exec';
+function hnDeviceId_() {
+  var id = ''; try { id = localStorage.getItem('bup_hn_device') || ''; } catch (e) {}
+  if (!/^[a-f0-9-]{20,60}$/.test(id)) {
+    id = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : ('d' + Date.now().toString(16) + Math.random().toString(16).slice(2) + Math.random().toString(16).slice(2))).replace(/[^a-f0-9-]/g, '');
+    try { localStorage.setItem('bup_hn_device', id); } catch (e) {}
+  }
+  return id;
+}
+function hnFp_() {   // ค่าที่นิ่ง ใช้เป็นหมายเหตุเสริม (ตัดสินที่ deviceId)
+  return [navigator.platform, Math.max(screen.width, screen.height) + 'x' + Math.min(screen.width, screen.height), Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.language].join('|');
+}
+async function bupShowHospitalNetwork() {
+  var r = await Swal.fire({
+    icon: 'info', title: '🏥 โรงพยาบาลเครือข่าย',
+    html: '<div style="line-height:1.7;font-size:.9rem">ระบบเบิก / จ่าย / แลกเปลี่ยน / รับคืนโลหิต<br>ใช้ <b>รหัสโรงพยาบาล</b> ที่เจ้าหน้าที่ธนาคารเลือดออกให้ (แยกจากบัญชีเจ้าหน้าที่)<br><span style="color:#aaa">รหัสผูกกับเครื่องและสถานที่ที่ใช้งานครั้งแรก</span></div>',
+    input: 'text', inputPlaceholder: 'XXXX-XXXX-XXXX', inputAttributes: { autocapitalize: 'characters', autocomplete: 'off', maxlength: 20 },
+    showCancelButton: true, allowOutsideClick: false, confirmButtonText: '📍 ตรวจสอบและเข้าใช้งาน', cancelButtonText: '↩️ กลับ',
+    inputValidator: function (v) { if (!v || v.replace(/[^A-Za-z0-9]/g, '').length < 8) return 'กรอกรหัสให้ครบ'; }
+  });
+  if (!r.isConfirmed) return showMenu();
+  hnAttempt_(r.value, false);
+}
+async function hnAttempt_(code, bind) {
+  Swal.fire({ title: '📍 กำลังตรวจสอบตำแหน่ง...', allowOutsideClick: false, showConfirmButton: false, didOpen: function () { Swal.showLoading(); } });
+  var loc = await requestLocationPromise();
+  if (!loc.ok) {
+    var x = await Swal.fire({ icon: 'warning', title: '📍 ต้องเปิด GPS', text: 'รหัสนี้ผูกกับสถานที่ กรุณาอนุญาตตำแหน่ง (Location)', showCancelButton: true, confirmButtonText: '🔄 ลองใหม่', cancelButtonText: '↩️ กลับ', allowOutsideClick: false });
+    return x.isConfirmed ? hnAttempt_(code, bind) : showMenu();
+  }
+  google.script.run
+    .withSuccessHandler(async function (res) {
+      if (res && res.needBind) {
+        var c = await Swal.fire({ icon: 'question', title: 'จดจำเครื่องและสถานที่นี้?', allowOutsideClick: false, showCancelButton: true,
+          html: 'รหัสของ <b>' + bupEsc_(res.hospital) + '</b> ยังไม่เคยใช้งาน<br>เมื่อยืนยัน รหัสจะใช้ได้เฉพาะ<b>เครื่องนี้</b>และ<b>สถานที่นี้</b>เท่านั้น<br><small>ถ้าเปลี่ยนเครื่องหรือสถานที่ ต้องให้เจ้าหน้าที่ออกรหัสใหม่</small>',
+          confirmButtonText: '✅ จดจำเครื่องและตำแหน่งนี้', cancelButtonText: 'ยกเลิก' });
+        return c.isConfirmed ? hnAttempt_(code, true) : showMenu();
+      }
+      if (!res || !res.success) { await Swal.fire({ icon: 'error', title: 'เข้าใช้งานไม่ได้', text: (res && res.message) || 'ตรวจสอบรหัสไม่สำเร็จ', allowOutsideClick: false }); return showMenu(); }
+      try { localStorage.setItem('sessionInfo_hospital', JSON.stringify({ token: res.token, name: res.hospital, role: 'hospital_network', timestamp: Date.now() })); } catch (e) {}
+      Swal.close(); showBupPageTransition();
+      window.location.href = HN_BASE + '?action=hospital&token=' + encodeURIComponent(res.token);
+    })
+    .withFailureHandler(async function (e) { await Swal.fire({ icon: 'error', title: 'เกิดข้อผิดพลาด', text: (e && e.message) || '' }); showMenu(); })
+    .hospitalNetLogin({ code: code, deviceId: hnDeviceId_(), fp: hnFp_(), lat: Number(loc.lat), lng: Number(loc.lng), acc: Number(loc.accuracy) || 0, bind: !!bind });
+}
 </script>
 
+<script>
+
+async function showMenu() {
+  Swal.close();
+  window.__postLoginOpen = '';
+  bupShowHome();                         // เดิม: home.style.display = ''  (ตอนนี้เคารพโหมด HTML ด้วย)
+}
+
+function redirectAfterLogin(result) {
+  var role = String(result.role || '').trim().toLowerCase();
+  var baseUrl = 'https://script.google.com/macros/s/AKfycbw0A1i3pUMMrE6swKtj757qNa5o_Ev-6nf8RysOzPEVQOEu6stxAp2xznzjSnjVmxI49g/exec';
+  if (role === 'admin' || role === 'staff' || role === 'sdp_staff') {
+    var open = window.__postLoginOpen === 'blood_request' ? '&open=blood_request' : '';   // whitelist ค่าเดียว
+    window.location.href = baseUrl + '?action=admin&token=' + encodeURIComponent(result.token) + open;
+  } else {
+    window.location.href = baseUrl + '?action=user&token=' + encodeURIComponent(result.token);
+  }
+}
+
+</script>
+<script>
+/* ---------- (1) handleMenuAction ฉบับเต็ม ---------- */
+function handleMenuAction(action) {
+  Swal.close();
+
+  if (action === 'login') {
+    showLogin();
+
+  } else if (action === 'sdpBooking') {
+    if (window.__hasWrapper) {                       // สลับไปหน้าที่ preload ไว้แล้ว
+      window.top.postMessage({ type: 'SDP_OPEN' }, WRAPPER_ORIGIN);
+      return;
+    }
+    Swal.fire({                                      // fallback กรณีไม่ผ่าน wrapper
+      title: 'กำลังเข้าสู่ระบบ',
+      html: '<div class="lds-wave"><div></div><div></div><div></div><div></div><div></div></div><p class="mt-3">กรุณารอสักครู่</p>',
+      showConfirmButton: false, allowOutsideClick: false, allowEscapeKey: false,
+      customClass: { popup: 'rounded-4 shadow-lg p-3' }
+    });
+    window.location.href = 'https://script.google.com/macros/s/AKfycbw0A1i3pUMMrE6swKtj757qNa5o_Ev-6nf8RysOzPEVQOEu6stxAp2xznzjSnjVmxI49g/exec?action=sdpBooking';
+
+  } else if (action === 'searchNoEmail') {
+    showNoEmailSearchFlow();
+
+  } else if (action === 'navigate') {
+    window.top.location.href = 'https://99ak66.github.io/WebappBUpBoostUpLife/nav.html';
+
+  } else if (action === 'hospitalNetwork') {
+    if (typeof bupShowHospitalNetwork === 'function') bupShowHospitalNetwork();
+    else Swal.fire('ยังไม่พร้อมใช้งาน', 'ไม่พบฟังก์ชัน bupShowHospitalNetwork (ยังไม่ได้วางโค้ดจากไฟล์ 4)', 'error');
+  }
+}
+</script>
 <!-- =====================================================================
  BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ.ยะลา - V1 รูปแบบ QR ของแอปนี้: กล้องมือถือทั่วไปจะเห็นเป็นข้อความ เปิดอะไรไม่ได้ ต้องสแกนผ่านปุ่ม "สแกนป้าย" ในแอปเท่านั้น 
 ===================================================================== -->
@@ -1097,7 +4500,7 @@ var BupQr = (function () {
     text = String(text || '').trim();
     var m = text.match(/^BUPNAV1:([A-Za-z0-9-]{4,40}):([0-9a-f]{4})$/);
     if (m) return crc(m[1]) === m[2] ? { ok: true, id: m[1], legacy: false } : { ok: false, reason: 'crc' };
-    m = text.match(/^https:\/\/script\.google\.com\/macros\/[^?#]*\?(?:[^#]*&)?qr=([A-Za-z0-9-]{4,40})(?:&|#|$)/);  
+    m = text.match(/^https:\/\/script\.google\.com\/macros\/[^?#]*\?(?:[^#]*&)?qr=([A-Za-z0-9-]{4,40})(?:&|#|$)/);   // ป้ายรุ่นเก่า (ลิงก์)
     if (m) return { ok: true, id: m[1], legacy: true };
     return { ok: false, reason: 'foreign' };
   }
@@ -1141,7 +4544,7 @@ function bupNavCss_() {
 #bupNav .nv-bb .i{font-size:20px;line-height:1.2}
 #bupNav .nv-bb .l{font-size:10px;line-height:1.2;text-align:center}
 #bupNav .nv-bb.on{background:#2563eb;border-color:#93c5fd;color:#fff}
-
+/* ---- Popup / Sheet ---- */
 #bupNav .bp-ov{position:absolute;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #bupNav .bp-card{width:100%;max-width:480px;max-height:84%;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#1e293b;border-radius:20px;box-shadow:0 25px 50px -12px rgba(0,0,0,.45);outline:1px solid #e2e8f0}
 #bupNav .bp-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #f1f5f9}
@@ -1178,7 +4581,7 @@ function bupNavCss_() {
 @media(prefers-reduced-motion:reduce){#bupNav .nv-ringrot{transition:none}}`;
   document.head.appendChild(s);
 }
-
+/* ======================= helpers ======================= */
 function bupEl_(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function bupAdd_(p) { for (var i = 1; i < arguments.length; i++) p.appendChild(arguments[i]); return p; }
 function bupRad_(d) { return d * Math.PI / 180; }
@@ -1196,7 +4599,7 @@ function bupDirName_(b) {
   return ['เหนือ', 'ตะวันออกเฉียงเหนือ', 'ตะวันออก', 'ตะวันออกเฉียงใต้', 'ใต้', 'ตะวันตกเฉียงใต้', 'ตะวันตก', 'ตะวันตกเฉียงเหนือ'][Math.round(b / 45) % 8];
 }
 
-
+/* ======================= คณิตศาสตร์ท่าทางเครื่อง ======================= */
 function bupAngDiff_(a, b) { return ((a - b + 540) % 360) - 180; }
 function bupRotEuler_(aD, bD, gD) {
   var a = bupRad_(aD || 0), b = bupRad_(bD || 0), g = bupRad_(gD || 0);
@@ -1238,7 +4641,7 @@ function bupScreenAngle_() {
   return ((a % 360) + 360) % 360;
 }
 
-
+/* ======================= Popup: Toast + Sheet ======================= */
 var BUP_ICO = { info: 'ℹ️', ok: '✅', warn: '⚠️', danger: '⛔' };
 function bupPop_(level, text, key, ms) {
   var root = document.getElementById('bupNav'); if (!root || !text) return;
@@ -1295,12 +4698,12 @@ function bupBtnItem_(icon, title, sub, tags, on, tog, fn) {
   b.onclick = fn; return b;
 }
 
-
+/* ======================= ภาษา ======================= */
 var BUP_LANGS = {
   th: { tag: 'th-TH', label: 'ไทย' }, en: { tag: 'en-US', label: 'English' }, ms: { tag: 'ms-MY', label: 'Bahasa Melayu' },
   ar: { tag: 'ar-SA', label: 'العربية', rtl: true }, my: { tag: 'my-MM', label: 'မြန်မာ' }, zh: { tag: 'zh-CN', label: '中文' }
 };
-
+/* ข้อความทั้งหมดควรให้เจ้าของภาษาตรวจทานก่อนใช้งานจริง */
 var BUP_T = {
   th: { go: 'เดินตรงไป', slightL: 'เบี่ยงซ้ายเล็กน้อย', slightR: 'เบี่ยงขวาเล็กน้อย', left: 'เลี้ยวซ้าย', right: 'เลี้ยวขวา', back: 'หันกลับหลัง',
     dist: 'อีก {n} เมตร', dest: 'จุดหมาย', arrived: 'ถึง{room}แล้ว', start: 'เริ่มนำทางไป{room} อีก {n} เมตร',
@@ -1381,7 +4784,7 @@ function bupAstFmt_(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, 
 function bupAstT_(key, o) { var A = BUP_AST, L = A ? A.lang : 'en'; return bupAstFmt_((BUP_T[L] && BUP_T[L][key]) || BUP_T.en[key] || '', o); }
 function bupAstSayK_(key, o, urgent, level) { bupAstSay_(bupAstT_(key, o), urgent, level, key); }
 
-
+/* ======================= ชั้น / ลิฟต์ / บันได ======================= */
 function bupKindOf_(r) {
   if (r.kind) return r.kind;
   var t = (r.name || '') + ' ' + (r.icon || '');
@@ -1406,7 +4809,7 @@ function bupServes_(c, f) {
   var x = bupFloorOf_(c, true); return x == null || x === f;
 }
 
-
+/* ======================= เปิดหน้านำทาง ======================= */
 function bupNavArrowSvg_() {
   var path = 'M50 4 L92 62 L66 62 L66 96 L34 96 L34 62 L8 62 Z', h = '', i, n = 8;
   h += '<div class="nv-ly nv-sh" style="transform:translateZ(-' + (n * 2 + 6) + 'px)"><svg viewBox="0 0 100 100"><path d="' + path + '" fill="#000"/></svg></div>';
@@ -1471,9 +4874,9 @@ function bupTab_(id) {
     survey: bupSurveyModeSheet_
   })[id]();
 }
-
+/* ======================= เลือกจุดหมาย ======================= */
 function bupNavSetTarget_(i) { var N = BUP_NAV; if (!N) return; N.sel = i; N.viaAsk = false; bupNavLabel_(); bupNavUpdate(); }
-
+/* ======================= ชั้น ======================= */
 function bupNavOpenExt(kind) {
   var N = BUP_NAV; if (!N) return; var r = N.rooms[N.sel];
   var u = kind === 'g'
@@ -1522,7 +4925,7 @@ function bupSheetFloor_() {
   bupSheet_({ icon: '🛗', title: 'ชั้น / ลิฟต์ / บันได', body: body, tab: 'floor', actions: acts });
 }
 
-
+/* ======================= เริ่มเซนเซอร์ / GPS / กล้อง ======================= */
 function bupNavTrySensor_(N) {
   try {
     if (!('AbsoluteOrientationSensor' in window)) return;
@@ -1696,7 +5099,7 @@ function bupNavCss3d_(R, theta) {
   };
 }
 
-
+/* ======================= ผู้ช่วยเสียง: prefs / เสียงพูด / บี๊บ ======================= */
 function bupAstLoadPrefs_() {
   var p = {}; try { p = JSON.parse(localStorage.getItem('bup_nav_ast') || '{}'); } catch (e) {}
   var lang = p.lang;
@@ -1770,6 +5173,7 @@ function bupAstBeep_(freq, pan, dur) {
   } catch (e) {}
 }
 
+/* ---------- นำตามเส้นทางที่สำรวจ ---------- */
 function bupXY_(lat, lng, la0, ln0) { return [(lng - ln0) * 111320 * Math.cos(la0 * Math.PI / 180), (lat - la0) * 110540]; }
 function bupRouteProject_(pts, p, look) {
   var la0 = pts[0][0], ln0 = pts[0][1], xy = pts.map(function (q) { return bupXY_(q[0], q[1], la0, ln0); }), P = bupXY_(p.lat, p.lng, la0, ln0);
@@ -1788,6 +5192,7 @@ function bupRouteProject_(pts, p, look) {
   return { off: best, remain: total - pos, lat: la0 + y / 110540, lng: ln0 + x / (111320 * Math.cos(la0 * Math.PI / 180)) };
 }
 
+/* ---------- ตรรกะเสียงนำทาง ---------- */
 function bupAstCat_(delta) { var a = Math.abs(delta), right = delta > 0; return a < 15 ? 'go' : a < 45 ? (right ? 'slightR' : 'slightL') : a < 135 ? (right ? 'right' : 'left') : 'back'; }
 function bupAstRoom_(N) { var A = BUP_AST; return A.lang === 'th' ? (N.rooms[N.sel].name || bupAstT_('dest')) : bupAstT_('dest'); }
 function bupAssistTick_() {
@@ -1821,6 +5226,7 @@ function bupAssistTick_() {
   } else if (cand === 'go' && now - A.lastSpoke > 10000) { A.lastSpoke = now; bupAstSay_(bupAstT_('go') + (A.lang === 'ar' ? '، ' : ', ') + bupAstT_('dist', { n: Math.round(s.d) }), false, null, 'go'); }
 }
 
+/* ======================= ตรวจสิ่งกีดขวางบนเครื่อง (COCO-SSD) — ทดลอง ======================= */
 var BUP_OBS_LIBS = ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js', 'https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js'];
 function bupObsLoadLib_(i) {
   return new Promise(function (ok, fail) {
@@ -1925,6 +5331,7 @@ async function bupObsStep_() {
   next();
 }
 
+/* ======================= AI วิเคราะห์ภาพ (Gemini ผ่าน Apps Script) ======================= */
 function bupAiCid_() {
   var id = ''; try { id = localStorage.getItem('bup_cid') || ''; } catch (e) {}
   if (!/^[A-Za-z0-9_-]{8,40}$/.test(id)) { id = 'c' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); try { localStorage.setItem('bup_cid', id); } catch (e) {} }
@@ -1986,6 +5393,7 @@ function bupAiHandle_(res, manual) {
   if (!said && manual) bupAstSayK_('none', null, true, 'info');
 }
 
+/* ======================= Sheet: เสียง ======================= */
 function bupAstHas_(lang) { var v = bupAstVoice_(BUP_LANGS[lang].tag); return v === undefined ? ['กำลังตรวจ…', ''] : v ? ['พบเสียง', 'g'] : ['ไม่พบเสียง', 'r']; }
 function bupSheetVoice_() {
   var A = BUP_AST, body = bupEl_('div'), lst = bupEl_('div', 'bp-list');
@@ -2024,6 +5432,7 @@ function bupSheetVoiceGuide_() {
   bupSheet_({ icon: '🛠️', title: 'ติดตั้งเสียงภาษาที่ขาด', body: b, tab: 'voice', actions: [{ label: 'กลับ', kind: 'sub', fn: bupSheetVoice_ }] });
 }
 
+/* ======================= ปิดหน้าต่าง: หยุดทุกอย่าง ======================= */
 function bupAstStop_() {
   var A = BUP_AST; if (!A) return; BUP_AST = null;
   clearTimeout(A.obsTimer); clearTimeout(A.aiTimer); A.obs = false; A.ai = false;
@@ -2055,6 +5464,7 @@ function bupNavClose() {
   showMenu();
 }
 
+/* แผนที่ย่อ (ใช้โดย v16/v18b และแท็บแผนที่) */
 function bupMiniMap_(N) {
   var r = N.rooms[N.sel], rt = (N.rt && N.rt.pts) || [], pts = rt.slice(); pts.push([Number(r.lat), Number(r.lng)]); if (N.pos) pts.push([N.pos.lat, N.pos.lng]);
   var o = pts[0], xy = function (a) { return bupXY_(a[0], a[1], o[0], o[1]); }, all = pts.map(xy),
@@ -2069,6 +5479,7 @@ function bupMiniMap_(N) {
   return s + '</svg><div style="font-size:11px;color:#64748b;margin-top:4px">🔴 จุดหมาย · 🟢 คุณ · เส้นฟ้า = เส้นทางที่สำรวจไว้</div>';
 }
 
+/* ======================= พื้นหลังหน้าแรก ======================= */
 var BUP_PARTICLES_SRC = 'https://cdn.jsdelivr.net/npm/tsparticles-slim@2.12.0/tsparticles.slim.bundle.min.js';
 var __bupBg = { key: '', inst: null, raf: 0, cv: null };
 function bupBgStop_() {
@@ -2112,6 +5523,10 @@ function bupSnow_(color) {
     __bupBg.raf = requestAnimationFrame(tick);
   })();
 }
+
+// เริ่มโหลด Login Config หลังประกาศฟังก์ชันทั้งหมดแล้ว
+bupSetBg_('particles', '#2c6fd1', '#f4fafd');
+bupLoadLoginConfig();
 </script>
 <!-- =====================================================================
 BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ.ยะลา - V2
@@ -2164,6 +5579,7 @@ var BupNavGraph = (function () {
   function groupKey(r) { return String(r.name || '').replace(/ชั้น\s*[B\d]+|floor\s*[B\d]+|\bB?\d+\b|\s+/gi, '').toLowerCase(); }
   function rpos(r) { var la = num(r.lat), ln = num(r.lng); return (la == null || ln == null) ? null : [la, ln]; }
 
+  /* ================= สร้างกราฟ ================= */
   function build(rooms, routes) {
     var g = { nodes: {}, byRoom: {}, edges: [], adj: {}, issues: [], rooms: {}, routes: routes || [] };
     (rooms || []).forEach(function (r) {
@@ -2179,7 +5595,7 @@ var BupNavGraph = (function () {
       return a[0];
     };
     function addEdge(a, b, w, x) { var e = { a: a, b: b, w: w }; for (var k in x) e[k] = x[k]; g.edges.push(e); g.adj[a].push(e); }
- 
+    /* เชื่อมแนวดิ่ง: ลิฟต์/บันไดตัวเดียวกันที่ระบุหลายชั้น หรือจุดชั้นเดียวที่ชื่อ "เหมือนกันหลังตัดเลขชั้น" */
     var groups = {};
     Object.keys(g.nodes).forEach(function (id) {
       var n = g.nodes[id]; if (!isConn(n.room) || n.floor == null) return;
@@ -2196,7 +5612,7 @@ var BupNavGraph = (function () {
         addEdge(ns[j].id, ns[i].id, w, { type: 'vertical', kind: kind });
       }
     });
-
+    /* เส้นเดินจากการสำรวจ */
     (routes || []).forEach(function (rt) {
       var pts = rt.points || [];
       if (pts.length < 2) { g.issues.push({ level: 'fail', text: 'มีเส้นทางที่มีจุดน้อยกว่า 2 จุด', hint: 'ลบแล้วสำรวจใหม่' }); return; }
@@ -2226,6 +5642,7 @@ var BupNavGraph = (function () {
     return g;
   }
 
+  /* ================= เส้นทางสั้นสุด (Dijkstra) ================= */
   function path(g, starts, dests, opt) {
     opt = opt || {};
     var D = {}, P = {}, done = {}, ids = Object.keys(g.nodes), dset = {}, i;
@@ -2259,6 +5676,7 @@ var BupNavGraph = (function () {
     return seen;
   }
 
+  /* ================= คำแนะนำทีละขั้น ================= */
   function steps(g, res) {
     var out = [], E = res.edges;
     if (!E.length) return [{ t: 'arrive', edge: 0, text: 'จุดเริ่มและจุดหมายเป็นจุดเดียวกัน' }];
@@ -2281,6 +5699,7 @@ var BupNavGraph = (function () {
     return out;
   }
 
+  /* ================= หาสาเหตุที่ไปไม่ถึง ================= */
   function why(g, startNodes, destNode, opt) {
     var R = reachSet(g, startNodes, opt), dn = g.nodes[destNode];
     if (R[destNode]) return '';
@@ -2304,6 +5723,7 @@ var BupNavGraph = (function () {
     return 'ห้อง "' + dn.room.name + '" ยังไม่เชื่อมกับเครือข่ายเส้นทางหลัก';
   }
 
+  /* ================= ตรวจสอบความครบถ้วน ================= */
   function validate(g, rooms) {
     var L = [];
     function add(lv, text, hint) { L.push({ lv: lv, text: text, hint: hint || '' }); }
@@ -2361,7 +5781,7 @@ var BupNavGraph = (function () {
     }
     return L;
   }
-
+  /* ================= Survey Guide & Live Preview ================= */
   function guide(o) {
     var rooms = o.rooms || [], r = o.room;
     if (!r) return '<div style="padding:12px;color:#64748b">เลือกห้องทางซ้ายเพื่อดูตัวอย่างว่าข้อมูลที่กรอกจะถูกนำไปใช้อย่างไร</div>';
@@ -2397,6 +5817,7 @@ var BupNavGraph = (function () {
       '<ul style="margin:8px 0 0;padding-left:0;list-style:none;font-size:12.5px;line-height:1.7">' + items.map(function (x) { return '<li style="color:' + (x[0] === 'ok' ? '#334155' : col[x[0]]) + '">' + ic[x[0]] + ' ' + x[1] + '</li>'; }).join('') + '</ul></div>';
   }
 
+  /* ================= หน้าจำลองเส้นทาง ================= */
   var SIM = null;
   function nodeOptions(sel) {
     return Object.keys(SIM.g.nodes).map(function (id) {
@@ -2636,7 +6057,7 @@ F('ไอคอน',
           navigator.geolocation.getCurrentPosition(function (p) { $('rp-lat').value = p.coords.latitude.toFixed(7); $('rp-lng').value = p.coords.longitude.toFixed(7); $('rp-acc').textContent = 'ได้แล้ว ±' + Math.round(p.coords.accuracy) + ' ม.' + (p.coords.accuracy > 30 ? ' (ไม่ค่อยแม่น ลองออกที่โล่ง)' : ''); },
             function () { $('rp-acc').textContent = 'อ่านตำแหน่งไม่ได้'; }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
         };
-     
+        // ปุ่มเลือกไอคอน
 var ic = $('rp-ico');
 
 BUP_ICON_SET.forEach(function (x) {
@@ -2658,7 +6079,7 @@ BUP_ICON_SET.forEach(function (x) {
   ic.appendChild(b);
 });
 
-
+// ปุ่มเลือกชั้นของทางขึ้นลง
 var fc = $('rp-fch');
 
 [-2, -1, 1, 2, 3, 4, 5, 6, 7, 8].forEach(function (f) {
@@ -2691,6 +6112,7 @@ var fc = $('rp-fch');
   fc.appendChild(b);
 });
 
+// เปลี่ยนประเภทจุด แล้วปรับช่องกรอกชั้น
 $('rp-kind').onchange = function () {
   var c = this.value !== '';
 
@@ -2723,16 +6145,19 @@ preConfirm: function () {
     proposer: $('rp-who') ? $('rp-who').value.trim() : ''
   };
 
+  // ตรวจสอบชื่อห้อง/จุด
   if (!d.name) {
     return Swal.showValidationMessage('ใส่ชื่อห้อง'), false;
   }
 
+  // ทางขึ้นลงต้องเลือกอย่างน้อย 2 ชั้น
   if (d.kind && d.floors.length < 2) {
     return Swal.showValidationMessage(
       'ทางขึ้นลงต้องเลือกอย่างน้อย 2 ชั้น (ชั้นที่หยุด)'
     ), false;
   }
 
+  // ห้อง/แผนก: ใช้ชั้นที่ตั้งเป็นหลัก
   if (!d.kind) {
     d.floors = [];
 
@@ -2743,10 +6168,12 @@ preConfirm: function () {
     }
   }
 
+  // ทางขึ้นลง: ใช้ floors แทน floor
   if (d.kind) {
     d.floor = null;
   }
 
+  // ตรวจสอบพิกัด
   if (
     d.lat === '' ||
     d.lng === '' ||
@@ -2769,16 +6196,19 @@ preConfirm: function () {
     ), false;
   }
 
+  // ตรวจสอบชื่อผู้เสนอสำหรับผู้ใช้ที่ไม่ได้เข้าสู่ระบบ
   if (!o.token && !d.proposer) {
     return Swal.showValidationMessage('ใส่ชื่อผู้เสนอ'), false;
   }
 
+  // บันทึกชื่อผู้เสนอไว้ในเครื่อง
   if (d.proposer) {
     try {
       localStorage.setItem('bup_sv_name', d.proposer);
     } catch (e) {}
   }
 
+  // ส่งข้อมูลไปยัง Apps Script
   return new Promise(function (ok) {
     google.script.run
       .withSuccessHandler(function (r) {
@@ -2894,7 +6324,7 @@ return {
 @keyframes bcsrec{50%{opacity:.6}}
 </style>
 <script>
-
+/* ============ BupSensors: baro / mag / accel / gyro / steps / video ============ */
 var BupSensors = (function () {
   'use strict';
   var X = null, MAXPARTS = 40, CHUNK = 1200000;
@@ -2924,7 +6354,7 @@ var BupSensors = (function () {
     X.sensors.forEach(function (s) { try { s.stop(); } catch (e) {} }); stopRec(true);
   }
   function support() { return { baro: !!(window.AbsolutePressureSensor || window.Barometer), mag: !!window.Magnetometer, motion: !!window.DeviceMotionEvent, video: !!window.MediaRecorder }; }
-
+  /* ค่าที่แนบกับทุกจุดสำรวจ */
   function snap(gpsAcc) {
     if (!X) return {};
     var rms = X.acc.length ? Math.sqrt(X.acc.reduce(function (s, v) { return s + v * v; }, 0) / X.acc.length) : null, o = {
@@ -2933,7 +6363,7 @@ var BupSensors = (function () {
       vt: X.rec ? (Date.now() - X.vt0) / 1000 : null };
     X.since = 0; return o;
   }
-
+  /* ---- วิดีโอ ---- */
   function recording() { return !!(X && X.rec && X.rec.state === 'recording'); }
   function startRec(stream) {
     if (!X || !stream || !window.MediaRecorder || recording()) return false;
@@ -2961,6 +6391,7 @@ var BupSensors = (function () {
   return { start: start, stop: stop, snap: snap, support: support, startRec: startRec, stopRec: stopRec, recording: recording, uploadVideo: uploadVideo, videoSize: videoSize };
 })();
 
+/* ============ BupCache: cache รายการห้อง/เส้นทางในหน่วยความจำ + localStorage (stale-while-revalidate) ============ */
 var BupCache = (function () {
   var M = {}, TTL = 5 * 60 * 1000;
   function peek(k) { if (M[k]) return M[k].v; try { var o = JSON.parse(localStorage.getItem('bupc_' + k) || 'null'); if (o) { M[k] = o; return o.v; } } catch (e) {} return null; }
@@ -2970,6 +6401,7 @@ var BupCache = (function () {
   return { peek: peek, put: put, fresh: fresh, load: load, clear: function () { M = {}; ['rooms', 'routes'].forEach(function (k) { try { localStorage.removeItem('bupc_' + k); } catch (e) {} }); } };
 })();
 
+/* แทน bupShowNavigation: เปิดทันทีจาก cache แล้วรีเฟรชเบื้องหลัง (ไม่ต้องรอ/โหลดห้องซ้ำทุกครั้ง) */
 window.bupShowNavigation = function () {
   var rooms = BupCache.peek('rooms'), routes = BupCache.peek('routes') || [];
   function sig(a) { return JSON.stringify((a || []).map(function (r) { return [r.id, r.lat, r.lng, r.floor, r.name, r.kind, r.active]; })); }
@@ -3036,7 +6468,7 @@ window.bupShowNavigation = function () {
 #bcs .bcs-scr input{flex:1}
 #bcs .bcs-scr button{border:0;border-radius:10px;width:46px;height:42px;background:#475569;color:#fff;font-size:16px;cursor:pointer}
 #bcs svg.bcs-map{width:100%;background:#e2e8f0;border-radius:12px;display:block}
-
+/* ===== ป๊อปอัป bup-pop: สีเป็นตัวแปร สลับตามธีมเครื่อง ===== */
 .bup-pop{--bp-bg:#ffffff;--bp-fg:#0f172a;--bp-mut:#475569;--bp-box:#dbeafe;--bp-warn:#fef3c7;--bp-line:#cbd5e1}
 @media (prefers-color-scheme: dark){
   .bup-pop{--bp-bg:#1e293b;--bp-fg:#f1f5f9;--bp-mut:#cbd5e1;--bp-box:#1e3a5f;--bp-warn:#5b3a0a;--bp-line:#475569}
@@ -3050,7 +6482,7 @@ window.bupShowNavigation = function () {
 .bup-pop .bh-t{font-weight:700;color:var(--bp-fg);font-size:14px}
 .bup-pop .bh-d{color:var(--bp-mut);font-size:13px;line-height:1.6}
 .bup-pop .bh-warn{background:var(--bp-warn);color:var(--bp-fg);border-radius:8px;padding:8px;margin-bottom:6px;font-size:12px;line-height:1.6;text-align:left}
-
+/* ฟอร์มเสนอห้อง */
 .bup-pop .brsp-f label{color:var(--bp-fg)}
 .bup-pop .brsp-f .h,.bup-pop .nv-h{color:var(--bp-mut)!important}
 .bup-pop .brsp-f input,.bup-pop .brsp-f select,.bup-pop .brsp-f textarea{background:var(--bp-bg);color:var(--bp-fg);border:1px solid var(--bp-line)}
@@ -3058,7 +6490,7 @@ window.bupShowNavigation = function () {
 <script>
 var BupCamSurvey = (function () {
   'use strict';
-var GPS_MAX = 20;   
+var GPS_MAX = 20;   // เมตร
 var MAXSHOTS = 60, S = null;
 
 var KINDS = {
@@ -3076,7 +6508,7 @@ var KINDS = {
   qr: ['🔳', 'จุดติด QR', '#7c3aed']
 };
 
- 
+  /* ---------- helpers ---------- */
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fl(f) { return (f == null || f === '') ? '-' : (Number(f) < 0 ? 'B' + (-Number(f)) : String(f)); }
@@ -3122,7 +6554,7 @@ function voice() {
   var h = $('bcsSay');
   if (h) { if (VOICE) h.style.display = 'none'; else { h.style.display = 'block'; h.textContent = '🔇 ปิดเสียงไกด์ — แสดงเป็นข้อความแทน'; } }
 }
-function guide() {                      
+function guide() {                       // ไกด์ตามระยะ/ตำแหน่ง เหมือนโหมดนำทาง
   if (!S || !S.cur) return;
   say('จีพีเอสพร้อมแล้ว เริ่มเดินช้าๆ ตามเส้นทางที่ผู้ใช้ควรเดินได้เลย', 'gpsok');
   if (S.dist >= 10) say('ถึงทางเลี้ยวหรือทางแยก ให้กดปุ่มจุดเลี้ยวหนึ่งครั้ง', 'tip1');
@@ -3165,6 +6597,7 @@ function guide() {
   }
   function unmount() { var o = $('bcs'); if (o) o.remove(); document.body.style.overflow = (S && S.prevOv) || ''; }
 
+  /* ---------- ทิศกล้อง (เข็มทิศ) ---------- */
   function rotE(aD, bD, gD) {
     var r = Math.PI / 180, a = aD * r, b = bD * r, g = gD * r, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cg = Math.cos(g), sg = Math.sin(g);
     return [ca * cg - sa * sb * sg, -sa * cb, ca * sg + sa * sb * cg, sa * cg + ca * sb * sg, ca * cb, sa * sg - ca * sb * cg, -cb * sg, sb, cb * cg];
@@ -3190,6 +6623,7 @@ function guide() {
     var h = hdg(R); S.hd = h;
   }
 
+  /* ---------- เปิด/ปิด ---------- */
   function open(opts) {
     opts = opts || {};
     S = { opts: opts, mode: 'survey', stage: 'setup', rooms: (opts.rooms || []).filter(function (r) { return isFinite(Number(r.lat)) && isFinite(Number(r.lng)); }),
@@ -3206,6 +6640,7 @@ if (!S.name) { try { S.name = localStorage.getItem('bup_sv_name') || ''; } catch
 
   stopSensors();
 
+  // ล้างข้อมูล Sensors หลังจากจัดการวิดีโอเสร็จแล้ว
   try {
     if (typeof BupSensors !== 'undefined') {
       BupSensors.stop();
@@ -3226,6 +6661,7 @@ if (!S.name) { try { S.name = localStorage.getItem('bup_sv_name') || ''; } catch
       confirmButtonText: 'ทิ้งและออก', cancelButtonText: 'กลับไปทำต่อ', confirmButtonColor: '#dc2626' }).then(function (r) { if (r.isConfirmed) end(); });
   }
 
+  /* ---------- หน้าตั้งค่าก่อนเดิน ---------- */
   function floorGrid(sel) {
     var all = [-3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     if (sel != null && all.indexOf(sel) < 0) all.push(sel);
@@ -3298,6 +6734,7 @@ function renderSetup() {
 function start() {
   readMeta();
 
+  // ปลดล็อกเสียงภายใน user gesture
   try {
     if (window.speechSynthesis) {
       var u0 = new SpeechSynthesisUtterance(' ');
@@ -3308,7 +6745,7 @@ function start() {
 
   if (!S.to) return toast('เลือกจุดหมายก่อน', 'warning');
 
-  var perm = null; 
+  var perm = null; // iOS ต้องขอสิทธิ์เข็มทิศทันทีใน gesture
   try {
     if (
       window.DeviceOrientationEvent &&
@@ -3325,6 +6762,7 @@ function start() {
     .then(beginWalk);
 }
 
+  /* ---------- หน้าเดินสำรวจ ---------- */
 function beginWalk() {
   if (!S) return;
 
@@ -3444,6 +6882,7 @@ function stopSensors() {
     window.removeEventListener('deviceorientation', onOri, true);
   } catch (e) {}
 
+  // หยุดบันทึกวิดีโอ แต่ยังไม่ล้างข้อมูล Sensors
   try {
     if (typeof BupSensors !== 'undefined') {
       BupSensors.stopRec();
@@ -3459,6 +6898,7 @@ function stopSensors() {
   } catch (e) {}
   S.stream = null;
 
+  // หยุดเสียงพูดทั้งหมด
   try {
     speechSynthesis.cancel();
   } catch (e) {}
@@ -3659,7 +7099,7 @@ var p = (S.cur && Date.now() - S.cur.t < maxAge) ? S.cur : null;
 }
   function toggleAuto() { S.auto = !S.auto; var b = $('bcsAutoB'); if (b) b.querySelector('.l').textContent = 'อัตโนมัติ: ' + (S.auto ? 'เปิด' : 'ปิด'); }
   function shot() { snap('manual', '', true); }
-  
+  // One-touch endpoint: capture GPS + camera image + destination marker, then show processed route preview.
 function saveDestinationNow() {
   if (!S || S.stage !== 'walk') return;
   if (!navigator.geolocation) return toast('อุปกรณ์ไม่รองรับ GPS', 'error');
@@ -3737,7 +7177,8 @@ function saveDestinationNow() {
   }
   function resume() { if (S.sub) return toast('ส่งไปบางส่วนแล้ว แก้ไขเพิ่มไม่ได้', 'warning'); readMeta(); beginWalk(); }
 
-    function mapSvg(shots, pts, sel) {
+  /* ---------- ตัวดูภาพแบบ Street View + แผนที่ ---------- */
+  function mapSvg(shots, pts, sel) {
     var P = pts.slice(); shots.forEach(function (s) { if (s.lat != null) P.push([s.lat, s.lng]); });
     if (P.length < 2) return '<div class="bcs-hint">ยังไม่มีพิกัดพอที่จะวาดแผนที่</div>';
     var o = P[0], W = 320, H = 210, pad = 26;
@@ -3790,7 +7231,8 @@ function saveDestinationNow() {
   function sel(i, fromSlider) { if (!S || !S.shots.length) return; S.sel = Math.max(0, Math.min(S.shots.length - 1, i)); paint(fromSlider); }
   function nav(d) { sel(S.sel + d, false); }
 
- function renderReview() {
+  /* ---------- หน้าตรวจก่อนส่ง ---------- */
+function renderReview() {
   say('ตรวจเส้นทางและภาพ แล้วกดส่งได้เลย ข้อมูลที่ไม่ครบไม่ได้ห้ามส่ง', 'review', true);
 
   S.stage = 'review';
@@ -3910,7 +7352,7 @@ function checklistHtml() {
     }).join('') +
     '<div class="bcs-hint">⛔ = ขาดไม่ได้ (จุดหมาย/พิกัด) · ⚠️ = ส่งได้ เจ้าหน้าที่แก้ภายหลัง</div></div>';
 }
-
+  /* ---------- เสนอห้องใหม่ ---------- */
   function newRoom() {
     if (!window.BupRoomProposal) return toast('ยังไม่ได้วาง bup_roomsurvey.html', 'error');
     readMeta();
@@ -3926,9 +7368,11 @@ function checklistHtml() {
     });
   }
 
+  /* ---------- ส่ง ---------- */
 function buildPoints() {
   var p = S.pts.slice();
 
+  // เพิ่มพิกัดจากภาพ หากมีจุดน้อยกว่า 2 จุด
   if (p.length < 2) {
     S.shots.forEach(function (s) {
       if (s.lat != null) {
@@ -3940,7 +7384,7 @@ function buildPoints() {
     });
   }
 
-
+  // เพิ่มพิกัดปลายทาง หากยังไม่มีหรืออยู่ห่างเกิน 1 เมตร
   if (S.endPos) {
     var l = p[p.length - 1];
 
@@ -3952,6 +7396,7 @@ function buildPoints() {
     }
   }
 
+  // ลดจำนวนจุดด้วย Ramer-Douglas-Peucker (RDP)
   var e = 1.5;
   var o = p;
 
@@ -3967,6 +7412,7 @@ function buildPoints() {
 
   p = o;
 
+  // Snap จุดเริ่มต้นและจุดสิ้นสุดเข้าหาห้องที่เลือก
   if (S.snap) {
     var rf = room(S.from);
     var rt = room(S.to);
@@ -3980,10 +7426,12 @@ function buildPoints() {
     }
   }
 
+  // กรณีมีเพียง 1 จุด ให้เพิ่มจุดซ้ำเพื่อให้มี 2 จุด
   if (p.length === 1) {
     p.push([p[0][0], p[0][1]]);
   }
 
+  // จำกัดจำนวนจุดสูงสุด 80 จุด
   return p.slice(0, 80);
 }
 
@@ -4102,6 +7550,7 @@ async function submit() {
 
   try {
 
+    // สร้างรายการเส้นทางบน Server
     if (!S.sub) {
       var r = await gs('submitNavRouteProposal', meta);
 
@@ -4111,6 +7560,7 @@ async function submit() {
       };
     }
 
+    // ส่งภาพสำรวจทีละภาพ พร้อม Retry สูงสุด 3 ครั้ง
     for (var i = 0; i < S.shots.length; i++) {
       if (S.sub.done[i]) continue;
 
@@ -4155,6 +7605,8 @@ async function submit() {
       S.sub.done[i] = 1;
     }
 
+    // ส่งวิดีโอสำรวจขึ้น Drive หลังส่งภาพครบ
+    // วิดีโอเป็นข้อมูลเสริม ส่งไม่สำเร็จไม่ให้กระทบเส้นทาง
     try {
       await BupSensors.uploadVideo(
         gs,
@@ -4164,9 +7616,10 @@ async function submit() {
         setPT
       );
     } catch (e) {
-     
+      // ข้ามข้อผิดพลาดของวิดีโอ
     }
 
+    // สรุปผลการส่งข้อมูลบน Server
     if (S.shots.length) {
       setPT('สรุปผล…');
 
@@ -4196,6 +7649,7 @@ async function submit() {
 
   S.done = true;
 
+  // ผู้ใช้งานที่เข้าสู่ระบบ
   if (!pub) {
 
     var a = await Swal.fire({
@@ -4222,6 +7676,7 @@ async function submit() {
       }
     });
 
+    // อนุมัติเส้นทางตามขั้นตอนเดิม
     if (a.isConfirmed) {
       try {
         await gs(
@@ -4244,6 +7699,7 @@ async function submit() {
 
   } else {
 
+    // ผู้สำรวจสาธารณะ
     await Swal.fire({
       icon: 'success',
       title: 'ส่งเรียบร้อย',
@@ -4251,6 +7707,7 @@ async function submit() {
     });
   }
 
+  // จบการสำรวจ
   end();
 }
     function rec() {
@@ -4260,6 +7717,7 @@ async function submit() {
       if (BupSensors.startRec(S.stream)) { S.recAuto = true; if (b) b.classList.add('rec'); toast('🔴 เริ่มบันทึกวิดีโอ (ปุ่มจุดสำคัญบันทึกเวลาในวิดีโอให้อัตโนมัติ)', 'success'); }
     }
 
+  /* ---------- โหมดดูอย่างเดียว (เส้นรอตรวจ/เส้นที่ใช้งาน/ผู้ใช้ดูภาพนำทาง) ---------- */
   function view(d) {
     d = d || {};
     S = {
@@ -4307,13 +7765,16 @@ return {
   ev: ev,
   rec: rec,
 
+  // ระบบเสียงและจำลองเส้นทาง
   voice: voice,
   sim: sim,
 
+  // ตั้งค่าระยะ GPS สูงสุด
   setGps: function (v) {
     GPS_MAX = Number(v) || 20;
   },
 
+  // คู่มือและรายการตรวจสอบ
   help: help,
   checklist: checklist
 };
@@ -4325,10 +7786,11 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
 <script>
 (function () {
   'use strict';
-
+  /* ---------- ข้อความเพิ่ม (ภาษาอื่นถอยไปใช้ภาษาอังกฤษอัตโนมัติ) ---------- */
   Object.assign(BUP_T.th, { flrDet: 'ตรวจพบว่าคุณอยู่ชั้น {f}', flrChg: 'ถึงชั้น {f} แล้ว เดินตามลูกศรต่อได้เลย', locOn: 'เปิดการระบุชั้นและตำแหน่งด้วยภาพ ภาพจะถูกส่งไปประมวลผล', wrongFl: 'อยู่ตรงจุดหมายแต่คนละชั้น ต้องเปลี่ยนชั้น', legNext: 'ต่อไปที่{kind} เพื่อไปชั้น {f}' });
   Object.assign(BUP_T.en, { flrDet: 'Detected: you are on floor {f}', flrChg: 'You are on floor {f}. Follow the arrow.', locOn: 'Floor and position recognition by camera is on. Images are sent for processing.', wrongFl: 'You are under or over the destination. Please change floors.', legNext: 'Next, go to {kind} to reach floor {f}' });
 
+  /* ---------- ชั้น: ตัวช่วย ---------- */
   function floorOk_(N) {
     var r = N.rooms[N.plan.final]; if (bupKindOf_(r)) return true;
     var tf = bupFloorOf_(r); return tf == null || N.floor == null || N.floor === tf;
@@ -4336,6 +7798,7 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
   function arrived_(N, T) { return T.direct <= 20 && (N.plan.stage === 'via' || floorOk_(N)); }
   window.bupFloorOk_ = floorOk_;
 
+  /* ---------- ตัวช่วยวางแผนข้ามชั้นสำรอง: BFS ตามรายการชั้นของลิฟต์/บันได ---------- */
   function conns_(N) {
     var out = [];
     N.rooms.forEach(function (c, i) {
@@ -4366,7 +7829,7 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
     var legs = [], g2 = tf; while (prev[g2]) { legs.unshift({ ci: prev[g2].c.i, from: prev[g2].f, to: g2 }); g2 = prev[g2].f; }
     return legs;
   }
-
+  /* แผนจากกราฟเส้นทางที่สำรวจจริง (แม่นกว่า) */
   function graphPlan_(N, cf, tf) {
     if (typeof BupNavGraph === 'undefined' || !(N.routes || []).length) return null;
     try {
@@ -4398,6 +7861,7 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
     bupNavReady_();
   }
 
+  /* ---------- เลือกวิธีเปลี่ยนชั้น ---------- */
   window.bupSheetChange_ = function () {
     var N = BUP_NAV; if (!N) return;
     var r = N.rooms[N.plan.final], tf = bupFloorOf_(r), cf = N.floor;
@@ -4438,6 +7902,7 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
     bupSheet_({ icon: '🛗', title: 'ต้องเปลี่ยนชั้น', body: body, tab: 'floor', actions: [{ label: 'แก้ชั้นที่ฉันอยู่', kind: 'sub', fn: bupSheetFloorAsk_ }, { label: 'ไปจุดหมายโดยตรง', kind: 'sub', fn: bupNavReady_ }] });
   };
 
+  /* ---------- ถึงจุดเปลี่ยนชั้น / เปลี่ยนชั้นเสร็จ (รองรับหลายช่วง) ---------- */
   window.bupNavLabel_ = function () {
     var N = BUP_NAV; if (!N) return; var r = N.rooms[N.sel], f = N.rooms[N.plan.final], P = N.plan, lg = (P.legs || [])[P.leg];
     N.el.dest.textContent = (P.stage === 'via' && lg) ? ('🛗 ไป' + r.name + ' → ชั้น ' + bupFloorLabel_(lg.to) + ((P.legs.length > 1) ? ' (' + (P.leg + 1) + '/' + P.legs.length + ')' : '') + ' → ' + f.name) : ('→ ' + ((r.icon || '📍') + ' ' + r.name).trim());
@@ -4469,6 +7934,7 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
     bupPop_('ok', 'ถึงชั้น ' + bupFloorLabel_(N.floor) + ' แล้ว — นำทางไปยังจุดหมายต่อ', 'viaok'); bupAstSayK_('flrChg', { f: bupFloorLabel_(N.floor) }, true, null);
   };
 
+  /* ---------- เลือกเส้นสำรวจ "เฉพาะชั้นปัจจุบัน" ---------- */
   window.bupRoutePick_ = function (N, roomId, p) {
     var best = null, bd = 1e9, lim = Math.max(60, p.acc || 0), fl = N.floor; N.rtLast = null;
     (N.routes || []).forEach(function (rt) {
@@ -4525,6 +7991,7 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
     try { bupAssistTick_(); } catch (e) {}
   };
 
+  /* ---------- ระบุชั้น/ตำแหน่งจากภาพกล้อง ---------- */
   function locFrame_(v) {
     var w = v.videoWidth, h = v.videoHeight; if (!w) return null;
     var s = Math.min(1, 512 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
@@ -4605,6 +8072,7 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
   var _cleanup = window.bupNavCleanup_;
   window.bupNavCleanup_ = function () { try { var N = BUP_NAV; if (N && N.loc) { N.loc.on = false; clearTimeout(N.loc.timer); } } catch (e) {} _cleanup(); };
 
+  /* ---------- แท็บตรวจทาง ---------- */
   window.bupSheetScan_ = function () {
     var A = BUP_AST, N = BUP_NAV, body = bupEl_('div'), on = !!(N && N.loc && N.loc.on);
     var a = bupBtnItem_('🚧', 'ตรวจสิ่งกีดขวางบนเครื่อง', 'คน เก้าอี้ ฯลฯ + ผนังใกล้มาก/กล้องถูกบัง · ไม่ส่งภาพออกนอกเครื่อง', [[A.obs ? 'เปิด' : 'ปิด', A.obs ? 'g' : '']], A.obs, true, bupAstToggleObs_);
@@ -4616,6 +8084,7 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
     bupSheet_({ icon: '🤖', title: 'ตรวจทาง / สิ่งกีดขวาง', body: body, tab: 'scan' });
   };
 
+  /* ---------- แผนที่: ปุ่มดูภาพตามเส้นทาง (Street View) ---------- */
   window.bupViewRouteShots_ = function (rid) {
     var N = BUP_NAV; if (!N) return; bupSheetClose_(); bupPop_('info', 'กำลังโหลดภาพ…', 'shots', 3000);
     var rt = (N.routes || []).filter(function (x) { return x.id === rid; })[0] || {};
@@ -4637,12 +8106,13 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
 BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ.ยะลา - V7
 ===================================================================== -->
 <style>
-
+/* ---- แท็บบนของโหมดสำรวจ: ไอคอนเล็กลง ---- */
 #bcs .bcs-head .bcs-bb{min-height:48px;gap:0;padding:2px 1px}
 #bcs .bcs-head .bcs-bb .i{font-size:16px;line-height:1.1}
 #bcs .bcs-head .bcs-bb .l{font-size:10px}
 #bcs .bcs-head .bcs-bb:first-child{color:#fca5a5}
 
+/* ---- Toast ขนาดพอดีมือถือ ---- */
 .swal2-popup.swal2-toast{width:auto!important;max-width:92vw!important;padding:.35em .8em!important;font-size:12.5px!important;border-radius:12px!important}
 .swal2-toast .swal2-title{font-size:12.5px!important;margin:.25em .4em!important;line-height:1.35}
 .swal2-toast .swal2-icon{width:1.6em!important;height:1.6em!important;min-width:1.6em!important;margin:0 .2em 0 0!important}
@@ -4654,7 +8124,7 @@ body.swal2-toast-shown .swal2-container{padding-top:calc(env(safe-area-inset-top
 @keyframes bupScan{from{top:14%}to{top:86%}}
 .bup-scanline{top:14%;animation:bupScan 1.8s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.bup-scanline{animation:none}}
-
+/* ป๊อปอัปขนาดพอดีมือถือ (เฉพาะตอนอยู่ในหน้านำทาง/สำรวจ) */
 body:has(#bupNav,#bcs,#bng) .swal2-popup:not(.swal2-toast){width:min(92vw,440px)!important;padding:1rem .9rem!important;border-radius:20px!important}
 body:has(#bupNav,#bcs,#bng) .swal2-popup:not(.swal2-toast) .swal2-title{font-size:1.1rem!important;padding:.2em .3em 0}
 body:has(#bupNav,#bcs,#bng) .swal2-popup:not(.swal2-toast) .swal2-html-container{font-size:.9rem!important;margin:.6em .4em .2em!important}
@@ -4677,7 +8147,7 @@ body:has(#bupNav,#bcs,#bng) .swal2-actions .swal2-styled{min-height:44px;font-si
       N.stream = st; N.el.video.srcObject = st; N.el.video.play().catch(function () {});
     }).catch(function () {});
   }
-
+  /* แท็บ "สำรวจ" = ทางเข้าโหมดสำรวจ (หน้าเต็มแยกจากนำทาง) */
   function home() {
     var N = BUP_NAV; if (!N) return; bupSheetClose_();
     BupSurveyMode.open({
@@ -4695,7 +8165,7 @@ body:has(#bupNav,#bcs,#bng) .swal2-actions .swal2-styled{min-height:44px;font-si
   }
   window.bupSurveyModeSheet_ = home;
   window.bupSheetSurvey_ = home;
-
+  /* ทิศเข็มทิศ: แสดงที่มาให้ชัด (เส้นสำรวจ / พิกัดตรง) */
   var u0 = window.bupNavUpdate;
   window.bupNavUpdate = function () {
     u0.apply(this, arguments);
@@ -4705,7 +8175,7 @@ body:has(#bupNav,#bcs,#bng) .swal2-actions .swal2-styled{min-height:44px;font-si
   };
 })();
 
-
+/* ============ BupRF: BLE beacon / (Wi-Fi จาก wrapper เนทีฟ) ============ */
 var BupRF = (function () {
   var cfg = [], seen = {}, on = false;
   function load() { google.script.run.withSuccessHandler(function (a) { cfg = a || []; if (cfg.length) start(); }).withFailureHandler(function () {}).getNavBeacons(); }
@@ -4733,15 +8203,17 @@ var BupRF = (function () {
 
 (function () {
   'use strict';
-  var FLOOR_H = 4, STEP_M = 0.7;                      
+  var FLOOR_H = 4, STEP_M = 0.7;                       // ปรับให้ตรงกับตึกจริง
   var fl = function (f) { return bupFloorLabel_(f); };
 
+  /* ---------- เลือกจุดหมายเสร็จ = เริ่มนำทางเลย ---------- */
   window.bupNavReady_ = function () {
     var N = BUP_NAV; if (!N) return; var r = N.rooms[N.sel];
     if (N.started) { bupPop_('ok', 'เปลี่ยนจุดหมายเป็น ' + r.name, 'sel'); return; }
     bupSheetClose_(); bupNavStart();
   };
 
+  /* ---------- PDR + Barometer + Geomagnetic ---------- */
   var _start = window.bupNavStart, _clean = window.bupNavCleanup_;
   window.bupNavStart = function () {
     try { if (window.BupSensors) BupSensors.start(); BupRF.load(); } catch (e) {}
@@ -4795,10 +8267,11 @@ var BupRF = (function () {
 
 (function () {
   'use strict';
-
+  /* ---------- ข้อความเพิ่ม (ภาษาอื่นถอยไปใช้อังกฤษอัตโนมัติ) ---------- */
   Object.assign(BUP_T.th, { wpTurn: 'ข้างหน้ามีทางเลี้ยว', wpStairsUp: 'ข้างหน้ามีบันไดขึ้น', wpStairsDown: 'ข้างหน้ามีบันไดลง', wpLift: 'ข้างหน้ามีลิฟต์', wpRamp: 'ข้างหน้ามีทางลาด', qrOk: 'ยืนยันตำแหน่งจากป้าย QR แล้ว ชั้น {f}' });
   Object.assign(BUP_T.en, { wpTurn: 'Turn ahead', wpStairsUp: 'Stairs going up ahead', wpStairsDown: 'Stairs going down ahead', wpLift: 'Elevator ahead', wpRamp: 'Ramp ahead', qrOk: 'Position confirmed from QR sign, floor {f}' });
 
+  /* ---------- ตัวเลือกชั้นกลาง (ใช้โดย bupFloorPicker_) ---------- */
   function known(N) {
     var s = {};
     N.rooms.forEach(function (r) { var f = bupFloorOf_(r); if (f != null) s[f] = 1; (r.floors || []).forEach(function (y) { s[y] = 1; }); });
@@ -4812,6 +8285,7 @@ var BupRF = (function () {
     return Object.keys(s).map(Number).sort(function (x, y) { return x - y; });
   };
 
+  /* ---------- เตือน "จุดสำคัญ" ที่สำรวจไว้ เมื่อเดินเข้าใกล้ ---------- */
   var MAP = { turn: 'wpTurn', stairsUp: 'wpStairsUp', stairsDown: 'wpStairsDown', lift: 'wpLift', ramp: 'wpRamp' };
   function wpTick() {
     var N = BUP_NAV; if (!N || !N.rt || !N.rt.rid) return;
@@ -4828,6 +8302,7 @@ var BupRF = (function () {
   var _tick = window.bupAssistTick_;
   window.bupAssistTick_ = function () { try { wpTick(); } catch (e) {} return _tick.apply(this, arguments); };
 
+  /* ---------- สแกน QR → ยึดตำแหน่ง + ชั้น (เข้าจากลิงก์ ?qr=) ---------- */
   window.bupQrEntry_ = function (id) {
     google.script.run
       .withSuccessHandler(function (m) {
@@ -4859,6 +8334,7 @@ var BupRF = (function () {
   'use strict';
   function nz(s) { return String(s || '').toLowerCase().replace(/[\s\-_.\/]/g, ''); }
 
+  /* ---------- ชั้นเริ่มต้น: ไม่ถามผู้ใช้ ใช้ชั้น 1 (หรือชั้นต่ำสุดที่มีในระบบ) ---------- */
   function knownFloors_(N) {
     var s = {};
     N.rooms.forEach(function (r) { var f = bupFloorOf_(r); if (f != null) s[f] = 1; (r.floors || []).forEach(function (y) { s[y] = 1; }); });
@@ -4870,6 +8346,9 @@ var BupRF = (function () {
     return k.filter(function (f) { return f > 0; })[0] || k[0];
   }
 
+  /* ---------- วางแผนข้ามชั้นแบบเดียวเท่านั้น (ไม่ถามอะไรทั้งนั้น) ----------
+     เลือกลิฟต์ > ทางลาด > บันได > บันไดเลื่อน ที่หยุดทั้งชั้นปัจจุบันและชั้นปลายทาง ใกล้สุด
+     คืน true = วางแผนเสร็จ พร้อมเริ่ม · false = ไม่มีทางตรง เปิดหน้าเลือกหลายช่วงให้ */
   function plan_(N) {
     var fi = N.plan.final, r = N.rooms[fi], tf = bupFloorOf_(r), cf = N.floor;
     N.plan = { final: fi, via: null, stage: 'dest', toFloor: null, legs: [], leg: 0 }; N.rt = null; N.planFail = '';
@@ -4891,6 +8370,7 @@ var BupRF = (function () {
     return true;
   }
 
+  /* ---------- เลือกจุดหมาย = เริ่มนำทางทันที ---------- */
   window.bupNavPick_ = function (i) {
     var N = BUP_NAV; if (!N) return;
     bupNavSelect(i, true); N.picked = true; N.planFail = '';
@@ -4903,14 +8383,16 @@ var BupRF = (function () {
     if (ok) bupNavReady_();
   };
 
+  /* ตัวตรวจชั้นเวอร์ชันเดียว ไม่เปิดหน้าถามชั้น */
   window.bupNavFloorCheck_ = function () {
     var N = BUP_NAV; if (!N || !N.picked) return false;
     var r = N.rooms[N.plan.final], tf = bupFloorOf_(r);
     if (bupKindOf_(r) || tf == null || N.floor == null || N.floor === tf || N.plan.stage === 'via') return false;
-    if (N.planFail === N.floor + '>' + tf) return false;       
+    if (N.planFail === N.floor + '>' + tf) return false;       // เคยหาทางไม่เจอแล้ว ไม่รบกวนซ้ำ
     return !plan_(N);
   };
 
+  /* ---------- หน้าเลือกชั้น: แก้ชั้นได้ทุกเมื่อ แล้วเส้นทางปรับเอง ---------- */
   function floorSheet_() {
     var N = BUP_NAV; if (!N) return;
     var b = bupEl_('div'); b.appendChild(bupEl_('p', '', 'แตะชั้นที่คุณอยู่ตอนนี้ ระบบจะปรับเส้นทางให้เอง'));
@@ -4923,8 +8405,9 @@ var BupRF = (function () {
     tg.style.marginTop = '10px'; b.appendChild(tg);
     bupSheet_({ icon: '🏢', title: 'คุณอยู่ชั้นไหน', body: b, tab: 'floor' });
   }
-  window.bupFloorSheet_ = floorSheet_;   
+  window.bupFloorSheet_ = floorSheet_;   // v18b ใช้เปิดหน้าเลือกชั้น
 
+  /* ---------- หน้าเลือกจุดหมาย + ช่องค้นหา ---------- */
   function hay_(r) {
     var f = bupFloorOf_(r), k = bupKindOf_(r);
     return nz([r.name, r.detail, f == null ? '' : 'ชั้น' + bupFloorLabel_(f) + ' floor' + bupFloorLabel_(f), k ? (BUP_KIND_TH[k] + ' ' + k) : ''].join(' '));
@@ -4961,7 +8444,7 @@ var BupRF = (function () {
 
 (function () {
   'use strict';
- 
+  /* Tailwind (prefix tw-, ไม่ใช้ preflight เพื่อไม่ชน Bootstrap) */
   var cfg = { prefix: 'tw-', corePlugins: { preflight: false } };
   if (!window.tailwind) {
     window.tailwind = { config: cfg };
@@ -4970,9 +8453,11 @@ var BupRF = (function () {
     document.head.appendChild(ts);
   }
 
+  /* Toast หายเร็วขึ้น (ปกติ 3.2 วิ, เตือนแรง 6 วิ) */
   var _pop = window.bupPop_;
   window.bupPop_ = function (l, t, k, ms) { return _pop.call(this, l, t, k, ms || (l === 'danger' ? 6000 : 3200)); };
 
+  /* ---------- แท็บ 🛣 สำรวจ: ยืนยันรหัสเจ้าหน้าที่ พร้อมแสดงสถานะกำลังประมวลผล ---------- */
   var _home = window.bupSurveyModeSheet_;
   var SPIN = '<span class="tw-inline-block tw-h-4 tw-w-4 tw-shrink-0 tw-animate-spin tw-rounded-full tw-border-2 tw-border-current tw-border-t-transparent"></span>';
   function gate_() {
@@ -5020,7 +8505,14 @@ var BupRF = (function () {
   'use strict';
   var LOGO = '<img src="https://lh3.googleusercontent.com/d/127G8tNwhBd1y_JYvj9M4aSvmzjbuPfCr" class="logo-img" alt="Logo" onerror="this.style.display=\'none\'">';
   window.BUP_LOGO_HTML = LOGO;
-
+  /* =====================================================================
+   * BupFix — ตัวกลางรวมการระบุ "ตำแหน่ง" และ "ชั้น" จากทุกแหล่ง ให้ตัดสินใจแบบเดียวกัน
+   *   ตำแหน่ง: เลือกแหล่งที่เชื่อถือได้สุดตามคะแนน (ค่าต่ำ = ดี)
+   *     QR 4+0.3/วิ · ภาพ/ป้าย/บลูทูธ acc+0.4/วิ · เดิน(PDR) 16+drift · GPS acc×1.5 (+0.5/วิ เมื่อเก่า)
+   *   ชั้น: แหล่งที่ "ยืนยันแล้ว" (QR 3 นาที, ผู้ใช้เลือกเอง 5 นาที, ยืนยันถึงชั้นจากลิฟต์ 1 นาที)
+   *     จะไม่ถูกแหล่งอัตโนมัติ (baro/บลูทูธ/ภาพ/ป้าย) ทับ เว้นแต่แหล่งอัตโนมัติยืนยันซ้ำ 2 ครั้งใน 20 วิ
+   * ===================================================================== */
+  /*BUPFIX-BEGIN*/
   var BupFix = (function () {
     var TTL = { qr: 180000, manual: 300000, via: 60000 };
     function pin(N, f, src) {
@@ -5107,16 +8599,16 @@ function position(N) {
 }
     return { pin: pin, guard: guard, position: position };
   })();
-
+  /*BUPFIX-END*/
   window.BupFix = BupFix;
   window.bupPos_ = function (N) { return BupFix.position(N); };
 
-
+  /* ผู้ใช้เลือกชั้นเองจากทุกหน้าต่าง = ยืนยันแล้ว */
   var _fp = window.bupFloorPicker_;
   window.bupFloorPicker_ = function (cur, onPick) {
     return _fp.call(this, cur, function (f) { var N = BUP_NAV; if (N) BupFix.pin(N, f, 'manual'); onPick(f); });
   };
-
+  /* ยืนยัน "ถึงชั้นแล้ว" = เปลี่ยนชั้นแบบบังคับ แล้วกันแหล่งอัตโนมัติทับ 1 นาที */
   var _via = window.bupNavViaDone_;
   window.bupNavViaDone_ = function () {
     var N = BUP_NAV; if (!N) return _via.apply(this, arguments);
@@ -5125,6 +8617,8 @@ function position(N) {
     if (was && N.floor != null) N.floorPin = { f: N.floor, t: Date.now(), ttl: 60000, src: 'via' };
   };
 
+  /* ตัวอ่าน QR จากภาพวิดีโอ (BarcodeDetector ถ้ามี, สำรอง jsQR) — v11 เรียกใช้ผ่าน __bupRead */
+  /*BUPSCAN-BEGIN*/
   async function read_(det, video, cv) {
     if (det.bd) { try { var r = await det.bd.detect(video); if (r && r.length && r[0].rawValue) return r[0].rawValue; } catch (e) {} }
     if (det.js) {
@@ -5140,9 +8634,10 @@ function position(N) {
     }
     return null;
   }
-
+  /*BUPSCAN-END*/
   window.__bupRead = read_;
 
+  /* ---------- เปิดหน้านำทาง: ติดตัวคุมชั้น ---------- */
   var _open = window.bupOpenNavApp;
   window.bupOpenNavApp = function () {
     _open.apply(this, arguments);
@@ -5155,6 +8650,7 @@ function position(N) {
   'use strict';
   var LOGO = window.BUP_LOGO_HTML || '';
 
+  /* ---------- ข้อความเสียงเพิ่ม (ภาษาอื่นควรให้เจ้าของภาษาตรวจ) ---------- */
   Object.assign(BUP_T.th, { here: 'คุณอยู่ที่ {place} ชั้น {f}', near: 'ใกล้เคียงบนชั้นนี้ {list}' });
   Object.assign(BUP_T.en, { here: 'You are at {place}, floor {f}', near: 'Nearby on this floor: {list}' });
   Object.assign(BUP_T.ms, { here: 'Anda berada di {place}, tingkat {f}', near: 'Berdekatan di tingkat ini: {list}' });
@@ -5162,6 +8658,8 @@ function position(N) {
   Object.assign(BUP_T.my, { here: 'သင်သည် {place}၊ အထပ် {f} တွင်ရှိသည်', near: 'ဤအထပ်ရှိ အနီးအနား- {list}' });
   Object.assign(BUP_T.zh, { here: '您现在在{place}，{f}楼', near: '本层附近：{list}' });
 
+  /* ---------- แก้กล้องเปิดเองหลังออกจากโหมดสำรวจ ----------
+     จำว่ากล้องเปิดอยู่ก่อนเข้าหรือไม่ ถ้าไม่ได้เปิด ไม่คืนกล้อง */
   if (window.BupSurveyMode && !BupSurveyMode.__cam) {
     var _bo = BupSurveyMode.open;
     BupSurveyMode.open = function (o) {
@@ -5172,6 +8670,10 @@ function position(N) {
     BupSurveyMode.__cam = 1;
   }
 
+  /* ---------- ลดแจ้งเตือนซ้ำ ----------
+     - ข้อความเดียวกันภายใน 10 วิ แสดงครั้งเดียว
+     - ข้อความที่ตรงกับคำบรรยายเสียงบนจอ ไม่แสดงเป็น toast ซ้ำ (ยกเว้นเตือนอันตราย)
+     - แสดงพร้อมกันไม่เกิน 2 อัน */
   var _pop = window.bupPop_, LAST = { t: '', at: 0 }, SKIP = { sel: 1, starting: 1, started: 1, locon: 1, shots: 1 };
   window.bupPop_ = function (l, t, k, ms) {
     var A = window.BUP_AST, now = Date.now();
@@ -5203,13 +8705,15 @@ function position(N) {
     try { if ('BarcodeDetector' in window) { var f = await BarcodeDetector.getSupportedFormats(); if (f.indexOf('qr_code') > -1) bd = new BarcodeDetector({ formats: ['qr_code'] }); } } catch (e) {}
     return { bd: bd, js: await loadJsQr_() };
   }
-  function sharp_(v, c) {                                         
+  function sharp_(v, c) {                                              // ภาพนิ่งพอไหม (กันส่งภาพเบลอไปประมวลผลเปล่าๆ)
     c.width = 96; c.height = 72; var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(v, 0, 0, 96, 72);
     var d = x.getImageData(0, 0, 96, 72).data, s = 0, n = 0, y, i;
     for (y = 0; y < 72; y++) for (i = 1; i < 96; i++) { var a = (y * 96 + i) * 4, b = a - 4; s += Math.abs(d[a] * 0.3 + d[a + 1] * 0.59 + d[a + 2] * 0.11 - (d[b] * 0.3 + d[b + 1] * 0.59 + d[b + 2] * 0.11)); n++; }
     return s / n;
   }
 
+  /*BUPNEAR-BEGIN*/
+  /* จุดใกล้เคียงบนชั้นเดียวกัน (โซน = ไม่เกิน ~80 ม. ถ้าน้อยกว่า 2 จุดขยายเป็นใกล้สุดบนชั้นนั้น) */
   function nearby_(rooms, ctx, skip, h) {
     var out = [];
     rooms.forEach(function (r, i) {
@@ -5223,7 +8727,7 @@ function position(N) {
     var zone = out.filter(function (x) { return x.d <= 80; });
     return (zone.length >= 2 ? zone : out).slice(0, 5);
   }
-
+  /*BUPNEAR-END*/
 function apply_(N, ctx) {
   var f = ctx.floor == null ? null : Number(ctx.floor), now = Date.now();
 
@@ -5267,7 +8771,7 @@ function apply_(N, ctx) {
     var skip = []; if (ctx.idx != null) skip.push(ctx.idx);
     if (N.picked) skip.push(N.plan.final);
     var near = nearby_(N.rooms, { lat: ctx.lat, lng: ctx.lng, floor: f }, skip, h);
-    if (!place) {                                                    
+    if (!place) {                                                      // ไม่มีชื่อบนป้าย → ใช้ห้องที่ใกล้ที่สุด (≤25 ม.)
       var c = nearby_(N.rooms, { lat: ctx.lat, lng: ctx.lng, floor: f }, [], h)[0];
       if (c && c.d <= 25) place = N.rooms[c.i].name; else place = 'จุดนี้';
     }
@@ -5279,7 +8783,7 @@ function apply_(N, ctx) {
       '<div class="tw-truncate tw-text-base tw-font-bold tw-text-slate-900">' + esc(place) + '</div></div>' +
       (f != null ? '<div class="tw-shrink-0 tw-rounded-full tw-bg-blue-600 tw-px-3 tw-py-1 tw-text-sm tw-font-bold tw-text-white">ชั้น ' + esc(bupFloorLabel_(f)) + '</div>' : '');
     b.appendChild(head);
-    if (N.picked) {                                                    
+    if (N.picked) {                                                    // ไปต่อ: ปลายทางที่เลือกไว้ + ก้าวถัดไป
       var r = N.rooms[N.plan.final], P = N.plan, sub;
       if (P.stage === 'via' && P.via != null) {
         var c2 = N.rooms[P.via], lg = (P.legs || [])[P.leg], k2 = bupKindOf_(c2) || 'lift';
@@ -5399,6 +8903,7 @@ function hitQr(p) {
   }).getNavQrPublic(p.id);
 }
 
+    /* อ่านป้ายตัวอักษรหลายภาษา: ให้ AI ถอดข้อความ + จับคู่ความหมายกับห้องในระบบ (ข้ามภาษาได้) */
     function handleOcr(res) {
       if (!alive) return;
       if (!res || !res.ok) {
@@ -5423,7 +8928,7 @@ function hitQr(p) {
       ocrBusy = true; ocrN++; lastOcr = now; setMsg('กำลังอ่านป้ายตัวอักษร…', 'busy');
       var rooms = N.rooms.map(function (r) { return { id: r.id, name: r.name, kind: bupKindOf_(r) || '', floor: bupFloorOf_(r) }; });
       var fin = function (res) { ocrBusy = false; handleOcr(res); };
-      var legacy = function () {                                      
+      var legacy = function () {                                       // เซิร์ฟเวอร์ยังไม่มี bupNavReadSign2 → ใช้ตัวเดิม (ไทย/อังกฤษ)
         try {
           google.script.run.withSuccessHandler(function (r) {
             var tx = (r && r.texts || []).map(function (t) { return { t: t, lang: '' }; }), hit = null;
@@ -5508,11 +9013,12 @@ function radii(room) {
   return r;
 }
 window.bupRadii_ = radii;
-  window.bupRadii_ = radii;   
+  window.bupRadii_ = radii;   // ให้บล็อกอื่นอ่านค่ารัศมีสดทุกครั้ง
 
   var _open = window.bupOpenNavApp;
   window.bupOpenNavApp = function () { loadRadii(); return _open.apply(this, arguments); };
 
+  /* ชั้นของผู้ใช้ตรงกับชั้นปลายทางจริง (ไม่รู้ชั้น = ไม่แจ้ง กันแจ้งผิด เช่น อยู่ชั้น 1 จุดหมายชั้น 5) */
   function floorMatch(N) {
     var r = N.rooms[N.plan.final], tf = bupFloorOf_(r);
     if (bupKindOf_(r)) return N.floor != null && bupServes_(r, N.floor);
@@ -5598,6 +9104,7 @@ window.bupRadii_ = radii;
     };
   }
 
+  /* การ์ดตั้งค่ารัศมี (เจ้าหน้าที่) ในหน้าโหมดสำรวจ — ต้องยืนยันด้วยรหัสเจ้าหน้าที่ */
   function radCard() {
     var m = document.querySelector('#brsMode main');
     if (!m || m.querySelector('#radCard')) return;
@@ -5628,6 +9135,12 @@ window.bupRadii_ = radii;
     if (r.isConfirmed && r.value) { RAD = r.value; try { localStorage.setItem('bup_radii_srv', JSON.stringify(RAD)); } catch (e) {} Swal.fire({ toast: true, position: 'top', icon: 'success', title: 'บันทึกแล้ว', showConfirmButton: false, timer: 2000 }); }
   }
 
+  /* ============================================================
+   * แก้ระบบอ่านป้ายตัวอักษร
+   *  1) ภาพที่ส่งไปอ่านป้ายใหญ่ขึ้น (เดิม 640px/q0.6 เล็กเกินจนตัวอักษรอ่านไม่ออก)
+   *  2) ปุ่ม "อ่านป้ายตอนนี้" ในหน้าสแกนเดิม: แสดงข้อความที่อ่านได้ + สาเหตุที่ล้มเหลวจริง
+   *  3) จับคู่ชื่อห้องแบบใกล้เคียงให้เลือกยืนยันเอง เมื่อ AI ไม่มั่นใจ
+   * ============================================================ */
   var _frame = window.bupAiFrame_, scanning = false;
   function hiFrame(v) {
     var w = v.videoWidth, h = v.videoHeight; if (!w) return null;
@@ -5725,6 +9238,7 @@ window.bupRadii_ = radii;
     }
   }
 
+  /* เติมปุ่มลงในหน้าสแกนเดิม (v11) โดยไม่แก้ตัวสแกน */
   var _scan = window.bupScanSign_;
   window.bupScanSign_ = function () {
     _scan.apply(this, arguments);
@@ -5741,7 +9255,7 @@ window.bupRadii_ = radii;
 
 (function () {
   'use strict';
-
+  /* อีโมจิ → [ชื่อไอคอน Lucide, สี(ถ้ามี)] */
   var MAP = {
     '🧭': ['compass'], '📍': ['map-pin'], '🔊': ['volume-2'], '🔇': ['volume-x'], '🔈': ['volume-1'], '🤖': ['bot'],
     '🗺': ['map'], '🛣': ['route'], '🛗': ['arrow-up-down'], '🪜': ['chevrons-up'], '♿': ['accessibility'], '↗': ['trending-up'],
@@ -5833,7 +9347,7 @@ function mk(name, color) {
   var s = document.createElement('script');
   s.src = 'https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.min.js'; s.crossOrigin = 'anonymous';
   s.onload = function () { L = window.lucide; if (L && L.icons) start(); };
-  s.onerror = function () {  };
+  s.onerror = function () { /* โหลดไม่ได้ = ใช้อีโมจิเดิม */ };
   document.head.appendChild(s);
 })();
 </script>
@@ -5854,18 +9368,21 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
 #bcs .bcs-light .bcs-fg button.on{background:#0d9488;color:#fff;border-color:#0d9488}
 #bcs .bcs-light .bcs-mini{background:#e2e8f0;color:#0f172a}
 
+/* ---------- โครงหน้านำทาง ---------- */
 #bupNav{background:var(--bl-n9);font-family:Prompt,Kanit,'Noto Sans Arabic','Noto Sans Myanmar','Noto Sans SC',sans-serif}
 #bupNav .nv-view{background:linear-gradient(160deg,var(--bl-n7),var(--bl-n9))}
 #bupNav .nv-ring{box-shadow:0 4px 20px rgba(0,0,0,.45),inset 0 0 12px rgba(56,189,248,.2)}
 #bupNav .nv-ringrot b{color:#fff;font-size:13px;top:3px}
 #bupNav .nv-deg{color:#bae6fd;font-size:11px}
 
+/* Toast */
 #bupNav .bp-toasts{left:0;right:0;align-items:center;gap:6px}
 #bupNav .bp-toast{width:auto;max-width:92%;margin:0;border:1px solid var(--bl-cy);background:rgba(12,36,60,.95);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:blIn .25s ease}
 #bupNav .bp-toast.bp-ok{border-color:#34d399}
 #bupNav .bp-toast.bp-warn{border-color:#fbbf24;background:rgba(69,40,2,.95)}
 #bupNav .bp-toast.bp-danger{border-color:#f87171;background:rgba(69,10,10,.95);color:#fee2e2}
 
+/* Sheet */
 #bupNav .bp-card{border-radius:24px;outline:0;border:1px solid rgba(34,211,238,.45);animation:blUp .25s ease}
 #bupNav .bp-head{background:var(--bl-n8);border-bottom:1px solid rgba(56,189,248,.25)}
 #bupNav .bp-ht{color:#fff;font-weight:600}
@@ -5874,6 +9391,7 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
 #bupNav .bp-item.on{border-color:#0ea5e9;background:#e0f2fe}
 #bupNav .bp-fl.on{background:#0ea5e9;border-color:#0ea5e9}
 
+/* SweetAlert toast */
 .swal2-popup.swal2-toast{border:1px solid var(--bl-cy)!important;background:rgba(12,36,60,.95)!important;color:#fff!important;border-radius:999px!important}
 .swal2-toast .swal2-title{color:#fff!important}
 
@@ -5882,13 +9400,14 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
 @media (prefers-reduced-motion:reduce){#bupNav .bp-toast,#bupNav .bp-card{animation:none}}
 </style>
 <script>
-
+/* v16 (เหลือเฉพาะส่วนที่ใช้งาน): ข้อความคำแนะนำให้เรียกลูกศรเป็นสีฟ้า */
 (function () {
   'use strict';
   var _hint = window.bupNavHint;
   window.bupNavHint = function (t, w) { return _hint.call(this, String(t).replace(/สีเขียว/g, 'สีฟ้า'), w); };
 })();
 
+/* v17: ชั้นเริ่มต้นคือชั้น 1 เสมอ (ใช้ตามเดิม) */
 (function () {
   'use strict';
   var _pick = window.bupNavPick_;
@@ -5903,12 +9422,14 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
 BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ.ยะลา - V9
 ===================================================================== -->
 <style id="b18-combined-css">
+/* ซ่อน UI เก่าทั้งหมด */
 #bupNav .nv-top,#bupNav .nv-hd,#bupNav .nv-bottom,#bupNav .nv-scan,#bupNav .nv-dist,
 #bupNav .bl-head,#bupNav .bl-card,#bupNav .bl-pills,#bupNav .bl-mini,#bupNav canvas.bl-ar,
 #bupNav .bup-walker,#bupNav .bup-fill,#bupNav .bl-bar{display:none!important}
 #bupNav:not([data-arrow="3d"]) .nv-stage{display:none!important}
 #bupNav[data-arrow="3d"] .nv-stage{display:block!important}
 
+/* ส่วนหัว */
 #bupNav .b18-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:25;
 padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:#0c243c;border-bottom:1px solid rgba(56,189,248,.25);box-shadow:0 4px 16px rgba(0,0,0,.35);font-family:Prompt,Kanit,sans-serif}
 #bupNav .b18-brand{display:flex;align-items:center;gap:8px;min-width:0}
@@ -5929,6 +9450,7 @@ padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:#0c243c;bor
 @media(max-width:430px){#bupNav .b18-sep,#bupNav .b18-title small{display:none}}
 @media(max-width:340px){#bupNav .b18-title{display:none}}
 
+/* การ์ดบน */
 #bupNav .b18-glass{background:rgba(24,38,52,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 24px rgba(0,0,0,.28)}
 #bupNav .b18-card{position:absolute;left:10px;top:10px;z-index:6;max-width:calc(100% - 128px);padding:11px 14px;border-radius:20px;color:#fff;cursor:pointer;font-family:Prompt,Kanit,sans-serif}
 #bupNav .b18-r1,#bupNav .b18-r2{display:flex;align-items:center;gap:10px;min-width:0}
@@ -5941,10 +9463,12 @@ padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:#0c243c;bor
 #bupNav .b18-ic.pin{color:#f43f5e;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 #bupNav .b18-ic.sm{width:20px;height:20px;color:#fff}
 
+/* มินิแมป */
 #bupNav .b18-mini{position:absolute;right:10px;top:10px;z-index:6;width:96px;height:96px;border-radius:16px;border:2px solid rgba(255,255,255,.8);overflow:hidden;background:#1e293b;cursor:pointer}
 #bupNav .b18-mm,#bupNav .b18-mm svg{width:100%;height:100%;display:block}
 #bupNav .b18-fl{position:absolute;right:4px;bottom:4px;padding:4px 9px;border:0;border-radius:8px;background:rgba(8,25,43,.9);color:#67e8f9;font:600 11px/1 Prompt,sans-serif;cursor:pointer}
 
+/* เข็มทิศ / กล่องข้อความ */
 #bupNav .nv-ring{left:12px;right:auto;top:auto;bottom:76px;width:92px;height:92px;border:2px solid rgba(255,255,255,.75);background:radial-gradient(circle at 50% 45%,rgba(28,55,82,.78),rgba(12,28,46,.92))}
 #bupNav .nv-hint{--bl-rot:0deg;position:absolute;display:flex;align-items:center;justify-content:center;gap:10px;left:50%;right:auto;top:auto;bottom:14px;transform:translateX(-50%);
 width:auto;min-width:min(78%,300px);max-width:min(92%,460px);padding:9px 18px 9px 10px;border-radius:999px;text-align:left;white-space:normal;max-height:none;
@@ -5959,6 +9483,7 @@ background:rgba(56,189,248,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www
 #bupNav .bp-item .bp-ic svg{width:28px;height:28px;display:block}
 #bupNav .b18-ar{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 
+/* แถบนำทาง */
 #bupNav .b18-nav{flex:0 0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));z-index:20;background:linear-gradient(180deg,#0b2545,#071a31);
 border-top:1px solid rgba(255,255,255,.16);padding-bottom:env(safe-area-inset-bottom,0px)}
 #bupNav .b18-nb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:7px 2px 6px;border:0;background:transparent;
@@ -5969,6 +9494,7 @@ color:#e2e8f0;font:500 11.5px/1.2 Prompt,Kanit,sans-serif;cursor:pointer;-webkit
 #bupNav .b18-nb.on{color:#19e3d3}
 #bupNav .b18-nb.on::after{content:"";position:absolute;bottom:0;left:50%;width:58%;height:3px;margin-left:-29%;border-radius:3px 3px 0 0;background:#19e3d3;box-shadow:0 0 10px #19e3d3}
 
+/* รอบแก้ไข */
 #bupNav .nv-title:not(.b18-dn){display:none!important}
 @keyframes b18Blink{0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 10px #34d399}50%{opacity:.25;transform:scale(.75);box-shadow:0 0 2px #34d399}}
 #bupNav .b18-st i{animation:b18Blink 1.2s ease-in-out infinite}
@@ -5993,6 +9519,7 @@ color:#e2e8f0;font:500 11.5px/1.2 Prompt,Kanit,sans-serif;cursor:pointer;-webkit
 #bupNav .b18-row2{grid-template-columns:repeat(3,minmax(0,1fr))}
 #bupNav .b18-row2 .b18-nb{gap:6px;font-size:12px}
 
+/* ===== B19: การ์ดและกล่องข้อความโปร่งแสง ===== */
 #bupNav .b18-card,#bupNav .nv-hint,#bupNav .nv-cap,#bupNav .b19-pop{
 background:rgba(10,32,54,.5)!important;
 -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
@@ -6000,6 +9527,7 @@ border:1.5px solid rgba(56,189,248,.75)!important;
 box-shadow:0 0 16px rgba(56,189,248,.3)!important}
 #bupNav .nv-hint.warn{background:rgba(86,58,16,.5)!important;border-color:#fbbf24!important;box-shadow:0 0 16px rgba(251,191,36,.3)!important}
 
+/* ปุ่ม Play / Pause / Stop */
 #bupNav .b18-row2{grid-template-columns:1fr 1fr 1.4fr}
 #bupNav .b19-tr{display:flex;align-items:stretch;border-left:1px solid rgba(255,255,255,.12)}
 #bupNav .b19-tb{position:relative;flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#e2e8f0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -6014,6 +9542,7 @@ box-shadow:0 0 16px rgba(56,189,248,.3)!important}
 #bupNav .b19-tb.dim{opacity:.35;pointer-events:none}
 @keyframes b19p{50%{transform:scale(1.2);filter:drop-shadow(0 0 6px #19e3d3)}}
 
+/* ปุ่มลอย FOCUS */
 #bupNav .b19-focus{position:absolute;right:10px;top:116px;z-index:6;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;
 border:1px solid rgba(255,255,255,.35);background:rgba(12,36,60,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#bae6fd;cursor:pointer}
 #bupNav .b19-focus svg{width:22px;height:22px}
@@ -6070,6 +9599,7 @@ border:1px solid rgba(255,255,255,.35);background:rgba(12,36,60,.4);-webkit-back
   };
   function svg(p, c) { return '<svg viewBox="0 0 24 24" class="' + (c || '') + '" aria-hidden="true"><path fill="currentColor" d="' + p + '"/></svg>'; }
 
+  /* ===================== ลูกศร ===================== */
   function geo(G) {
     var vx = G.W / 2, vy = G.H * 0.40, y0 = G.H * 0.80, b = G.cur * G.W * 0.30;
     return function (rt) { var ps = Math.pow(1 - rt, 1.85); return { x: vx + Math.pow(rt, 2.2) * b, y: vy + ps * (y0 - vy), s: ps }; };
@@ -6216,6 +9746,7 @@ border:1px solid rgba(255,255,255,.35);background:rgba(12,36,60,.4);-webkit-back
     };
   }
 
+  /* ===================== ประกอบหน้า ===================== */
 function distText(N) {
   if (!N.picked) return 'เลือกจุดหมาย';
   if (N.paused) return 'หยุดชั่วคราว | กดเล่นเพื่อนำทางต่อ';
@@ -6238,6 +9769,7 @@ function destText(N) {
     var view = root.querySelector('.nv-view'); if (!view) return;
     var floorFn = null;
 
+    /* ต้องเพิ่ม window.bupFloorSheet_ = floorSheet_; ใน v6 (ดูวิธีแก้) — ถ้ายังไม่เพิ่ม จะลองอ่านจากปุ่มเก่า แล้วถอยไปใช้ bupSheetFloor_ */
     if (typeof window.bupFloorSheet_ === 'function') floorFn = window.bupFloorSheet_;
     step('เก็บ handler เดิม', function () {
       if (floorFn) return;
@@ -6364,7 +9896,7 @@ function destText(N) {
 (function () {
   'use strict';
   var NS = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-  var IC = {  
+  var IC = {   /* Lucide */
     play: '<polygon points="6 3 20 12 6 21 6 3"/>',
     pause: '<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
     stop: '<rect x="3" y="3" width="18" height="18" rx="2"/>',
@@ -6376,6 +9908,7 @@ function destText(N) {
   };
   function svg(k) { return '<svg ' + NS + '>' + IC[k] + '</svg>'; }
 
+  /* ---------- หยุดทุกอย่างแต่คงสถานะ (ใช้ร่วมกันทั้ง pause และ stop) ---------- */
   function halt_(N) {
     var A = window.BUP_AST;
     N.started = false;
@@ -6398,6 +9931,7 @@ function destText(N) {
     try { N.el.arrow.style.display = 'none'; } catch (e) {}
   }
 
+  /* ---------- กระทำของปุ่ม ---------- */
   function onPause() {
     var N = BUP_NAV; if (!N || !N.started) return;
     halt_(N); N.paused = true; bupSheetClose_();
@@ -6417,12 +9951,13 @@ function destText(N) {
     var N = BUP_NAV; if (!N || N.started) return;
     if (N.paused) { bupSheetClose_(); window.bupNavStart(); bupPop_('ok', 'นำทางต่อ', 'resume'); }
     else if (N.picked) bupNavReady_();
-    else bupSheetGo_();                                  
+    else bupSheetGo_();                                   // หยุดไปแล้ว/ยังไม่เลือก → เลือกห้องใหม่
     sync();
   }
   var _s = window.bupNavStart;
   window.bupNavStart = function () { var N = BUP_NAV; if (N) N.paused = false; return _s.apply(this, arguments); };
 
+  /* ไม่พูด/ไม่คำนวณเสียงนำทางตอน pause หรือยังไม่เริ่ม */
   var _t = window.bupAssistTick_;
   window.bupAssistTick_ = function () { var N = BUP_NAV; if (N && !N.started) return; return _t.apply(this, arguments); };
 
@@ -6436,6 +9971,7 @@ function destText(N) {
     b('stop').classList.toggle('dim', idle);
   }
 
+  /* ---------- FOCUS: ห้อง/จุด QR รอบตัว (ไม่รวมจุดหมายที่เลือกไว้) ---------- */
   function around(N) {
   var p = bupPos_(N); if (!p) return null;
   var out = [], fl = N.floor, dest = N.picked ? N.plan.final : -1;
@@ -6526,7 +10062,7 @@ function destText(N) {
 (function () {
   'use strict';
   var KEY = 'bup_focus_pos', HOLD = 350;
-  function place(view, fb) {                    
+  function place(view, fb) {                       // วางป๊อปอัปติดกับปุ่ม (ล่างหรือบน แล้วแต่พื้นที่)
     var pop = view.querySelector('.b19-pop'); if (!pop) return;
     var vr = view.getBoundingClientRect(), br = fb.getBoundingClientRect(), pw = pop.offsetWidth || 260, ph = pop.offsetHeight || 160;
     var left = Math.max(8, Math.min(vr.width - pw - 8, br.right - vr.left - pw));
@@ -6560,7 +10096,7 @@ function destText(N) {
     }
     fb.addEventListener('pointerup', end); fb.addEventListener('pointercancel', end);
     fb.addEventListener('click', function (e) { if (moved) { e.stopImmediatePropagation(); e.preventDefault(); moved = false; } }, true);
-    fb.addEventListener('click', function () {                
+    fb.addEventListener('click', function () {                      // หลัง v19 เปิด/ปิดป๊อปอัป
       fb.classList.add('rip'); setTimeout(function () { fb.classList.remove('rip'); }, 3700);
       setTimeout(function () { place(view, fb); }, 0);
     });
@@ -6576,12 +10112,14 @@ function destText(N) {
   Object.assign(BUP_T.en, { lookTarget: 'Almost there. Look for the target picture.', arrivedQr: 'You have arrived' });
   var cache = {};
 
+  /* ชั้นตรงกันจริงเท่านั้น (ชั้นห้องไม่ทราบ = ไม่ผ่าน) */
   function sameFloor(N, r) {
     var tf = bupFloorOf_(r);
     return tf != null && N.floor != null && N.floor === tf;
   }
   function arrived(N) { return !!(N.tier && N.tier.arrived === N.plan.final); }
 
+  /* วินิจฉัย: บอกชั้นผู้ใช้/ชั้นห้องทุกครั้งที่เลือกจุดหมาย */
   var _pick = window.bupNavPick_;
   window.bupNavPick_ = function (i) {
     var N = BUP_NAV, r = N && N.rooms[i];
@@ -6595,6 +10133,7 @@ function destText(N) {
     return out;
   };
 
+  /* ห้องที่มี QR Mark: ห้ามเป็น "ถึง" จากระยะอย่างเดียว */
   var _st = window.bupAstState_;
   window.bupAstState_ = function (N) {
     var s = _st.apply(this, arguments); if (!s) return s;
@@ -6604,7 +10143,7 @@ function destText(N) {
     if (r.qr) s.st = arrived(N) ? 'arrived' : (s.st === 'arrived' ? 'ok' : s.st);
     return s;
   };
-
+  /* ข้อความ "ถึงบริเวณจุดหมายแล้ว" ของ nav patch (ที่ 20 ม.) ต้องไม่ถูกมองว่าถึงจริง */
   var _hint = window.bupNavHint;
   window.bupNavHint = function (t, w) {
     var N = BUP_NAV;
@@ -6658,12 +10197,12 @@ function tick() {
   var A = window.bupRadii_ ? bupRadii_(r).arrive : 2;
 
   if (q && p.src === 'qr' && dQr <= 1)
-    return arrive(N, r); 
+    return arrive(N, r); // ±1 ม. เฉพาะพิกัดที่มาจาก QR fix
 
   if ((dRoom <= A || dQr <= A) && !t.look) { t.look = 1; bupAstSayK_('lookTarget', null, true, 'ok');
 
     if (q) showTarget(N, r);
-    else arrive(N, r); 
+    else arrive(N, r); // ห้องเก่าไม่มี QR → ใช้วงใน
   }
 }
   var _t = window.bupAssistTick_;
@@ -6674,7 +10213,7 @@ function tick() {
 <script>
 (function () {
   'use strict';
-
+  /* ถึงจริง = ผ่านขั้น arrive() เท่านั้น (ห้องมี QR) · ห้องไม่มี QR = ≤ วงใน เหมือนเดิม */
   window.bupFloorOk_ = window.bupFloorOk_ || function () { return true; };
   var _u = window.bupNavUpdate;
   window.bupNavUpdate = function () {
@@ -6685,7 +10224,7 @@ function tick() {
         var p = bupPos_(N);
         if (p) {
           var d = bupDist_(p.lat, p.lng, +r.lat, +r.lng);
-         
+          /* ทำให้ arrived_ (≤20 ม.) ไม่เป็นจริง จนกว่าจะถึงจริง: ขยับตำแหน่งตัดสินชั่วคราวไม่ได้ จึงเปิดลูกศรคืนหลังเรียกเดิม */
           _u.apply(this, arguments);
          if (d > (window.bupRadii_ ? bupRadii_(r).arrive : 2) && N.el.arrow && N.rawR && N.Rs) {
             var s = bupAstState_(N);
@@ -6711,7 +10250,7 @@ function tick() {
   'use strict';
   var _pick = window.bupRoutePick_;
   window.bupRoutePick_ = function (N, roomId, p) {
-    var pts = _pick(N, roomId, p); if (pts) return pts;            
+    var pts = _pick(N, roomId, p); if (pts) return pts;               // มีเส้นตรงใกล้ตัว ใช้ตามเดิม
     if (!window.BupNavGraph || !(N.routes || []).length || N.floor == null) return null;
     try {
       var g = BupNavGraph.build(N.rooms, N.routes), cf = N.floor, starts = [];
@@ -6726,7 +10265,7 @@ function tick() {
       if (!res) return null;
       var out = [];
       for (var i = 0; i < res.edges.length; i++) {
-        var e = res.edges[i]; if (e.type !== 'walk') break;        
+        var e = res.edges[i]; if (e.type !== 'walk') break;           // หยุดที่จุดเปลี่ยนชั้น
         e.pts.forEach(function (q) { var l = out[out.length - 1]; if (!l || l[0] !== q[0] || l[1] !== q[1]) out.push(q); });
       }
       if (out.length >= 2) { N.rtLast = 'graph'; return out; }
@@ -6791,7 +10330,7 @@ function tick() {
       tell(e); throw e;
     });
   };
-
+  /* ตรวจว่า iframe ได้สิทธิ์กล้องหรือไม่ */
   try {
     if (document.featurePolicy && !document.featurePolicy.allowsFeature('camera'))
       console.error('[camera] หน้านี้ไม่ได้รับสิทธิ์กล้องจาก iframe: เพิ่ม allow="camera; geolocation" ที่ wrapper');
