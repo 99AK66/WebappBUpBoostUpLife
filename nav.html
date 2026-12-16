@@ -15,7 +15,7 @@
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
   integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
   crossorigin="anonymous" referrerpolicy="no-referrer" />
-<!-- ✅ SweetAlert2 (สำคัญที่สุด) -->
+
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <style>
@@ -191,8 +191,8 @@
 
     .swal2-input::placeholder {
   color: var(--color-placeholder);
-  font-weight: 400; /* เปลี่ยนเป็น 400 เพื่อให้เป็นตัวอักษรความหนาปกติ */
-  opacity: 0.7;     /* ปรับความโปร่งใสให้จางลง (ลองปรับลด/เพิ่มเลขนี้ได้ เช่น 0.6 ถึง 0.8) */
+  font-weight: 400; 
+  opacity: 0.7;     
   width: 100%; 
 }
 
@@ -267,7 +267,7 @@
       box-shadow: var(--shadow-hover);
     }
 
-    /* ✅ CSS สำหรับ progress bar ตาม icon */
+  
 .swal2-popup.swal2-icon-success .swal2-timer-progress-bar {
   background-color: #28a745 !important;
 }
@@ -308,7 +308,7 @@
 .swal2-icon-custom {
   font-size: 1.5rem;
   animation: bounceOnce 1.2s ease forwards;
-  cursor: pointer; /* เปลี่ยน cursor เมื่อ hover */
+  cursor: pointer; 
 }
 
 .swal2-icon-custom:hover {
@@ -318,7 +318,7 @@
 .swal2-image {
   border: none;
   box-shadow: none;
-  border-radius: 8px; /* หรือใช้ 50% ถ้าต้องการให้เป็นวงกลม */
+  border-radius: 8px; 
 }
 
   .lds-wave {
@@ -1137,7 +1137,7 @@
 ██║  ██║██║  ██╗
 ╚═╝  ╚═╝╚═╝  ╚═╝ 
         
-  Anas Kado — Senior Medical Technologist
+  99AK66 — Senior Medical Technologist
   Blood Bank, Yala Hospital (2013–Present)
   The Last Dance
   </pre>
@@ -1193,9 +1193,9 @@ window.addEventListener('load', function () {
   showMenu();
 }); 
 async function handleLockout() {
-  // เซ็ตเวลา lockout 5 นาทีใน localStorage
+ 
   if (!localStorage.getItem('lockoutTime')) {
-    const countdownTime = 10 * 60 * 1000; // 10 นาที
+    const countdownTime = 10 * 60 * 1000; 
     const endTime = Date.now() + countdownTime;
     localStorage.setItem('lockoutTime', endTime);
   }
@@ -1208,8 +1208,8 @@ async function handleLockout() {
       clearInterval(countdown);
       localStorage.removeItem('lockoutTime');
       Swal.close();
-      failedLoginAttempts = 0; // รีเซ็ตจำนวนครั้งผิด
-      showLogin(); // เปิดฟอร์มล็อกอินใหม่ให้กรอก
+      failedLoginAttempts = 0; 
+      showLogin(); 
       return;
     }
 
@@ -1229,7 +1229,7 @@ async function handleLockout() {
     timerProgressBar: true,
     allowOutsideClick: false,
     showConfirmButton: false,
-    timer: 10 * 60 * 1000, // 10 นาที
+    timer: 10 * 60 * 1000, 
     didOpen: () => {
       Swal.showLoading();
     },
@@ -9013,12 +9013,12 @@ function radii(room) {
   return r;
 }
 window.bupRadii_ = radii;
-  window.bupRadii_ = radii;   // ให้บล็อกอื่นอ่านค่ารัศมีสดทุกครั้ง
+  window.bupRadii_ = radii;   
 
   var _open = window.bupOpenNavApp;
   window.bupOpenNavApp = function () { loadRadii(); return _open.apply(this, arguments); };
 
-  /* ชั้นของผู้ใช้ตรงกับชั้นปลายทางจริง (ไม่รู้ชั้น = ไม่แจ้ง กันแจ้งผิด เช่น อยู่ชั้น 1 จุดหมายชั้น 5) */
+  
   function floorMatch(N) {
     var r = N.rooms[N.plan.final], tf = bupFloorOf_(r);
     if (bupKindOf_(r)) return N.floor != null && bupServes_(r, N.floor);
@@ -9057,9 +9057,7 @@ window.bupRadii_ = radii;
   var _tick = window.bupAssistTick_;
   window.bupAssistTick_ = function () { try { tierTick(); } catch (e) {} return _tick.apply(this, arguments); };
 
-  /* ============================================================
-   * บันทึกพิกัดจุดหมายครั้งเดียว (🏁): เก็บหลายตัวอย่าง ถ่วงน้ำหนักตามความแม่น ตรวจความถูกต้อง
-   * ============================================================ */
+
   function preciseFix(ms) {
     return new Promise(function (ok, no) {
       var S = [], id = null, done = false, t0 = Date.now();
@@ -9104,7 +9102,6 @@ window.bupRadii_ = radii;
     };
   }
 
-  /* การ์ดตั้งค่ารัศมี (เจ้าหน้าที่) ในหน้าโหมดสำรวจ — ต้องยืนยันด้วยรหัสเจ้าหน้าที่ */
   function radCard() {
     var m = document.querySelector('#brsMode main');
     if (!m || m.querySelector('#radCard')) return;
@@ -9135,12 +9132,7 @@ window.bupRadii_ = radii;
     if (r.isConfirmed && r.value) { RAD = r.value; try { localStorage.setItem('bup_radii_srv', JSON.stringify(RAD)); } catch (e) {} Swal.fire({ toast: true, position: 'top', icon: 'success', title: 'บันทึกแล้ว', showConfirmButton: false, timer: 2000 }); }
   }
 
-  /* ============================================================
-   * แก้ระบบอ่านป้ายตัวอักษร
-   *  1) ภาพที่ส่งไปอ่านป้ายใหญ่ขึ้น (เดิม 640px/q0.6 เล็กเกินจนตัวอักษรอ่านไม่ออก)
-   *  2) ปุ่ม "อ่านป้ายตอนนี้" ในหน้าสแกนเดิม: แสดงข้อความที่อ่านได้ + สาเหตุที่ล้มเหลวจริง
-   *  3) จับคู่ชื่อห้องแบบใกล้เคียงให้เลือกยืนยันเอง เมื่อ AI ไม่มั่นใจ
-   * ============================================================ */
+
   var _frame = window.bupAiFrame_, scanning = false;
   function hiFrame(v) {
     var w = v.videoWidth, h = v.videoHeight; if (!w) return null;
@@ -9238,7 +9230,7 @@ window.bupRadii_ = radii;
     }
   }
 
-  /* เติมปุ่มลงในหน้าสแกนเดิม (v11) โดยไม่แก้ตัวสแกน */
+
   var _scan = window.bupScanSign_;
   window.bupScanSign_ = function () {
     _scan.apply(this, arguments);
@@ -9255,7 +9247,7 @@ window.bupRadii_ = radii;
 
 (function () {
   'use strict';
-  /* อีโมจิ → [ชื่อไอคอน Lucide, สี(ถ้ามี)] */
+
   var MAP = {
     '🧭': ['compass'], '📍': ['map-pin'], '🔊': ['volume-2'], '🔇': ['volume-x'], '🔈': ['volume-1'], '🤖': ['bot'],
     '🗺': ['map'], '🛣': ['route'], '🛗': ['arrow-up-down'], '🪜': ['chevrons-up'], '♿': ['accessibility'], '↗': ['trending-up'],
@@ -9330,7 +9322,7 @@ function mk(name, color) {
   function flush() {
     sched = false; var items = q; q = [];
     items.forEach(function (n) { if (n.isConnected) walk(n); });
-    var go = document.querySelector('#bcs .bcs-bb.main .l');          // ปุ่ม 🏁 = ถึงจุดหมาย (บันทึกภาพ+พิกัด+QR Mark)
+    var go = document.querySelector('#bcs .bcs-bb.main .l');        
     if (go && go.textContent !== 'ถึงจุดหมาย') go.textContent = 'ถึงจุดหมาย';
   }
   function start() {
@@ -9347,7 +9339,7 @@ function mk(name, color) {
   var s = document.createElement('script');
   s.src = 'https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.min.js'; s.crossOrigin = 'anonymous';
   s.onload = function () { L = window.lucide; if (L && L.icons) start(); };
-  s.onerror = function () { /* โหลดไม่ได้ = ใช้อีโมจิเดิม */ };
+  s.onerror = function () {  };
   document.head.appendChild(s);
 })();
 </script>
@@ -9358,7 +9350,7 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
 <style id="bl-css">
 :root{--bl-n9:#08192b;--bl-n8:#0c243c;--bl-n7:#133454;--bl-cy:#22d3ee}
 
-/* ---------- ชุดกลาง ---------- */
+
 .bup-lu{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex-shrink:0;pointer-events:none}
 #bupNav input,#bupNav select,#bcs input,#bcs select,#bcs textarea{font-size:16px}
 #brsMode{background:#f8fafc}
@@ -9368,21 +9360,21 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
 #bcs .bcs-light .bcs-fg button.on{background:#0d9488;color:#fff;border-color:#0d9488}
 #bcs .bcs-light .bcs-mini{background:#e2e8f0;color:#0f172a}
 
-/* ---------- โครงหน้านำทาง ---------- */
+
 #bupNav{background:var(--bl-n9);font-family:Prompt,Kanit,'Noto Sans Arabic','Noto Sans Myanmar','Noto Sans SC',sans-serif}
 #bupNav .nv-view{background:linear-gradient(160deg,var(--bl-n7),var(--bl-n9))}
 #bupNav .nv-ring{box-shadow:0 4px 20px rgba(0,0,0,.45),inset 0 0 12px rgba(56,189,248,.2)}
 #bupNav .nv-ringrot b{color:#fff;font-size:13px;top:3px}
 #bupNav .nv-deg{color:#bae6fd;font-size:11px}
 
-/* Toast */
+
 #bupNav .bp-toasts{left:0;right:0;align-items:center;gap:6px}
 #bupNav .bp-toast{width:auto;max-width:92%;margin:0;border:1px solid var(--bl-cy);background:rgba(12,36,60,.95);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:blIn .25s ease}
 #bupNav .bp-toast.bp-ok{border-color:#34d399}
 #bupNav .bp-toast.bp-warn{border-color:#fbbf24;background:rgba(69,40,2,.95)}
 #bupNav .bp-toast.bp-danger{border-color:#f87171;background:rgba(69,10,10,.95);color:#fee2e2}
 
-/* Sheet */
+
 #bupNav .bp-card{border-radius:24px;outline:0;border:1px solid rgba(34,211,238,.45);animation:blUp .25s ease}
 #bupNav .bp-head{background:var(--bl-n8);border-bottom:1px solid rgba(56,189,248,.25)}
 #bupNav .bp-ht{color:#fff;font-weight:600}
@@ -9391,7 +9383,7 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
 #bupNav .bp-item.on{border-color:#0ea5e9;background:#e0f2fe}
 #bupNav .bp-fl.on{background:#0ea5e9;border-color:#0ea5e9}
 
-/* SweetAlert toast */
+
 .swal2-popup.swal2-toast{border:1px solid var(--bl-cy)!important;background:rgba(12,36,60,.95)!important;color:#fff!important;border-radius:999px!important}
 .swal2-toast .swal2-title{color:#fff!important}
 
@@ -9400,14 +9392,14 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
 @media (prefers-reduced-motion:reduce){#bupNav .bp-toast,#bupNav .bp-card{animation:none}}
 </style>
 <script>
-/* v16 (เหลือเฉพาะส่วนที่ใช้งาน): ข้อความคำแนะนำให้เรียกลูกศรเป็นสีฟ้า */
+
 (function () {
   'use strict';
   var _hint = window.bupNavHint;
   window.bupNavHint = function (t, w) { return _hint.call(this, String(t).replace(/สีเขียว/g, 'สีฟ้า'), w); };
 })();
 
-/* v17: ชั้นเริ่มต้นคือชั้น 1 เสมอ (ใช้ตามเดิม) */
+
 (function () {
   'use strict';
   var _pick = window.bupNavPick_;
@@ -9422,14 +9414,14 @@ BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ
 BUPLink IndoorNavigator.gs — ระบบนำทางภายใน รพ.ยะลา - V9
 ===================================================================== -->
 <style id="b18-combined-css">
-/* ซ่อน UI เก่าทั้งหมด */
+
 #bupNav .nv-top,#bupNav .nv-hd,#bupNav .nv-bottom,#bupNav .nv-scan,#bupNav .nv-dist,
 #bupNav .bl-head,#bupNav .bl-card,#bupNav .bl-pills,#bupNav .bl-mini,#bupNav canvas.bl-ar,
 #bupNav .bup-walker,#bupNav .bup-fill,#bupNav .bl-bar{display:none!important}
 #bupNav:not([data-arrow="3d"]) .nv-stage{display:none!important}
 #bupNav[data-arrow="3d"] .nv-stage{display:block!important}
 
-/* ส่วนหัว */
+
 #bupNav .b18-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:25;
 padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:#0c243c;border-bottom:1px solid rgba(56,189,248,.25);box-shadow:0 4px 16px rgba(0,0,0,.35);font-family:Prompt,Kanit,sans-serif}
 #bupNav .b18-brand{display:flex;align-items:center;gap:8px;min-width:0}
@@ -9450,7 +9442,7 @@ padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:#0c243c;bor
 @media(max-width:430px){#bupNav .b18-sep,#bupNav .b18-title small{display:none}}
 @media(max-width:340px){#bupNav .b18-title{display:none}}
 
-/* การ์ดบน */
+
 #bupNav .b18-glass{background:rgba(24,38,52,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 24px rgba(0,0,0,.28)}
 #bupNav .b18-card{position:absolute;left:10px;top:10px;z-index:6;max-width:calc(100% - 128px);padding:11px 14px;border-radius:20px;color:#fff;cursor:pointer;font-family:Prompt,Kanit,sans-serif}
 #bupNav .b18-r1,#bupNav .b18-r2{display:flex;align-items:center;gap:10px;min-width:0}
@@ -9463,12 +9455,12 @@ padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:#0c243c;bor
 #bupNav .b18-ic.pin{color:#f43f5e;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 #bupNav .b18-ic.sm{width:20px;height:20px;color:#fff}
 
-/* มินิแมป */
+
 #bupNav .b18-mini{position:absolute;right:10px;top:10px;z-index:6;width:96px;height:96px;border-radius:16px;border:2px solid rgba(255,255,255,.8);overflow:hidden;background:#1e293b;cursor:pointer}
 #bupNav .b18-mm,#bupNav .b18-mm svg{width:100%;height:100%;display:block}
 #bupNav .b18-fl{position:absolute;right:4px;bottom:4px;padding:4px 9px;border:0;border-radius:8px;background:rgba(8,25,43,.9);color:#67e8f9;font:600 11px/1 Prompt,sans-serif;cursor:pointer}
 
-/* เข็มทิศ / กล่องข้อความ */
+
 #bupNav .nv-ring{left:12px;right:auto;top:auto;bottom:76px;width:92px;height:92px;border:2px solid rgba(255,255,255,.75);background:radial-gradient(circle at 50% 45%,rgba(28,55,82,.78),rgba(12,28,46,.92))}
 #bupNav .nv-hint{--bl-rot:0deg;position:absolute;display:flex;align-items:center;justify-content:center;gap:10px;left:50%;right:auto;top:auto;bottom:14px;transform:translateX(-50%);
 width:auto;min-width:min(78%,300px);max-width:min(92%,460px);padding:9px 18px 9px 10px;border-radius:999px;text-align:left;white-space:normal;max-height:none;
@@ -9483,7 +9475,7 @@ background:rgba(56,189,248,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www
 #bupNav .bp-item .bp-ic svg{width:28px;height:28px;display:block}
 #bupNav .b18-ar{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 
-/* แถบนำทาง */
+
 #bupNav .b18-nav{flex:0 0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));z-index:20;background:linear-gradient(180deg,#0b2545,#071a31);
 border-top:1px solid rgba(255,255,255,.16);padding-bottom:env(safe-area-inset-bottom,0px)}
 #bupNav .b18-nb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:7px 2px 6px;border:0;background:transparent;
@@ -9494,7 +9486,7 @@ color:#e2e8f0;font:500 11.5px/1.2 Prompt,Kanit,sans-serif;cursor:pointer;-webkit
 #bupNav .b18-nb.on{color:#19e3d3}
 #bupNav .b18-nb.on::after{content:"";position:absolute;bottom:0;left:50%;width:58%;height:3px;margin-left:-29%;border-radius:3px 3px 0 0;background:#19e3d3;box-shadow:0 0 10px #19e3d3}
 
-/* รอบแก้ไข */
+
 #bupNav .nv-title:not(.b18-dn){display:none!important}
 @keyframes b18Blink{0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 10px #34d399}50%{opacity:.25;transform:scale(.75);box-shadow:0 0 2px #34d399}}
 #bupNav .b18-st i{animation:b18Blink 1.2s ease-in-out infinite}
@@ -9519,7 +9511,7 @@ color:#e2e8f0;font:500 11.5px/1.2 Prompt,Kanit,sans-serif;cursor:pointer;-webkit
 #bupNav .b18-row2{grid-template-columns:repeat(3,minmax(0,1fr))}
 #bupNav .b18-row2 .b18-nb{gap:6px;font-size:12px}
 
-/* ===== B19: การ์ดและกล่องข้อความโปร่งแสง ===== */
+
 #bupNav .b18-card,#bupNav .nv-hint,#bupNav .nv-cap,#bupNav .b19-pop{
 background:rgba(10,32,54,.5)!important;
 -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
@@ -9527,7 +9519,7 @@ border:1.5px solid rgba(56,189,248,.75)!important;
 box-shadow:0 0 16px rgba(56,189,248,.3)!important}
 #bupNav .nv-hint.warn{background:rgba(86,58,16,.5)!important;border-color:#fbbf24!important;box-shadow:0 0 16px rgba(251,191,36,.3)!important}
 
-/* ปุ่ม Play / Pause / Stop */
+
 #bupNav .b18-row2{grid-template-columns:1fr 1fr 1.4fr}
 #bupNav .b19-tr{display:flex;align-items:stretch;border-left:1px solid rgba(255,255,255,.12)}
 #bupNav .b19-tb{position:relative;flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#e2e8f0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -9542,7 +9534,7 @@ box-shadow:0 0 16px rgba(56,189,248,.3)!important}
 #bupNav .b19-tb.dim{opacity:.35;pointer-events:none}
 @keyframes b19p{50%{transform:scale(1.2);filter:drop-shadow(0 0 6px #19e3d3)}}
 
-/* ปุ่มลอย FOCUS */
+
 #bupNav .b19-focus{position:absolute;right:10px;top:116px;z-index:6;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;
 border:1px solid rgba(255,255,255,.35);background:rgba(12,36,60,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#bae6fd;cursor:pointer}
 #bupNav .b19-focus svg{width:22px;height:22px}
@@ -9599,7 +9591,7 @@ border:1px solid rgba(255,255,255,.35);background:rgba(12,36,60,.4);-webkit-back
   };
   function svg(p, c) { return '<svg viewBox="0 0 24 24" class="' + (c || '') + '" aria-hidden="true"><path fill="currentColor" d="' + p + '"/></svg>'; }
 
-  /* ===================== ลูกศร ===================== */
+ 
   function geo(G) {
     var vx = G.W / 2, vy = G.H * 0.40, y0 = G.H * 0.80, b = G.cur * G.W * 0.30;
     return function (rt) { var ps = Math.pow(1 - rt, 1.85); return { x: vx + Math.pow(rt, 2.2) * b, y: vy + ps * (y0 - vy), s: ps }; };
@@ -9703,7 +9695,7 @@ border:1px solid rgba(255,255,255,.35);background:rgba(12,36,60,.4);-webkit-back
       if (window.BUP_NAV !== N || !cv.isConnected) return;
       var flat3d = N.arrowStyle === '3d';
       if (document.hidden) { setTimeout(function () { requestAnimationFrame(loop); }, 500); return; }
-      if (ts - lastSt > 120) {                                   // คิดสถานะ ~8 ครั้ง/วินาที
+      if (ts - lastSt > 120) {                                   
         lastSt = ts; ok = false;
         if (N.started && N.el.arrow && N.el.arrow.style.display === 'block') {
           try { var s = bupAstState_(N); if (s && s.st === 'ok') { ok = true; delta = s.delta; } } catch (e) {}
@@ -9711,7 +9703,7 @@ border:1px solid rgba(255,255,255,.35);background:rgba(12,36,60,.4);-webkit-back
         var rot = Math.abs(delta) > 135 ? 180 : Math.round(Math.max(-90, Math.min(90, delta)));
         if (ok && rot !== lastRot && N.el.hint) { lastRot = rot; N.el.hint.style.setProperty('--bl-rot', rot + 'deg'); }
       }
-      if (flat3d) {                                              // 3D = ของเดิม ไม่ต้องวาด canvas
+      if (flat3d) {                                             
         if (drew) { ctx.clearRect(0, 0, W, H); drew = false; }
         setTimeout(function () { requestAnimationFrame(loop); }, 120); return;
       }
@@ -9746,7 +9738,7 @@ border:1px solid rgba(255,255,255,.35);background:rgba(12,36,60,.4);-webkit-back
     };
   }
 
-  /* ===================== ประกอบหน้า ===================== */
+
 function distText(N) {
   if (!N.picked) return 'เลือกจุดหมาย';
   if (N.paused) return 'หยุดชั่วคราว | กดเล่นเพื่อนำทางต่อ';
@@ -9769,7 +9761,7 @@ function destText(N) {
     var view = root.querySelector('.nv-view'); if (!view) return;
     var floorFn = null;
 
-    /* ต้องเพิ่ม window.bupFloorSheet_ = floorSheet_; ใน v6 (ดูวิธีแก้) — ถ้ายังไม่เพิ่ม จะลองอ่านจากปุ่มเก่า แล้วถอยไปใช้ bupSheetFloor_ */
+
     if (typeof window.bupFloorSheet_ === 'function') floorFn = window.bupFloorSheet_;
     step('เก็บ handler เดิม', function () {
       if (floorFn) return;
@@ -9784,7 +9776,7 @@ function destText(N) {
         root.querySelectorAll(q).forEach(function (e) { e.remove(); });
       });
       root.querySelectorAll('.bup-walker,.bup-fill').forEach(function (e) { if (e.parentNode && e.parentNode !== root && e.parentNode !== view) e.parentNode.remove(); });
-      if (N.el.dest && N.el.dest.parentNode) N.el.dest.remove();      /* ตัวเลือกจุดหมายแบบเก่า (ยังอ่านข้อความได้) */
+      if (N.el.dest && N.el.dest.parentNode) N.el.dest.remove();      
     };
     step('ลบ UI เก่า', sweep);
     [300, 1200, 3500].forEach(function (ms) { setTimeout(function () { if (window.BUP_NAV === N && root.isConnected) step('ลบ UI เก่า', sweep); }, ms); });
@@ -9896,7 +9888,7 @@ function destText(N) {
 (function () {
   'use strict';
   var NS = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-  var IC = {   /* Lucide */
+  var IC = {  
     play: '<polygon points="6 3 20 12 6 21 6 3"/>',
     pause: '<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
     stop: '<rect x="3" y="3" width="18" height="18" rx="2"/>',
@@ -9908,7 +9900,7 @@ function destText(N) {
   };
   function svg(k) { return '<svg ' + NS + '>' + IC[k] + '</svg>'; }
 
-  /* ---------- หยุดทุกอย่างแต่คงสถานะ (ใช้ร่วมกันทั้ง pause และ stop) ---------- */
+
   function halt_(N) {
     var A = window.BUP_AST;
     N.started = false;
@@ -9931,7 +9923,7 @@ function destText(N) {
     try { N.el.arrow.style.display = 'none'; } catch (e) {}
   }
 
-  /* ---------- กระทำของปุ่ม ---------- */
+
   function onPause() {
     var N = BUP_NAV; if (!N || !N.started) return;
     halt_(N); N.paused = true; bupSheetClose_();
@@ -9951,13 +9943,13 @@ function destText(N) {
     var N = BUP_NAV; if (!N || N.started) return;
     if (N.paused) { bupSheetClose_(); window.bupNavStart(); bupPop_('ok', 'นำทางต่อ', 'resume'); }
     else if (N.picked) bupNavReady_();
-    else bupSheetGo_();                                   // หยุดไปแล้ว/ยังไม่เลือก → เลือกห้องใหม่
+    else bupSheetGo_();                                  
     sync();
   }
   var _s = window.bupNavStart;
   window.bupNavStart = function () { var N = BUP_NAV; if (N) N.paused = false; return _s.apply(this, arguments); };
 
-  /* ไม่พูด/ไม่คำนวณเสียงนำทางตอน pause หรือยังไม่เริ่ม */
+
   var _t = window.bupAssistTick_;
   window.bupAssistTick_ = function () { var N = BUP_NAV; if (N && !N.started) return; return _t.apply(this, arguments); };
 
@@ -9971,7 +9963,7 @@ function destText(N) {
     b('stop').classList.toggle('dim', idle);
   }
 
-  /* ---------- FOCUS: ห้อง/จุด QR รอบตัว (ไม่รวมจุดหมายที่เลือกไว้) ---------- */
+
   function around(N) {
   var p = bupPos_(N); if (!p) return null;
   var out = [], fl = N.floor, dest = N.picked ? N.plan.final : -1;
@@ -10062,7 +10054,7 @@ function destText(N) {
 (function () {
   'use strict';
   var KEY = 'bup_focus_pos', HOLD = 350;
-  function place(view, fb) {                       // วางป๊อปอัปติดกับปุ่ม (ล่างหรือบน แล้วแต่พื้นที่)
+  function place(view, fb) {                      
     var pop = view.querySelector('.b19-pop'); if (!pop) return;
     var vr = view.getBoundingClientRect(), br = fb.getBoundingClientRect(), pw = pop.offsetWidth || 260, ph = pop.offsetHeight || 160;
     var left = Math.max(8, Math.min(vr.width - pw - 8, br.right - vr.left - pw));
@@ -10112,14 +10104,14 @@ function destText(N) {
   Object.assign(BUP_T.en, { lookTarget: 'Almost there. Look for the target picture.', arrivedQr: 'You have arrived' });
   var cache = {};
 
-  /* ชั้นตรงกันจริงเท่านั้น (ชั้นห้องไม่ทราบ = ไม่ผ่าน) */
+
   function sameFloor(N, r) {
     var tf = bupFloorOf_(r);
     return tf != null && N.floor != null && N.floor === tf;
   }
   function arrived(N) { return !!(N.tier && N.tier.arrived === N.plan.final); }
 
-  /* วินิจฉัย: บอกชั้นผู้ใช้/ชั้นห้องทุกครั้งที่เลือกจุดหมาย */
+ 
   var _pick = window.bupNavPick_;
   window.bupNavPick_ = function (i) {
     var N = BUP_NAV, r = N && N.rooms[i];
@@ -10133,7 +10125,7 @@ function destText(N) {
     return out;
   };
 
-  /* ห้องที่มี QR Mark: ห้ามเป็น "ถึง" จากระยะอย่างเดียว */
+
   var _st = window.bupAstState_;
   window.bupAstState_ = function (N) {
     var s = _st.apply(this, arguments); if (!s) return s;
@@ -10143,7 +10135,7 @@ function destText(N) {
     if (r.qr) s.st = arrived(N) ? 'arrived' : (s.st === 'arrived' ? 'ok' : s.st);
     return s;
   };
-  /* ข้อความ "ถึงบริเวณจุดหมายแล้ว" ของ nav patch (ที่ 20 ม.) ต้องไม่ถูกมองว่าถึงจริง */
+
   var _hint = window.bupNavHint;
   window.bupNavHint = function (t, w) {
     var N = BUP_NAV;
@@ -10197,12 +10189,12 @@ function tick() {
   var A = window.bupRadii_ ? bupRadii_(r).arrive : 2;
 
   if (q && p.src === 'qr' && dQr <= 1)
-    return arrive(N, r); // ±1 ม. เฉพาะพิกัดที่มาจาก QR fix
+    return arrive(N, r); 
 
   if ((dRoom <= A || dQr <= A) && !t.look) { t.look = 1; bupAstSayK_('lookTarget', null, true, 'ok');
 
     if (q) showTarget(N, r);
-    else arrive(N, r); // ห้องเก่าไม่มี QR → ใช้วงใน
+    else arrive(N, r); 
   }
 }
   var _t = window.bupAssistTick_;
@@ -10213,7 +10205,7 @@ function tick() {
 <script>
 (function () {
   'use strict';
-  /* ถึงจริง = ผ่านขั้น arrive() เท่านั้น (ห้องมี QR) · ห้องไม่มี QR = ≤ วงใน เหมือนเดิม */
+ 
   window.bupFloorOk_ = window.bupFloorOk_ || function () { return true; };
   var _u = window.bupNavUpdate;
   window.bupNavUpdate = function () {
@@ -10224,7 +10216,7 @@ function tick() {
         var p = bupPos_(N);
         if (p) {
           var d = bupDist_(p.lat, p.lng, +r.lat, +r.lng);
-          /* ทำให้ arrived_ (≤20 ม.) ไม่เป็นจริง จนกว่าจะถึงจริง: ขยับตำแหน่งตัดสินชั่วคราวไม่ได้ จึงเปิดลูกศรคืนหลังเรียกเดิม */
+         
           _u.apply(this, arguments);
          if (d > (window.bupRadii_ ? bupRadii_(r).arrive : 2) && N.el.arrow && N.rawR && N.Rs) {
             var s = bupAstState_(N);
@@ -10250,7 +10242,7 @@ function tick() {
   'use strict';
   var _pick = window.bupRoutePick_;
   window.bupRoutePick_ = function (N, roomId, p) {
-    var pts = _pick(N, roomId, p); if (pts) return pts;               // มีเส้นตรงใกล้ตัว ใช้ตามเดิม
+    var pts = _pick(N, roomId, p); if (pts) return pts;               
     if (!window.BupNavGraph || !(N.routes || []).length || N.floor == null) return null;
     try {
       var g = BupNavGraph.build(N.rooms, N.routes), cf = N.floor, starts = [];
@@ -10265,7 +10257,7 @@ function tick() {
       if (!res) return null;
       var out = [];
       for (var i = 0; i < res.edges.length; i++) {
-        var e = res.edges[i]; if (e.type !== 'walk') break;           // หยุดที่จุดเปลี่ยนชั้น
+        var e = res.edges[i]; if (e.type !== 'walk') break;           
         e.pts.forEach(function (q) { var l = out[out.length - 1]; if (!l || l[0] !== q[0] || l[1] !== q[1]) out.push(q); });
       }
       if (out.length >= 2) { N.rtLast = 'graph'; return out; }
@@ -10330,7 +10322,7 @@ function tick() {
       tell(e); throw e;
     });
   };
-  /* ตรวจว่า iframe ได้สิทธิ์กล้องหรือไม่ */
+
   try {
     if (document.featurePolicy && !document.featurePolicy.allowsFeature('camera'))
       console.error('[camera] หน้านี้ไม่ได้รับสิทธิ์กล้องจาก iframe: เพิ่ม allow="camera; geolocation" ที่ wrapper');
