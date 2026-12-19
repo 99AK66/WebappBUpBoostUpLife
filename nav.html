@@ -2804,11 +2804,19 @@ preConfirm: function () {
       return room;
     });
   }
-  function mine() {
-    return new Promise(function (ok) {
-      google.script.run.withSuccessHandler(function (a) { ok((a || []).map(function (r) { r.active = true; return r; })); }).withFailureHandler(function () { ok([]); }).getMyNavRoomProposals(cid());
-    });
-  }
+function mine() {
+  return new Promise(function (ok) {
+    google.script.run
+      .withSuccessHandler(function (a) {
+        ok((a || []).filter(function (r) {
+          var s = String(r.status || 'pending').toLowerCase();
+          return s === 'pending' || s === 'รออนุมัติ';
+        }).map(function (r) { r.active = true; r.pending = true; return r; }));
+      })
+      .withFailureHandler(function () { ok([]); })
+      .getMyNavRoomProposals(cid());
+  });
+}
   return { open: open, mine: mine, cid: cid };
 })();
 
@@ -2821,11 +2829,28 @@ var BupSurveyMode = (function () {
   function all() { return (M.rooms || []).concat(M.pend || []); }
   function nm(id) { var r = all().filter(function (x) { return x.id === id; })[0]; return r ? r.name : (id ? '(ไม่พบ)' : 'ทุกที่'); }
   function localRoutes() { try { return JSON.parse(localStorage.getItem('bup_survey_routes_v2') || '[]'); } catch (e) { return []; } }
+  function setPend(a) {
+  var have = {}; (M.rooms || []).forEach(function (r) { have[r.id] = 1; });
+  M.pend = (a || []).filter(function (r) { return !have[r.id]; });
+}
+function refresh() {
+  if (!M) return;
+  BupRoomProposal.mine().then(function (a) { if (!M) return; setPend(a); render(); });
+  google.script.run
+    .withSuccessHandler(function (rm) {
+      if (!M || !rm) return;
+      try { BupCache.put('rooms', rm); } catch (e) {}
+      M.rooms = rm.filter(function (r) { return r && isFinite(+r.lat) && isFinite(+r.lng); });
+      setPend(M.pend); render();
+    })
+    .withFailureHandler(function () {})
+    .getNavRooms();
+}
   function open(o) {
     close(true); M = { o: o || {}, rooms: (o && o.rooms) || [], pend: [] };
     if (M.o.onOpen) { try { M.o.onOpen(); } catch (e) {} }
     var d = document.createElement('div'); d.className = 'brs-ov'; d.id = 'brsMode'; document.body.appendChild(d);
-    render(); BupRoomProposal.mine().then(function (a) { if (M) { M.pend = a; render(); } });
+    render(); refresh();
   }
   function close(silent) {
     var e = $('brsMode'); if (e) e.remove();
@@ -2862,12 +2887,16 @@ function render() {
         '<div class="tw-mt-2 tw-text-[11px] tw-text-slate-500">ห้องที่เสนอต้องรอเจ้าหน้าที่อนุมัติที่ Index</div>' +
       '</section></main>';
 }
-  function survey() {
-    if (typeof BupCamSurvey === 'undefined') return Swal.fire('ยังไม่ได้วางโมดูล bup_camsurvey.html', '', 'error');
-    BupCamSurvey.open({ rooms: all().filter(function (r) { return isFinite(+r.lat) && isFinite(+r.lng); }), floor: M.o.floor, token: M.o.token || '',
-      onClose: function () { BupRoomProposal.mine().then(function (a) { if (M) { M.pend = a; } render(); }); },
-      onTest: function (r) { close(); if (M0.onTest) M0.onTest(r); } });
-  }
+function survey() {
+  if (typeof BupCamSurvey === 'undefined') return Swal.fire('ยังไม่ได้วางโมดูล bup_camsurvey.html', '', 'error');
+  BupCamSurvey.open({
+    rooms: all().filter(function (r) { return isFinite(+r.lat) && isFinite(+r.lng); }),
+    floor: M.o.floor,
+    token: M.o.token || '',
+    onClose: function () { refresh(); },
+    onTest: function (r) { close(); if (M0.onTest) M0.onTest(r); }
+  });
+}
   var M0 = { get onTest() { return M && M.o.onTest; } };
 
   function addRoom() { BupRoomProposal.open({ floor: M.o.floor, token: M.o.token || '', onDone: function (r) { M.pend.push(r); render(); } }); }
