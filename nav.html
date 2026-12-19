@@ -6840,28 +6840,34 @@ window.addEventListener('load', function () {
     bupShowNavigation();
   }, 400);
 });
-  BupRoomProposal.mine = function () {
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var h = document.getElementById('home-page');
+    if (h) h.style.display = 'none';
+
+    var f = document.getElementById('lc-html-frame');
+    if (f) f.style.display = 'none';
+
+    bupShowNavigation();
+  }, 400);
+});
+
+BupRoomProposal.mine = function () {
   return new Promise(function (ok) {
-    google.script.run.withSuccessHandler(function (a) {
-      ok((a || []).filter(function (r) {
-        var s = String(r.status || 'pending').toLowerCase();
-        return s === 'pending' || s === 'รออนุมัติ';          // อนุมัติ/ปฏิเสธแล้วไม่แสดง
-      }).map(function (r) { r.active = true; r.pending = true; return r; }));
-    }).withFailureHandler(function () { ok([]); }).getMyNavRoomProposals(BupRoomProposal.cid());
-  });
-};
-/* ปิดโหมดสำรวจ/เปิดใหม่ → ดึงทั้งรายการรออนุมัติและรายการห้องจริงสด ไม่รอ cache 5 นาที */
-BupSurveyMode.refresh = function () {
-  BupRoomProposal.mine().then(function (pend) {
-    google.script.run.withSuccessHandler(function (rooms) {
-      BupCache.put('rooms', rooms || []);
-      var N = window.BUP_NAV;
-      if (N) N.rooms = (rooms || []).filter(function (r) { return r && isFinite(+r.lat) && isFinite(+r.lng); });
-      var ids = {}; (rooms || []).forEach(function (r) { ids[r.id] = 1; });
-      BupSurveyMode._pend = pend.filter(function (p) { return !ids[p.id]; });   // ห้องที่อนุมัติแล้วไม่ซ้อนเป็น "รออนุมัติ"
-    }).withFailureHandler(function () {}).getNavRooms();
+    google.script.run
+      .withSuccessHandler(function (a) {
+        ok((a || []).map(function (r) {
+          r.active = true;
+          r.pending = true;
+          return r;
+        }));
+      })
+      .withFailureHandler(function () {
+        ok([]);
+      })
+      .getMyNavRoomProposals(BupRoomProposal.cid());
   });
 };
 </script>
-  </body>
+</body>
 </html>
