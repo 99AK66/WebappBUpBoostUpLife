@@ -3536,6 +3536,11 @@ function savePoint(kind, defLabel, pickKind) {
   var sh = snap(pickKind ? 'note' : kind, '', true);
   if (!sh) return;
 
+  if (kind === 'qr' && !pickKind && sh.lat == null) {
+    var qi = S.shots.indexOf(sh); if (qi > -1) S.shots.splice(qi, 1); hud();
+    return toast('ปัก QR ไม่ได้: ยังไม่มีพิกัด GPS ที่แม่นพอ ยืนรอแล้วกดใหม่', 'warning');
+  }
+
   if (!pickKind && sh.lat == null) {
     toast('ยังไม่มีพิกัด GPS ที่แม่นพอ ยืนรอสักครู่แล้ว Mark ใหม่', 'warning');
   }
@@ -3606,6 +3611,7 @@ function savePoint(kind, defLabel, pickKind) {
     toast((KINDS[sh.kind] || KINDS.note)[0] + ' บันทึก' + sh.label, 'success');
   });
 }
+
 function ev(kind, label) { savePoint(kind, label, false); }
 function wp() { savePoint('note', 'จุดสำคัญ', true); }
   function maybeAuto() {
@@ -4031,8 +4037,6 @@ async function submit() {
       'warning'
     );
   }
-
-  toast('ต้องยืนยันรหัสเจ้าหน้าที่ในแท็บ สำรวจ ก่อน', 'warning')
     
   if (checklist().some(function (x) {
     return x[0] === 'bad';
@@ -4184,6 +4188,8 @@ async function submit() {
       S.sub.done[i] = 1;
     }
 
+    if (S.skipped) toast('ส่งภาพไม่สำเร็จ ' + S.skipped + ' ภาพ (เส้นยังส่งได้ แต่ภาพอ้างอิงจะขาด)', 'warning');
+
     try {
       await BupSensors.uploadVideo(
         gs,
@@ -4282,6 +4288,7 @@ async function submit() {
 
   end();
 }
+
     function rec() {
       var b = $('bcsRecB');
       if (BupSensors.recording()) { BupSensors.stopRec(); S.recAuto = false; if (b) b.classList.remove('rec'); return toast('หยุดบันทึกวิดีโอ', 'info'); }
@@ -6868,6 +6875,374 @@ BupRoomProposal.mine = function () {
       .getMyNavRoomProposals(BupRoomProposal.cid());
   });
 };
+</script>
+<style>
+#bqn{position:fixed;inset:0;z-index:100030;display:flex;flex-direction:column;background:#f8fafc;color:#0f172a;font:14px Prompt,Kanit,sans-serif}
+#bqn *{box-sizing:border-box}
+.bq-top{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:#fff;border-bottom:1px solid #e2e8f0}
+.bq-top b{flex:1;font-size:15px}
+.bq-x{border:0;border-radius:999px;padding:8px 16px;background:#f1f5f9;font:inherit;font-weight:600}
+.bq-body{flex:1;overflow-y:auto;padding:12px;max-width:760px;width:100%;margin:0 auto}
+.bq-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px;margin-bottom:10px}
+.bq-bdg{display:inline-block;padding:4px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:13px}
+.bq-h{font-size:12px;color:#64748b;line-height:1.7}
+.bq-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.bq-tabs button{border:1px solid #cbd5e1;border-radius:10px;padding:6px 14px;background:#fff;font:inherit;font-weight:600}
+.bq-tabs button.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.bq-b{min-height:42px;border:0;border-radius:12px;padding:0 14px;background:#7c3aed;color:#fff;font:inherit;font-weight:700}
+.bq-b.g{background:#475569}
+.bq-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.bq-ok{padding:8px 10px;border-radius:10px;background:#ecfdf5;color:#065f46;margin-top:8px}
+.bq-bad{padding:8px 10px;border-radius:10px;background:#fef2f2;color:#991b1b;margin-top:8px}
+.bq-st{margin:8px 0 0;padding-left:20px;line-height:1.8}
+.bq-st li.on{background:#ede9fe;border-radius:6px}
+.bq-is{padding:6px 0;border-bottom:1px solid #f1f5f9;font-size:13px;line-height:1.6}
+.bq-is small{display:block;color:#64748b}
+#bqn select,#bqn input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#0f172a}
+#bqn svg.bq-map{width:100%;background:#eef2f7;border-radius:12px;display:block}
+</style>
+<script>
+var BupQrNet = (function () {
+  'use strict';
+  var NET = null, A = null, V = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var fl = function (f) { return f == null ? '?' : (f < 0 ? 'B' + (-f) : String(f)); };
+  var num = function (x) { var n = Number(x); return (x === '' || x == null || !isFinite(n)) ? null : n; };
+  var posOf = function (r) { var a = num(r.lat), b = num(r.lng); return (a == null || b == null) ? null : [a, b]; };
+  var qrLabel = function (m) { return m.label || ('QR ' + String(m.id).slice(-4)); };
+  function onFloor(r, f) { var x = (r.floors && r.floors.length) ? r.floors : [bupFloorOf_(r)]; return x.indexOf(f) > -1; }
+
+  function nearRoute(m) {
+    var best = 1e9;
+    A.routes.forEach(function (rt) {
+      if (rt.floor != null && m.floor != null && Number(rt.floor) !== m.floor) return;
+      if ((rt.points || []).length < 2) return;
+      var o = bupRouteProject_(rt.points, { lat: m.lat, lng: m.lng }, 0).off; if (o < best) best = o;
+    });
+    return best;
+  }
+  function startOf(m) {
+    var s = null;
+    Object.keys(A.g.nodes).forEach(function (id) {
+      var n = A.g.nodes[id], p = posOf(n.room); if (!p || n.floor !== m.floor) return;
+      var d = bupDist_(m.lat, m.lng, p[0], p[1]); if (!s || d < s.d) s = { id: id, d: d };
+    });
+    return (s && s.d <= 120) ? s : null;
+  }
+  function sample(pts, step) {
+    var o = [pts[0]];
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], n = Math.max(1, Math.round(bupDist_(a[0], a[1], b[0], b[1]) / step));
+      for (var k = 1; k <= n; k++) o.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+    }
+    return o;
+  }
+
+  /* ---------- วิเคราะห์โครงข่าย ---------- */
+  function analyze(net) {
+    var rooms = (net.rooms || []).filter(function (r) { return r.active !== false; }), routes = net.routes || [];
+    var qr = (net.qr || []).filter(function (m) { return m && isFinite(Number(m.lat)) && isFinite(Number(m.lng)); })
+      .map(function (m) { return { id: m.id, label: m.label, lat: Number(m.lat), lng: Number(m.lng), floor: m.floor == null ? null : Number(m.floor), installed: !!m.installed }; });
+    var g = BupNavGraph.build(rooms, routes), I = [];
+    A = { g: g, rooms: rooms, routes: routes, qr: qr };
+    var add = function (lv, t, h) { I.push({ lv: lv, text: t, hint: h || '' }); };
+    var fs = {};
+    rooms.forEach(function (r) { var f = bupFloorOf_(r); if (f != null) fs[f] = 1; (r.floors || []).forEach(function (x) { fs[x] = 1; }); });
+    qr.forEach(function (m) { if (m.floor != null) fs[m.floor] = 1; });
+    routes.forEach(function (rt) { if (rt.floor != null) fs[rt.floor] = 1; });
+    var floors = Object.keys(fs).map(Number).sort(function (a, b) { return a - b; });
+
+    if (!qr.length) add('fail', 'ยังไม่มี QR Mark ในระบบ', 'ใช้ "ปัก QR Mark จุดเดียว" หรือปุ่ม Mark QR ระหว่างสำรวจเส้นทาง');
+    var planned = qr.filter(function (m) { return !m.installed; }).length;
+    if (planned) add('warn', planned + ' จุดยังรอติดตั้งป้าย', 'ผู้ใช้สแกนไม่ได้จนกว่าจะพิมพ์และติดตั้ง (Index → จุด QR)');
+    var qByF = {};
+    qr.forEach(function (m) {
+      var nm = '"' + qrLabel(m) + '"';
+      if (m.floor == null) add('fail', 'QR ' + nm + ' ไม่ระบุชั้น', 'ปักใหม่พร้อมระบุชั้น');
+      var d = nearRoute(m);
+      if (d > 1e8) add('warn', 'QR ' + nm + ' ชั้น ' + fl(m.floor) + ': ชั้นนี้ยังไม่มีเส้นทางที่อนุมัติ', 'สำรวจและอนุมัติเส้นทางบนชั้นนี้');
+      else if (d > 30) add('warn', 'QR ' + nm + ' อยู่ห่างเส้นทางที่อนุมัติ ' + Math.round(d) + ' ม.', 'ย้ายป้ายเข้าใกล้ทางเดิน หรือสำรวจเส้นทางเพิ่ม');
+      (qByF[m.floor] = qByF[m.floor] || []).push(m);
+    });
+    qr.forEach(function (a, i) { qr.forEach(function (b, j) {
+      if (j > i && a.floor === b.floor && bupDist_(a.lat, a.lng, b.lat, b.lng) < 2) add('warn', 'QR "' + qrLabel(a) + '" กับ "' + qrLabel(b) + '" อยู่ห่างกันไม่ถึง 2 ม.', 'อาจปักซ้ำ ลบหนึ่งจุด');
+    }); });
+    function nearQr(p, f) { var b = 1e9; (qByF[f] || []).forEach(function (m) { var d = bupDist_(p[0], p[1], m.lat, m.lng); if (d < b) b = d; }); return b; }
+    floors.forEach(function (f) { if (!qByF[f]) add('warn', 'ชั้น ' + fl(f) + ' ยังไม่มี QR Mark เลย', 'ปักอย่างน้อยที่โถงลิฟต์/บันไดของชั้นนี้'); });
+    rooms.forEach(function (r) {
+      var p = posOf(r), k = bupKindOf_(r); if (!p) return;
+      var f0 = bupFloorOf_(r), fls = (r.floors && r.floors.length) ? r.floors : (f0 != null ? [f0] : []), lim = k ? 25 : 40;
+      fls.forEach(function (f) {
+        if (!qByF[f]) return;
+        if (nearQr(p, f) > lim) add('warn', (k ? BUP_KIND_TH[k] + ' ' : 'ห้อง ') + '"' + r.name + '" ชั้น ' + fl(f) + ' ไม่มี QR ภายใน ' + lim + ' ม.',
+          k ? 'ผู้ใช้ที่เปลี่ยนชั้นมาแล้วจะยืนยันตำแหน่งใหม่ไม่ได้' : 'ปักป้ายใกล้ห้องนี้');
+      });
+    });
+    BupNavGraph.validate(g, rooms).items.forEach(function (x) { I.push(x); });
+    var level = 'ok';
+    I.forEach(function (x) { if (x.lv === 'fail') level = 'fail'; else if (x.lv === 'warn' && level !== 'fail') level = 'warn'; });
+    A.floors = floors; A.issues = I; A.level = level;
+  }
+
+  /* ---------- จำลองการเดินจาก QR ---------- */
+  function plan(m, destId, avoid) {
+    var g = A.g, s = startOf(m);
+    if (!s) return { ok: false, msg: 'ไม่มีห้อง/จุดบนชั้น ' + fl(m.floor) + ' ภายใน 120 ม. จากป้ายนี้ (ต้องมีห้องหรือเส้นทางอยู่ใกล้ป้าย)' };
+    var dests = g.byRoom[destId] || []; if (!dests.length) return { ok: false, msg: 'ไม่พบจุดหมาย' };
+    var res = BupNavGraph.path(g, [{ id: s.id, cost: s.d }], dests, { avoidStairs: avoid });
+    if (!res) return { ok: false, msg: BupNavGraph.why(g, [s.id], dests[0], { avoidStairs: avoid }) || 'ไม่พบเส้นทางเชื่อม' };
+    var fr = [], sp = posOf(g.nodes[s.id].room), vc = 0;
+    sample([[m.lat, m.lng], sp], 3).forEach(function (p) { fr.push({ lat: p[0], lng: p[1], floor: m.floor, e: 0 }); });
+    res.edges.forEach(function (e, i) {
+      var na = g.nodes[e.a], nb = g.nodes[e.b], k;
+      if (e.type === 'vertical') {
+        vc++; var pa = posOf(na.room), pb = posOf(nb.room);
+        for (k = 0; k < 3; k++) fr.push({ lat: pa[0], lng: pa[1], floor: na.floor, e: i });
+        for (k = 0; k < 3; k++) fr.push({ lat: pb[0], lng: pb[1], floor: nb.floor, e: i });
+      } else {
+        sample(e.pts, 3).forEach(function (p) { fr.push({ lat: p[0], lng: p[1], floor: e.floor != null ? e.floor : na.floor, e: i }); });
+      }
+    });
+    if (fr.length > 500) { var st = Math.ceil(fr.length / 500); fr = fr.filter(function (x, i) { return i % st === 0 || i === fr.length - 1; }); }
+    return { ok: true, frames: fr, steps: BupNavGraph.steps(g, res), total: res.total, vc: vc };
+  }
+
+  /* ---------- แผนที่ ---------- */
+  function runs(frames, f, upto) {
+    var out = [], cur = [];
+    for (var i = 0; i < frames.length && i <= upto; i++) {
+      if (frames[i].floor === f) cur.push(frames[i]); else if (cur.length) { out.push(cur); cur = []; }
+    }
+    if (cur.length) out.push(cur); return out;
+  }
+  function mapSvg(f) {
+    var P = [];
+    A.routes.forEach(function (rt) { if (rt.floor != null && Number(rt.floor) !== f) return; (rt.points || []).forEach(function (p) { P.push(p); }); });
+    A.rooms.forEach(function (r) { var p = posOf(r); if (p && onFloor(r, f)) P.push(p); });
+    A.qr.forEach(function (m) { if (m.floor === f) P.push([m.lat, m.lng]); });
+    if (P.length < 2) return '<div class="bq-h">ชั้นนี้ยังไม่มีพิกัดให้แสดง</div>';
+    var o = P[0], W = 340, H = 300, pad = 30;
+    var xy = function (a) { return [(a[1] - o[1]) * 111320 * Math.cos(o[0] * Math.PI / 180), (a[0] - o[0]) * 110540]; };
+    var all = P.map(xy), xs = all.map(function (a) { return a[0]; }), ys = all.map(function (a) { return a[1]; });
+    var mx = Math.min.apply(null, xs), Mx = Math.max.apply(null, xs), my = Math.min.apply(null, ys), My = Math.max.apply(null, ys);
+    var sc = Math.min((W - 2 * pad) / Math.max(Mx - mx, 10), (H - 2 * pad) / Math.max(My - my, 10));
+    var T = function (a) { var q = xy(a); return [(q[0] - mx) * sc + pad, H - ((q[1] - my) * sc + pad)]; };
+    var J = function (a) { var q = T(a); return q[0].toFixed(1) + ',' + q[1].toFixed(1); };
+    var s = '<svg class="bq-map" viewBox="0 0 ' + W + ' ' + H + '">';
+    if (V.cov) A.qr.forEach(function (m) { if (m.floor !== f) return; var q = T([m.lat, m.lng]); s += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (40 * sc).toFixed(1) + '" fill="rgba(124,58,237,.07)" stroke="#a78bfa" stroke-dasharray="4 3"/>'; });
+    A.routes.forEach(function (rt) { if (rt.floor != null && Number(rt.floor) !== f) return; if ((rt.points || []).length > 1) s += '<polyline points="' + rt.points.map(J).join(' ') + '" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'; });
+    var sim = V.sim && V.sim.ok ? V.sim : null;
+    if (sim) {
+      runs(sim.frames, f, 1e9).forEach(function (r) { if (r.length > 1) s += '<polyline points="' + r.map(function (q) { return J([q.lat, q.lng]); }).join(' ') + '" fill="none" stroke="#bfdbfe" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'; });
+      runs(sim.frames, f, V.idx).forEach(function (r) { if (r.length > 1) s += '<polyline points="' + r.map(function (q) { return J([q.lat, q.lng]); }).join(' ') + '" fill="none" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'; });
+    }
+    A.rooms.forEach(function (r) {
+      var p = posOf(r); if (!p || !onFloor(r, f)) return; var q = T(p), k = bupKindOf_(r), x = q[0].toFixed(1), y = q[1].toFixed(1);
+      s += k ? '<rect x="' + (q[0] - 5).toFixed(1) + '" y="' + (q[1] - 5).toFixed(1) + '" width="10" height="10" fill="#f59e0b" stroke="#fff" transform="rotate(45 ' + x + ' ' + y + ')"/>'
+             : '<circle cx="' + x + '" cy="' + y + '" r="5" fill="#64748b" stroke="#fff" stroke-width="1.5"/>';
+      s += '<text x="' + (q[0] + 8).toFixed(1) + '" y="' + (q[1] + 3).toFixed(1) + '" font-size="9" fill="#0f172a">' + esc(String(r.name).slice(0, 14)) + '</text>';
+    });
+    A.qr.forEach(function (m, i) {
+      if (m.floor !== f) return; var q = T([m.lat, m.lng]), x = (q[0] - 7).toFixed(1), y = (q[1] - 7).toFixed(1);
+      if (V.sel === i) s += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="14" fill="none" stroke="#f59e0b" stroke-width="2.5"/>';
+      s += '<rect x="' + x + '" y="' + y + '" width="14" height="14" rx="2" style="cursor:pointer" onclick="BupQrNet.pick(' + i + ')" ' +
+        (m.installed ? 'fill="#7c3aed" stroke="#fff" stroke-width="1.5"' : 'fill="#fff" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="3 2"') + '/>';
+      s += '<text x="' + (q[0] + 10).toFixed(1) + '" y="' + (q[1] - 9).toFixed(1) + '" font-size="9" font-weight="700" fill="#5b21b6">' + esc(qrLabel(m).slice(0, 12)) + '</text>';
+    });
+    var cur = sim && sim.frames[V.idx];
+    if (cur && cur.floor === f) { var c = T([cur.lat, cur.lng]); s += '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="8" fill="#16a34a" stroke="#fff" stroke-width="3"/>'; }
+    return s + '</svg>';
+  }
+
+  /* ---------- UI ---------- */
+  function paint() {
+    var sim = V.sim && V.sim.ok ? V.sim : null, cur = sim && sim.frames[V.idx];
+    if (cur && V.follow && cur.floor !== V.floor) { V.floor = cur.floor; tabs(); }
+    var m = $('bqMap'); if (m) m.innerHTML = mapSvg(V.floor);
+    if (cur) {
+      var li = document.querySelectorAll('#bqSt li');
+      Array.prototype.forEach.call(li, function (x) { x.classList.toggle('on', Number(x.getAttribute('data-e')) === cur.e); });
+      var r = $('bqRng'); if (r && Number(r.value) !== V.idx) r.value = V.idx;
+    }
+  }
+  function tabs() {
+    var t = $('bqTabs'); if (!t) return;
+    t.innerHTML = A.floors.map(function (f) { return '<button type="button" class="' + (f === V.floor ? 'on' : '') + '" onclick="BupQrNet.floor(' + f + ')">ชั้น ' + fl(f) + '</button>'; }).join('');
+  }
+  function selPanel() {
+    var box = $('bqSel'); if (!box) return;
+    if (V.sel == null) { box.innerHTML = '<div class="bq-h">แตะสี่เหลี่ยมสีม่วงบนแผนที่เพื่อเลือกป้าย แล้วจำลองการสแกนและเดินไปห้องปลายทาง</div>'; return; }
+    var m = A.qr[V.sel], nr = nearRoute(m), pay = ''; try { pay = BupQr.make(m.id); } catch (e) {}
+    var s = startOf(m), reach;
+    if (s) {
+      var R = BupNavGraph.reach(A.g, [s.id], { avoidStairs: V.avoid }), n = 0, t = 0;
+      A.rooms.forEach(function (r) { if (bupKindOf_(r)) return; var ids = A.g.byRoom[r.id] || []; if (!ids.length) return; t++; if (ids.some(function (id) { return R[id]; })) n++; });
+      reach = 'เดินไปถึง ' + n + '/' + t + ' ห้อง';
+    } else reach = 'ไม่มีจุดเริ่มบนชั้นนี้';
+    var opts = A.rooms.filter(function (r) { return !bupKindOf_(r); }).map(function (r) {
+      var f = bupFloorOf_(r);
+      return '<option value="' + esc(r.id) + '"' + (r.id === V.dest ? ' selected' : '') + '>' + esc((r.icon || '') + ' ' + r.name + (f != null ? ' (ชั้น ' + fl(f) + ')' : '')) + '</option>';
+    }).join('');
+    var h = '<b>' + esc(qrLabel(m)) + '</b> · ชั้น ' + fl(m.floor) + ' · ' + (m.installed ? 'ติดตั้งแล้ว' : 'รอติดตั้ง') +
+      '<div class="bq-h">ห่างเส้นทางที่อนุมัติ ' + (nr > 1e8 ? 'ไม่มีเส้นทางบนชั้นนี้' : Math.round(nr) + ' ม.') + ' · ' + esc(reach) + '</div>' +
+      '<div class="bq-row"><button class="bq-b g" onclick="BupQrNet.copy()">คัดลอกข้อความ QR</button></div>' +
+      '<div class="bq-h" style="word-break:break-all">' + esc(pay) + '</div>' +
+      '<div style="margin-top:8px"><div class="bq-h">ไปยัง</div><select id="bqDest" onchange="BupQrNet.setDest(this.value)">' + opts + '</select></div>' +
+      '<label class="bq-h" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="bqAv"' + (V.avoid ? ' checked' : '') + ' onchange="BupQrNet.setAvoid(this.checked)"> หลีกเลี่ยงบันได/บันไดเลื่อน</label>' +
+      '<div class="bq-row"><button class="bq-b" onclick="BupQrNet.run()">▶ จำลองสแกนที่ป้ายนี้</button></div>';
+    var sim = V.sim;
+    if (sim) {
+      if (!sim.ok) h += '<div class="bq-bad">⛔ ไม่ผ่าน: ' + esc(sim.msg) + '</div>';
+      else h += '<div class="bq-ok">✅ ผ่าน ระยะประมาณ ' + Math.round(sim.total) + ' ม. · เปลี่ยนชั้น ' + sim.vc + ' ครั้ง</div>' +
+        '<ol class="bq-st" id="bqSt">' + sim.steps.map(function (x) { return '<li data-e="' + x.edge + '">' + esc(x.text) + '</li>'; }).join('') + '</ol>' +
+        '<div class="bq-row"><button id="bqPlay" class="bq-b" onclick="BupQrNet.play()">▶</button><input type="range" id="bqRng" min="0" max="' + Math.max(0, sim.frames.length - 1) + '" value="' + V.idx + '" oninput="BupQrNet.seek(+this.value)" style="flex:1"></div>';
+    }
+    box.innerHTML = h;
+  }
+  function render() {
+    var col = { ok: '#16a34a', warn: '#d97706', fail: '#dc2626' }[A.level], lab = { ok: 'โครงข่ายพร้อมใช้งาน', warn: 'ควรตรวจสอบ', fail: 'ยังใช้งานไม่ได้' }[A.level];
+    var ins = A.qr.filter(function (m) { return m.installed; }).length;
+    $('bqn').innerHTML =
+      '<div class="bq-top"><b>🗺 โครงข่าย QR Mark · แผนที่จำลอง</b><button class="bq-x" onclick="BupQrNet.close()">ปิด</button></div><div class="bq-body">' +
+      '<div class="bq-card"><span class="bq-bdg" style="background:' + col + '">' + lab + '</span>' +
+      '<div class="bq-h" style="margin-top:6px">QR ' + A.qr.length + ' จุด (ติดตั้งแล้ว ' + ins + ' · รอติดตั้ง ' + (A.qr.length - ins) + ') · ห้อง/จุด ' + A.rooms.length + ' · เส้นทางที่อนุมัติ ' + A.routes.length + ' · ' + A.floors.length + ' ชั้น</div>' +
+      '<div class="bq-row"><button class="bq-b g" onclick="BupQrNet.reload()">🔄 โหลดใหม่</button><button class="bq-b" onclick="BupQrNet.runAll()">ทดสอบทุกป้าย → ทุกห้อง</button></div></div>' +
+      '<div class="bq-card"><div class="bq-tabs" id="bqTabs"></div>' +
+      '<label class="bq-h" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="bqCov"' + (V.cov ? ' checked' : '') + ' onchange="BupQrNet.setCov(this.checked)"> แสดงวงครอบคลุมของป้าย (40 ม.)</label>' +
+      '<div id="bqMap"></div><div class="bq-h">▪ ม่วงทึบ = ติดตั้งแล้ว · ม่วงเส้นประ = รอติดตั้ง · ◆ ส้ม = ลิฟต์/บันได/ทางลาด · เส้นเทา = เส้นทางที่อนุมัติ</div></div>' +
+      '<div class="bq-card" id="bqSel"></div>' +
+      '<div class="bq-card"><b>ผลตรวจโครงข่าย</b>' + (A.issues.length ? A.issues.map(function (x) {
+        return '<div class="bq-is">' + (x.lv === 'fail' ? '⛔' : '⚠️') + ' ' + esc(x.text) + (x.hint ? '<small>วิธีแก้: ' + esc(x.hint) + '</small>' : '') + '</div>';
+      }).join('') : '<div class="bq-is">✅ ไม่พบปัญหา</div>') + '</div></div>';
+    tabs(); selPanel(); paint();
+  }
+  function stop() { if (V && V.timer) { clearInterval(V.timer); V.timer = 0; } var b = $('bqPlay'); if (b) b.textContent = '▶'; }
+
+  function open() {
+    close(true);
+    var d = document.createElement('div'); d.id = 'bqn'; document.body.appendChild(d);
+    d.innerHTML = '<div class="bq-top"><b>กำลังโหลดโครงข่าย…</b></div>';
+    reload();
+  }
+  function reload() {
+    google.script.run.withSuccessHandler(function (n) {
+      NET = n || { rooms: [], routes: [], qr: [] };
+      var keep = V; stop();
+      analyze(NET);
+      var prim = A.rooms.filter(function (r) { return r.primary; })[0] || A.rooms.filter(function (r) { return !bupKindOf_(r); })[0];
+      V = { floor: keep ? keep.floor : A.floors[0], sel: null, dest: prim ? prim.id : '', avoid: keep ? keep.avoid : false, cov: keep ? keep.cov : true, sim: null, idx: 0, follow: false, timer: 0 };
+      if (A.floors.indexOf(V.floor) < 0) V.floor = A.floors[0];
+      if ($('bqn')) render();
+    }).withFailureHandler(function (e) {
+      Swal.fire('โหลดโครงข่ายไม่สำเร็จ', (e && e.message) || 'ตรวจว่า deploy ฟังก์ชัน getNavNetwork และเพิ่มในรายการ NAV_PUBLIC_ แล้ว', 'error'); close(true);
+    }).getNavNetwork();
+  }
+  function close() { stop(); var e = $('bqn'); if (e) e.remove(); V = null; }
+  function pick(i) { stop(); V.sel = i; V.sim = null; V.idx = 0; V.follow = false; V.floor = A.qr[i].floor == null ? V.floor : A.qr[i].floor; tabs(); selPanel(); paint(); }
+  function run() {
+    stop(); var m = A.qr[V.sel]; if (!m) return;
+    V.sim = plan(m, V.dest, V.avoid); V.idx = 0; V.floor = m.floor; V.follow = true; tabs(); selPanel(); paint();
+  }
+  function play() {
+    if (!V.sim || !V.sim.ok) return;
+    if (V.timer) return stop();
+    if (V.idx >= V.sim.frames.length - 1) V.idx = 0;
+    V.follow = true; $('bqPlay').textContent = '⏸';
+    V.timer = setInterval(function () {
+      if (!V) return; V.idx++;
+      if (V.idx >= V.sim.frames.length) { V.idx = V.sim.frames.length - 1; stop(); }
+      paint();
+    }, 90);
+  }
+  function runAll() {
+    var g = A.g, fails = [], total = 0, targets = A.rooms.filter(function (r) { return !bupKindOf_(r) && (g.byRoom[r.id] || []).length; });
+    A.qr.forEach(function (m) {
+      var s = startOf(m);
+      if (!s) { fails.push(qrLabel(m) + ' → (ไม่มีจุดเริ่มบนชั้นนี้)'); total += targets.length; return; }
+      var R = BupNavGraph.reach(g, [s.id], { avoidStairs: V.avoid });
+      targets.forEach(function (r) { total++; if (!g.byRoom[r.id].some(function (id) { return R[id]; })) fails.push(qrLabel(m) + ' → ' + r.name); });
+    });
+    Swal.fire({ icon: fails.length ? 'warning' : 'success', title: fails.length ? 'เดินไม่ถึง ' + fails.length + ' / ' + total + ' คู่' : 'ผ่านทุกคู่ (' + total + ')',
+      html: fails.length ? '<div style="text-align:left;max-height:50vh;overflow:auto;font-size:13px;line-height:1.7">' + fails.slice(0, 40).map(esc).join('<br>') + (fails.length > 40 ? '<br>…อีก ' + (fails.length - 40) : '') + '</div>' : 'ทุกป้ายเดินไปถึงทุกห้องได้',
+      customClass: { popup: 'bup-pop' } });
+  }
+
+  /* ---------- ปัก QR Mark จุดเดียว ---------- */
+  function fix(ms) {
+    return new Promise(function (ok, no) {
+      var S = [], id, done = false;
+      function fin() {
+        if (done) return; done = true; try { navigator.geolocation.clearWatch(id); } catch (e) {}
+        if (!S.length) return no(new Error('ยังไม่ได้ตำแหน่งจาก GPS'));
+        var best = Math.min.apply(null, S.map(function (s) { return s.acc; }));
+        if (best > 60) return no(new Error('GPS คลาด ±' + Math.round(best) + ' ม. (เกิน 60) ออกที่โล่งแล้วลองใหม่'));
+        var u = S.filter(function (s) { return s.acc <= Math.max(best * 1.5, best + 3); }), w = 0, la = 0, ln = 0;
+        u.forEach(function (s) { var k = 1 / (s.acc * s.acc); w += k; la += s.lat * k; ln += s.lng * k; });
+        ok({ lat: la / w, lng: ln / w, acc: best, n: u.length });
+      }
+      if (!navigator.geolocation) return no(new Error('อุปกรณ์ไม่รองรับ GPS'));
+      id = navigator.geolocation.watchPosition(function (p) { S.push({ lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.max(1, p.coords.accuracy || 999) }); },
+        function () { if (!S.length && !done) { done = true; no(new Error('อ่านตำแหน่งไม่ได้ (ตรวจสิทธิ์ Location)')); } },
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+      setTimeout(fin, ms || 7000);
+    });
+  }
+  function pointMark() {
+    function go(net) {
+      var rooms = (net.rooms || []).filter(function (r) { return !r.kind; });
+      var fo = [-3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8].map(function (f) { return '<option value="' + f + '"' + (f === 1 ? ' selected' : '') + '>ชั้น ' + (f < 0 ? 'B' + (-f) : f) + '</option>'; }).join('');
+      var ro = '<option value="">— ไม่ผูกกับห้อง —</option>' + rooms.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc((r.icon || '') + ' ' + r.name) + '</option>'; }).join('');
+      var lab = function (t) { return '<div style="text-align:left;font-size:12px;font-weight:700;margin:10px 0 3px">' + t + '</div>'; };
+      Swal.fire({ title: 'ปัก QR Mark จุดเดียว', showCancelButton: true, confirmButtonText: 'ปักที่ตำแหน่งปัจจุบัน', cancelButtonText: 'ยกเลิก', customClass: { popup: 'bup-pop' },
+        html: '<div class="bh-warn">ยืนที่ตำแหน่งที่จะติดป้ายจริง ระบบเก็บ GPS เฉลี่ย ~7 วินาที (ยืนนิ่ง)</div>' +
+          lab('ชั้น') + '<select id="pmF" class="swal2-select" style="width:100%;margin:0">' + fo + '</select>' +
+          lab('ชื่อป้าย') + '<input id="pmL" class="swal2-input" style="width:100%;margin:0" maxlength="40" placeholder="เช่น หน้าลิฟต์ A ชั้น 2">' +
+          lab('ผูกกับห้อง (ไม่บังคับ)') + '<select id="pmR" class="swal2-select" style="width:100%;margin:0">' + ro + '</select>' +
+          '<label style="display:flex;gap:6px;align-items:center;font-size:12px;margin-top:8px;text-align:left"><input type="checkbox" id="pmA"> ปรับพิกัดห้องที่ผูกให้ตรงกับจุดนี้</label>' +
+          lab('รหัสเจ้าหน้าที่') + '<input id="pmC" type="password" autocomplete="off" class="swal2-input" style="width:100%;margin:0">',
+        preConfirm: function () {
+          var g = function (i) { return document.getElementById(i); };
+          if (!g('pmC').value.trim()) { Swal.showValidationMessage('กรอกรหัสเจ้าหน้าที่'); return false; }
+          var d = { floor: Number(g('pmF').value), label: g('pmL').value.trim(), roomId: g('pmR').value, applyRoom: g('pmA').checked && !!g('pmR').value, code: g('pmC').value.trim() };
+          Swal.showLoading();
+          return fix(7000).then(function (p) {
+            return new Promise(function (ok, no) {
+              google.script.run.withSuccessHandler(ok).withFailureHandler(no)
+                .submitNavPointMark(d.code, { lat: p.lat, lng: p.lng, acc: p.acc, floor: d.floor, label: d.label, roomId: d.roomId, applyRoom: d.applyRoom, kind: 'qr', uri: '', sensors: {} });
+            }).then(function (r) { r.acc = p.acc; r.n = p.n; return r; });
+          }).catch(function (e) { Swal.showValidationMessage((e && e.message) || 'ปักไม่สำเร็จ'); return false; });
+        } }).then(function (r) {
+        if (!r.isConfirmed || !r.value) return;
+        Swal.fire({ icon: 'success', title: 'ปักแล้ว ±' + Math.round(r.value.acc * 10) / 10 + ' ม. (' + r.value.n + ' ตัวอย่าง)',
+          text: 'ไปที่ Index → จุด QR เพื่อพิมพ์และกด "ติดตั้ง" ป้ายนี้', customClass: { popup: 'bup-pop' } });
+        if ($('bqn')) reload();
+      });
+    }
+    google.script.run.withSuccessHandler(go).withFailureHandler(function () { go({ rooms: [] }); }).getNavNetwork();
+  }
+
+  /* ---------- การ์ดในหน้าโหมดสำรวจ ---------- */
+  function addCard() {
+    var m = document.querySelector('#brsMode main'); if (!m || m.querySelector('#bqCard')) return;
+    var c = document.createElement('section'); c.id = 'bqCard'; c.className = 'tw-rounded-3xl tw-bg-white tw-p-4 tw-shadow-sm tw-ring-1 tw-ring-slate-200/70';
+    c.innerHTML = '<div class="tw-text-base tw-font-bold tw-text-slate-800">โครงข่าย QR Mark</div>' +
+      '<div class="tw-mt-1 tw-text-xs tw-text-slate-500">ตรวจความครอบคลุมของป้าย และจำลองการสแกนก่อนพิมพ์/ติดตั้งจริง</div>' +
+      '<button type="button" id="bqOpen" class="tw-mt-3 tw-h-12 tw-w-full tw-rounded-2xl tw-bg-violet-600 tw-text-sm tw-font-bold tw-text-white active:tw-scale-[.98]">🗺 แผนที่จำลอง / ตรวจโครงข่าย</button>' +
+      '<button type="button" id="bqPt" class="tw-mt-2 tw-h-12 tw-w-full tw-rounded-2xl tw-border tw-border-violet-200 tw-bg-violet-50 tw-text-sm tw-font-bold tw-text-violet-800 active:tw-scale-[.98]">📍 ปัก QR Mark จุดเดียว</button>';
+    c.querySelector('#bqOpen').onclick = open; c.querySelector('#bqPt').onclick = pointMark;
+    m.appendChild(c);
+  }
+  new MutationObserver(addCard).observe(document.body, { childList: true, subtree: true });
+
+  return { open: open, close: close, reload: reload, pick: pick, run: run, play: play, runAll: runAll, pointMark: pointMark,
+    floor: function (f) { V.floor = f; V.follow = false; tabs(); paint(); },
+    seek: function (i) { V.idx = i; V.follow = true; paint(); },
+    setDest: function (v) { V.dest = v; V.sim = null; selPanel(); paint(); },
+    setAvoid: function (v) { V.avoid = !!v; V.sim = null; selPanel(); paint(); },
+    setCov: function (v) { V.cov = !!v; paint(); },
+    copy: function () { try { navigator.clipboard.writeText(BupQr.make(A.qr[V.sel].id)); Swal.fire({ toast: true, position: 'top', icon: 'success', title: 'คัดลอกแล้ว', showConfirmButton: false, timer: 1500 }); } catch (e) {} } };
+})();
 </script>
 </body>
 </html>
