@@ -7244,5 +7244,26 @@ var BupQrNet = (function () {
     copy: function () { try { navigator.clipboard.writeText(BupQr.make(A.qr[V.sel].id)); Swal.fire({ toast: true, position: 'top', icon: 'success', title: 'คัดลอกแล้ว', showConfirmButton: false, timer: 1500 }); } catch (e) {} } };
 })();
 </script>
+    <script>
+BupQrNet.help = function () {
+  var r = function (ic, t, d) { return '<div class="bh-row"><div class="bh-ic">' + ic + '</div><div><div class="bh-t">' + t + '</div><div class="bh-d">' + d + '</div></div></div>'; };
+  Swal.fire({ title: 'วิธีใช้โครงข่าย QR Mark', width: 560, customClass: { popup: 'bup-pop' }, confirmButtonText: 'เข้าใจแล้ว', html:
+    '<div class="bh-box">QR Mark = จุดที่จะติดป้าย ผู้ใช้สแกนในแอปแล้วระบบรู้ตำแหน่งและชั้นทันที ปักได้ 2 ทาง: ปุ่ม 🔳 Mark QR ระหว่างเดินสำรวจ (มีรูป+เซนเซอร์ รออนุมัติพร้อมเส้น) หรือ 📍 ปักจุดเดียว (ไม่ต้องสร้างเส้น)</div>' +
+    r('🗺', 'แผนที่จำลอง / ตรวจโครงข่าย', 'แสดงเส้น ห้อง ลิฟต์ และป้ายแยกตามชั้น ด้านล่างมีรายการสิ่งที่ยังขาด') +
+    r('🔄', 'โหลดใหม่', 'ดึงข้อมูลล่าสุดจากเซิร์ฟเวอร์ (ข้อมูลแคช 60 วินาที)') +
+    r('▶', 'ทดสอบทุกป้าย → ทุกห้อง', 'ลองเดินจากทุกป้ายไปทุกห้อง แล้วรายงานคู่ที่ไปไม่ถึง') +
+    r('🟪', 'สี่เหลี่ยมทึบ / ประ', 'ทึบ = ติดตั้งแล้ว ประ = รอติดตั้ง แตะเพื่อเลือกป้าย') +
+    r('⭕', 'วงครอบคลุม 40 ม.', 'ห้องที่อยู่นอกวงนี้ ผู้ใช้อาจสแกนไม่เจอป้ายใกล้ตัว') +
+    r('▶ จำลองสแกนที่ป้ายนี้', 'เลือกห้องปลายทางแล้วกดเล่น', 'สลับชั้นเองเมื่อใช้ลิฟต์ ถ้าไม่ผ่านจะบอกเหตุผล') +
+    r('📋', 'คัดลอกข้อความ QR', 'ได้ข้อความ BUPNAV1:… ใช้สร้างภาพ QR เอง') +
+    r('📍', 'ปักจุดเดียว', 'ยืนนิ่งที่จุดจะติดป้าย ระบบเก็บ GPS ~7 วินาที ต้องใส่รหัสเจ้าหน้าที่ ผลไปอยู่ที่ Index → 🔳 จุด QR เป็น "รอติดตั้ง"') });
+};
+(function () {
+  var t = setInterval(function () {
+    var c = document.getElementById('bqCard');
+    if (c && !c.querySelector('#bqHelp')) { var b = document.createElement('button'); b.id = 'bqHelp'; b.type = 'button'; b.textContent = '❓ วิธีใช้'; b.className = 'tw-mt-2 tw-h-10 tw-w-full tw-rounded-2xl tw-bg-slate-100 tw-text-sm tw-font-bold'; b.onclick = BupQrNet.help; c.appendChild(b); }
+  }, 800);
+})();
+</script>
 </body>
 </html>
