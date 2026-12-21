@@ -7265,5 +7265,86 @@ BupQrNet.help = function () {
   }, 800);
 })();
 </script>
+    <script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function dhash(c) {
+    var t = document.createElement('canvas'); t.width = 9; t.height = 8; var x = t.getContext('2d'); x.drawImage(c, 0, 0, 9, 8);
+    var d = x.getImageData(0, 0, 9, 8).data, g = [], i, b = '', h = '';
+    for (i = 0; i < 72; i++) g[i] = d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11;
+    for (var y = 0; y < 8; y++) for (var k = 0; k < 8; k++) b += g[y * 9 + k] > g[y * 9 + k + 1] ? '1' : '0';
+    for (i = 0; i < 64; i += 4) h += parseInt(b.substr(i, 4), 2).toString(16);
+    return h;
+  }
+  function fixGps(ms) {
+    return new Promise(function (ok, no) {
+      var S = [], id, done = false;
+      function fin() {
+        if (done) return; done = true; try { navigator.geolocation.clearWatch(id); } catch (e) {}
+        if (!S.length) return no(new Error('ยังไม่ได้ตำแหน่งจาก GPS'));
+        var best = Math.min.apply(null, S.map(function (s) { return s.acc; }));
+        if (best > 60) return no(new Error('GPS คลาด ±' + Math.round(best) + ' ม. (เกิน 60) ออกที่โล่งแล้วลองใหม่'));
+        var u = S.filter(function (s) { return s.acc <= Math.max(best * 1.5, best + 3); }), w = 0, la = 0, ln = 0;
+        u.forEach(function (s) { var k = 1 / (s.acc * s.acc); w += k; la += s.lat * k; ln += s.lng * k; });
+        ok({ lat: la / w, lng: ln / w, acc: best, n: u.length });
+      }
+      if (!navigator.geolocation) return no(new Error('อุปกรณ์ไม่รองรับ GPS'));
+      id = navigator.geolocation.watchPosition(function (p) { S.push({ lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.max(1, p.coords.accuracy || 999) }); },
+        function () { if (!S.length && !done) { done = true; no(new Error('อ่านตำแหน่งไม่ได้ (ตรวจสิทธิ์ Location)')); } }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+      setTimeout(fin, ms || 7000);
+    });
+  }
+  function pointMark2() {
+    google.script.run.withSuccessHandler(go).withFailureHandler(function () { go({ rooms: [] }); }).getNavNetwork();
+    function go(net) {
+      var stream = null, rooms = (net.rooms || []).filter(function (r) { return !r.kind; });
+      var fo = [-3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8].map(function (f) { return '<option value="' + f + '"' + (f === 1 ? ' selected' : '') + '>ชั้น ' + (f < 0 ? 'B' + (-f) : f) + '</option>'; }).join('');
+      var ro = '<option value="">— ไม่ผูกกับห้อง —</option>' + rooms.map(function (r) { return '<option value="' + E(r.id) + '">' + E((r.icon || '') + ' ' + r.name) + '</option>'; }).join('');
+      var lab = function (t) { return '<div style="text-align:left;font-size:12px;font-weight:700;margin:10px 0 3px">' + t + '</div>'; };
+      Swal.fire({ title: '📍 ปัก QR Mark จุดเดียว', showCancelButton: true, confirmButtonText: '📸 ถ่ายภาพ + ปักจุดนี้', cancelButtonText: 'ยกเลิก', customClass: { popup: 'bup-pop' },
+        html: '<div class="bh-warn">ยืนที่จุดที่จะติดป้ายจริง หันกล้องไปทางที่ผู้ใช้จะมอง ระบบเก็บ GPS เฉลี่ย ~7 วินาที (ยืนนิ่ง) + ภาพ + ค่าเซนเซอร์ เหมือนปุ่ม 🔳 Mark QR ตอนเดินสำรวจ</div>' +
+          '<video id="pmV" playsinline muted autoplay style="width:100%;max-height:200px;border-radius:10px;background:#000;object-fit:cover"></video>' +
+          lab('ชั้น') + '<select id="pmF" class="swal2-select" style="width:100%;margin:0">' + fo + '</select>' +
+          lab('ชื่อป้าย') + '<input id="pmL" class="swal2-input" style="width:100%;margin:0" maxlength="40" placeholder="เช่น หน้าลิฟต์ A ชั้น 2">' +
+          lab('ผูกกับห้อง (ไม่บังคับ)') + '<select id="pmR" class="swal2-select" style="width:100%;margin:0">' + ro + '</select>' +
+          '<label style="display:flex;gap:6px;align-items:center;font-size:12px;margin-top:8px;text-align:left"><input type="checkbox" id="pmA"> ปรับพิกัดห้องที่ผูกให้ตรงกับจุดนี้</label>' +
+          lab('รหัสเจ้าหน้าที่') + '<input id="pmC" type="password" autocomplete="off" class="swal2-input" style="width:100%;margin:0">',
+        didOpen: function () {
+          try { if (window.BupSensors) BupSensors.start(); } catch (e) {}
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } }, audio: false })
+            .then(function (s) { stream = s; var v = $('pmV'); if (v) { v.srcObject = s; v.play().catch(function () {}); } }).catch(function () {});
+        },
+        willClose: function () { try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} try { if (window.BupSensors) BupSensors.stop(); } catch (e) {} },
+        preConfirm: function () {
+          var g = function (i) { return $(i); };
+          if (!g('pmC').value.trim()) { Swal.showValidationMessage('กรอกรหัสเจ้าหน้าที่'); return false; }
+          var d = { floor: Number(g('pmF').value), label: g('pmL').value.trim(), roomId: g('pmR').value, applyRoom: g('pmA').checked && !!g('pmR').value, code: g('pmC').value.trim() };
+          Swal.showLoading();
+          return fixGps(7000).then(function (p) {
+            var uri = '', hash = '', v = $('pmV');
+            if (v && v.videoWidth) {
+              var s = Math.min(1, 480 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas');
+              c.width = Math.round(v.videoWidth * s); c.height = Math.round(v.videoHeight * s); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+              uri = c.toDataURL('image/jpeg', 0.62); hash = dhash(c);
+            }
+            var sens = {}; try { if (window.BupSensors) sens = BupSensors.snap(p.acc); } catch (e) {}
+            return new Promise(function (ok, no) {
+              google.script.run.withSuccessHandler(ok).withFailureHandler(no)
+                .submitNavPointMark(d.code, { lat: p.lat, lng: p.lng, acc: p.acc, floor: d.floor, label: d.label, roomId: d.roomId, applyRoom: d.applyRoom, kind: 'qr', uri: uri, hash: hash, sensors: sens });
+            }).then(function (r) { r.acc = p.acc; r.n = p.n; return r; });
+          }).catch(function (e) { Swal.showValidationMessage((e && e.message) || 'ปักไม่สำเร็จ'); return false; });
+        } }).then(function (r) {
+        if (!r.isConfirmed || !r.value) return;
+        Swal.fire({ icon: 'success', title: 'ปักแล้ว ±' + Math.round(r.value.acc * 10) / 10 + ' ม.' + (r.value.hasPhoto ? ' · มีภาพ' : ' · ไม่มีภาพ (กล้องไม่พร้อม)'),
+          text: 'ไปที่ Index → สำรวจเส้นทาง → 🔳 จุด QR เพื่อพิมพ์ป้ายและกด "ติดตั้ง"', customClass: { popup: 'bup-pop' } });
+        if ($('bqn') && window.BupQrNet) BupQrNet.reload();
+      });
+    }
+  }
+  window.BupQrNet.pointMark = pointMark2;
+  setInterval(function () { var b = $('bqPt'); if (b && !b._v2) { b._v2 = 1; b.onclick = pointMark2; } }, 800);
+})();
+</script>
 </body>
 </html>
